@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone: ship Field Notes · Expo Dev Course</title>
+<meta name="description" content="Bring every module together into one production-quality app — spec, milestones, acceptance criteria and a review rubric — then put it in front of real users.">
+<meta property="og:title" content="Capstone: ship Field Notes · Expo Dev Course">
+<meta property="og:description" content="Bring every module together into one production-quality app — spec, milestones, acceptance criteria and a review rubric — then put it in front of real users.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone" aria-current="page"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="capstone">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 5 · Capstone · Module 14 · 6–10 hrs</div>
+    <h1>Capstone: ship Field Notes</h1>
+    <p class="lede">Bring every module together into one production-quality app — spec, milestones, acceptance criteria and a review rubric — then put it in front of real users.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Plan a mobile app as a sequence of shippable milestones</li><li>Integrate routing, storage, native APIs, auth, native code and updates in one codebase</li><li>Ship to testers through a CI pipeline</li><li>Review your own work against a production rubric</li></ul></div>
+    <div class="prose"><h2 id="the-brief"><a class="anchor" href="#the-brief" aria-hidden="true">#</a>The brief</h2>
+<p><strong>Field Notes</strong> is an offline-first notebook for people who work outdoors — birders, surveyors, gardeners, field researchers. Notes can carry a photo and a location, work with no signal, sync when connectivity returns, and remind you to write.</p>
+<p>You&#39;ve built most pieces across the course. The capstone is about <strong>integrating them into something you&#39;d be comfortable handing to strangers</strong>: no dead ends, sensible empty and error states, good performance, and a release pipeline.</p>
+<div class="callout callout-note"><div class="callout-title">Make it your own</div><p>If you&#39;d rather build something else — a habit tracker, a recipe box, an inspection checklist for your job — go for it. Keep the same milestones and rubric: offline storage, at least two device APIs, auth, one custom native touch, OTA updates and CI.</p>
+</div><h2 id="requirements"><a class="anchor" href="#requirements" aria-hidden="true">#</a>Requirements</h2>
+<h3 id="must-have"><a class="anchor" href="#must-have" aria-hidden="true">#</a>Must have</h3>
+<ul>
+<li><strong>Notes</strong>: create, edit, delete; title + body; list sorted by your saved preference; detail screen.</li>
+<li><strong>Offline-first</strong>: SQLite is the source of truth; app is fully usable in airplane mode.</li>
+<li><strong>Photo</strong> per note (pick or capture), stored in the document directory with a relative path.</li>
+<li><strong>Location</strong> tagging with a human-readable label; saving never blocks on location.</li>
+<li><strong>Map tab</strong> showing notes with locations (<code>expo-maps</code> or <code>react-native-maps</code>).</li>
+<li><strong>Auth</strong>: sign-in screen, protected routes, session in SecureStore, splash held during load.</li>
+<li><strong>Reminders</strong>: optional daily local notification that opens the new-note screen.</li>
+<li><strong>Theming</strong>: light/dark, design tokens, embedded fonts.</li>
+<li><strong>Deep links</strong>: <code>fieldnotes://note/&lt;id&gt;</code> opens the note (with a back destination).</li>
+<li><strong>Settings</strong>: built with Expo UI components.</li>
+<li><strong>Release</strong>: preview builds for testers; OTA updates on a <code>preview</code> channel; a production profile ready to submit.</li>
+</ul>
+<h3 id="should-have"><a class="anchor" href="#should-have" aria-hidden="true">#</a>Should have</h3>
+<ul>
+<li><strong>Sync</strong> to a backend (your own API route + database, or a BaaS) with last-write-wins and a visible sync status.</li>
+<li><strong>Native module</strong>: the power-mode module pausing sync on low power, or another small native feature.</li>
+<li><strong>Biometric lock</strong> option.</li>
+<li><strong>Search</strong> across titles and bodies (SQLite <code>LIKE</code>, or FTS5 for extra credit).</li>
+<li><strong>Export</strong> all notes as JSON or Markdown via the share sheet.</li>
+</ul>
+<h3 id="could-have"><a class="anchor" href="#could-have" aria-hidden="true">#</a>Could have</h3>
+<ul>
+<li>Push notifications when another device syncs changes.</li>
+<li>An App Intent (&quot;New note in Field Notes&quot;) via <code>expo-app-intents</code>.</li>
+<li>Web version with an API route.</li>
+<li>Home-screen widget showing the latest note.</li>
+</ul>
+<h2 id="milestones"><a class="anchor" href="#milestones" aria-hidden="true">#</a>Milestones</h2>
+<p>Work in vertical slices: each milestone ends with something you could demo on a real phone.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Milestone</th>
+<th>Modules</th>
+<th>Demo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Skeleton</strong> — tabs, stacks, modal, deep links, theme</td>
+<td>01–03, 06</td>
+<td>Navigate everything with fake data, in light and dark mode</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Local data</strong> — SQLite + migrations, CRUD, sort preference</td>
+<td>04</td>
+<td>Create notes, kill the app, they&#39;re still there</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Device features</strong> — photos, location, map, reminders, haptics</td>
+<td>05</td>
+<td>Capture a photo note outdoors; see it on the map</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Accounts</strong> — session, protected routes, splash, sign-out</td>
+<td>07</td>
+<td>Sign out → sign-in screen; deep link while signed out handled</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Native</strong> — development build, config plugin, power-mode module</td>
+<td>08–09</td>
+<td>Toggle Battery Saver; sync status updates live</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Quality</strong> — unit, router and Maestro tests; error boundaries</td>
+<td>10</td>
+<td><code>npm test</code> green; Maestro flow passes on a preview build</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Release</strong> — variants, preview builds, OTA, workflows</td>
+<td>11–12</td>
+<td>Merge to <code>main</code> → testers get an update without reinstalling</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Production</strong> — Observe/Sentry, security &amp; performance pass, store prep</td>
+<td>13</td>
+<td>Startup metrics visible; checklist complete</td>
+</tr>
+</tbody></table>
+<p>Commit at the end of each milestone, and write a short &quot;what I learned / what I&#39;d change&quot; note in your README.</p>
+<h2 id="suggested-structure"><a class="anchor" href="#suggested-structure" aria-hidden="true">#</a>Suggested structure</h2>
+<figure class="code"><figcaption><span>field-notes/</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-text">src/
+├── app/
+│   ├── _layout.tsx                 providers, splash, protected Stack
+│   ├── sign-in.tsx
+│   └── (app)/
+│       ├── _layout.tsx             Stack (anchor: (tabs))
+│       ├── (tabs)/
+│       │   ├── _layout.tsx         NativeTabs
+│       │   ├── index.tsx           notes list
+│       │   ├── map.tsx
+│       │   └── settings.tsx        Expo UI
+│       ├── note/[id].tsx
+│       └── new-note.tsx            modal
+├── components/                     note-card, note-list, save-button, update-banner…
+├── lib/                            db.ts, notes.ts, photos.ts, location.ts, notifications.ts,
+│                                   session.tsx, query.tsx, api.ts, sync.ts
+├── constants/theme.ts
+└── hooks/
+modules/power-mode/                 local Expo module
+plugins/with-field-notes-native.js  config plugin
+.eas/workflows/                     preview + production workflows
+.maestro/                           E2E flows
+__tests__/                          Jest + router tests</code></pre></figure>
+<p>The key design rule: <strong>screens are thin</strong>. They compose components and call hooks from <code>lib/</code>. All SQL lives in <code>lib/notes.ts</code>, all native-API calls in small wrappers — which is exactly what makes them easy to test and mock.</p>
+<h2 id="sync-design-if-you-build-it"><a class="anchor" href="#sync-design-if-you-build-it" aria-hidden="true">#</a>Sync design (if you build it)</h2>
+<figure class="code"><figcaption><span>text</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-text">Device (SQLite)                         Server
+┌───────────────────────┐   push       ┌──────────────────────┐
+│ notes                 │ ───────────▶ │ POST /api/notes/sync │
+│  synced = 0 rows      │              │  upsert by id if     │
+│                       │ ◀─────────── │  updated_at is newer │
+│ meta.last_pulled_at   │   pull since │  return changes      │
+└───────────────────────┘              └──────────────────────┘
+Triggers: app foreground · reconnect (onlineManager) · after local write (debounced)
+Skip when: low power mode · offline</code></pre></figure>
+<p>Use soft deletes (<code>deleted_at</code>) so deletions sync too. Photos upload separately (the file system&#39;s upload API) and the server stores a URL.</p>
+<h2 id="review-rubric"><a class="anchor" href="#review-rubric" aria-hidden="true">#</a>Review rubric</h2>
+<p>Score yourself (or swap with a peer) from 0–2 on each line. <strong>20+ out of 28 is production-ready for a beta.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Navigation</td>
+<td>Dead ends, broken back</td>
+<td>Works, some rough edges</td>
+<td>Deep links, anchors, modals all behave natively</td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>Breaks without network</td>
+<td>Reads offline</td>
+<td>Fully usable offline; clear sync state</td>
+</tr>
+<tr>
+<td>Data integrity</td>
+<td>Data loss possible</td>
+<td>Migrations exist</td>
+<td>Migrations tested; relative file paths; no orphans</td>
+</tr>
+<tr>
+<td>Permissions</td>
+<td>Requested on launch / vague text</td>
+<td>Contextual</td>
+<td>Contextual, clear text, graceful denial paths</td>
+</tr>
+<tr>
+<td>Empty &amp; error states</td>
+<td>Blank screens</td>
+<td>Some handled</td>
+<td>Every list/screen has empty, loading and error UI</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Unlabelled controls</td>
+<td>Labels on most</td>
+<td>Labels, roles, large text and VoiceOver/TalkBack checked</td>
+</tr>
+<tr>
+<td>Theming &amp; polish</td>
+<td>Hard-coded colours</td>
+<td>Dark mode works</td>
+<td>Tokens, fonts, animations respecting reduced motion</td>
+</tr>
+<tr>
+<td>Auth &amp; security</td>
+<td>Tokens in plain storage</td>
+<td>SecureStore</td>
+<td>SecureStore, server-side auth, no secrets in bundle</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Janky lists, slow start</td>
+<td>Acceptable</td>
+<td>Measured in release build; virtualized lists; fast startup</td>
+</tr>
+<tr>
+<td>Native</td>
+<td>Expo Go only</td>
+<td>Dev build + plugin</td>
+<td>Dev build, plugin and custom module, all via CNG</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>None</td>
+<td>Some unit tests</td>
+<td>Unit + router + at least one Maestro flow in CI</td>
+</tr>
+<tr>
+<td>Release pipeline</td>
+<td>Manual builds</td>
+<td>Preview builds</td>
+<td>Workflows: previews per branch + fingerprint-based prod deploy</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Not configured</td>
+<td>Updates work</td>
+<td>Fingerprint runtime, in-app update prompt, rollback plan</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>None</td>
+<td>Crash reporting</td>
+<td>Startup metrics + errors with source maps, tagged by update</td>
+</tr>
+</tbody></table>
+<h2 id="launch-checklist"><a class="anchor" href="#launch-checklist" aria-hidden="true">#</a>Launch checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> App icon (light/dark/tinted), splash, store screenshots</li>
+<li><input disabled="" type="checkbox"> Permission strings reviewed; unused permissions blocked</li>
+<li><input disabled="" type="checkbox"> Privacy labels / Data safety form; privacy policy URL</li>
+<li><input disabled="" type="checkbox"> Account deletion in-app (if accounts exist)</li>
+<li><input disabled="" type="checkbox"> Demo account for reviewers</li>
+<li><input disabled="" type="checkbox"> Production env vars set with <code>eas env</code></li>
+<li><input disabled="" type="checkbox"> Production channel protected</li>
+<li><input disabled="" type="checkbox"> Observe / Sentry receiving events from a production-profile build</li>
+<li><input disabled="" type="checkbox"> Tested on a small phone, a large phone, a tablet (if supported), slow network and airplane mode</li>
+<li><input disabled="" type="checkbox"> TestFlight / Play closed testing with at least a few real users</li>
+</ul>
+<h2 id="where-to-go-next"><a class="anchor" href="#where-to-go-next" aria-hidden="true">#</a>Where to go next</h2>
+<ul>
+<li><strong>Expo docs</strong> — <a href="https://docs.expo.dev" target="_blank" rel="noopener">docs.expo.dev</a> and the <a href="https://expo.dev/changelog" target="_blank" rel="noopener">changelog</a> for each new SDK.</li>
+<li><strong>Expo Router deep dives</strong> — server rendering, data loaders and middleware for universal apps.</li>
+<li><strong>Native development</strong> — Expo Modules API reference, Expo UI&#39;s SwiftUI and Compose layers, App Intents and widgets.</li>
+<li><strong>Community</strong> — the Expo Discord, React Native Directory, and reading the source of Expo&#39;s own packages, which are some of the best-written React Native code available.</li>
+</ul>
+<p>Congratulations — you now know how to take an idea from <code>create-expo-app</code> to a maintained app in people&#39;s pockets. Ship it. 🚀</p>
+<div class="callout callout-exercise"><div class="callout-title">Final deliverable</div><p>Publish your capstone repository with:</p>
+<ol>
+<li>A README with screenshots/GIFs, the architecture tree, and how to run it.</li>
+<li>A <code>preview</code> build link or TestFlight/Play testing invite.</li>
+<li>Your filled-in rubric with one paragraph on what you&#39;d do next.</li>
+</ol>
+</div></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="capstone">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="production.html"><small>Previous</small>Running in production — performance, observability, web &amp; upgrades</a>
+      <a class="next" href="index.html"><small>Done</small>Back to course home</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#the-brief">The brief</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#milestones">Milestones</a></li><li><a href="#suggested-structure">Suggested structure</a></li><li><a href="#sync-design-if-you-build-it">Sync design (if you build it)</a></li><li><a href="#review-rubric">Review rubric</a></li><li><a href="#launch-checklist">Launch checklist</a></li><li><a href="#where-to-go-next">Where to go next</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

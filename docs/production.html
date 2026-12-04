@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running in production — performance, observability, web &amp; upgrades · Expo Dev Course</title>
+<meta name="description" content="Keep a live app fast and healthy — startup and runtime performance, monitoring with Expo Observe and Sentry, security hygiene, the same codebase on the web with API routes, and a calm SDK upgrade routine.">
+<meta property="og:title" content="Running in production — performance, observability, web &amp; upgrades · Expo Dev Course">
+<meta property="og:description" content="Keep a live app fast and healthy — startup and runtime performance, monitoring with Expo Observe and Sentry, security hygiene, the same codebase on the web with API routes, and a calm SDK upgrade routine.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production" aria-current="page"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="production">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 4 · Shipping · Module 13 · 70 min</div>
+    <h1>Running in production — performance, observability, web &amp; upgrades</h1>
+    <p class="lede">Keep a live app fast and healthy — startup and runtime performance, monitoring with Expo Observe and Sentry, security hygiene, the same codebase on the web with API routes, and a calm SDK upgrade routine.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Measure and improve startup time and runtime smoothness</li><li>Instrument production with performance metrics and error reporting</li><li>Apply a mobile security checklist</li><li>Ship the web version and server code with Expo Router</li><li>Upgrade SDKs safely</li></ul></div>
+    <div class="prose"><h2 id="performance-what-users-feel"><a class="anchor" href="#performance-what-users-feel" aria-hidden="true">#</a>Performance: what users feel</h2>
+<p>Users judge an app on three things: <strong>how fast it opens</strong>, <strong>whether scrolling and animations stay smooth</strong>, and <strong>how quickly taps respond</strong>. Measure each in release builds on a mid-range Android phone — that&#39;s where problems show first.</p>
+<h3 id="startup"><a class="anchor" href="#startup" aria-hidden="true">#</a>Startup</h3>
+<ul>
+<li><strong>Do less before the first screen.</strong> Defer non-critical work (analytics init, prefetching) until after the first render — in an effect, with <code>requestIdleCallback</code>, or behind lazy imports.</li>
+<li><strong>Keep the splash screen honest</strong>: hide it as soon as the first meaningful screen can render, not after all data loads. Show cached SQLite data immediately, then refresh.</li>
+<li><strong>Hermes</strong> (the default JS engine) precompiles your JS to bytecode at build time, so startup doesn&#39;t parse JS. SDK 56 made <strong>Hermes V1</strong> the default and enabled bytecode diffing for smaller updates.</li>
+<li><strong>Bundle size</strong> matters for startup and update downloads. Inspect it with <code>npx expo export --dump-sourcemap</code> + a source-map explorer, or Expo Atlas (<code>EXPO_ATLAS=true npx expo start</code>, then open Atlas from the dev tools menu). Watch for accidentally imported giant libraries (date libraries with all locales, full icon sets, lodash).</li>
+</ul>
+<div class="callout callout-sdk"><div class="callout-title">Removed in React Native 0.87/0.88</div><p>SDK 58 (React Native 0.88) removed <code>InteractionManager</code>, the <code>Touchable</code> root export and several <code>StatusBar</code> props, and makes the strict TypeScript API the default. If you&#39;re upgrading older code, replace <code>InteractionManager.runAfterInteractions</code> with <code>requestIdleCallback</code>/<code>setTimeout</code>-based deferral or move work behind the first render.</p>
+</div><h3 id="runtime"><a class="anchor" href="#runtime" aria-hidden="true">#</a>Runtime</h3>
+<ul>
+<li>Profile with the React Profiler and the Performance Monitor (module 10). The usual culprits: list rows re-rendering, heavy work in render, giant context values causing app-wide re-renders, and JS-driven animations.</li>
+<li>The <strong>React Compiler</strong> (controlled by <code>experiments.reactCompiler</code> in app config — check whether your template already turns it on) auto-memoizes components and removes most manual <code>useMemo</code>/<code>useCallback</code> work.</li>
+<li>Move expensive animation to Reanimated (module 06) and long lists to FlatList/FlashList or Expo UI&#39;s recycling lists.</li>
+<li>Images: right-size them on the server; <code>expo-image</code> caches, but decoding a 4000px photo into a 100px thumbnail still costs memory.</li>
+</ul>
+<h3 id="android-release-size"><a class="anchor" href="#android-release-size" aria-hidden="true">#</a>Android release size</h3>
+<p>SDK 58 enables <strong>R8</strong> minification for Android release builds by default (module 08), typically shrinking the app considerably. Publish as an Android App Bundle (the default for production builds) so Google Play delivers per-device APKs.</p>
+<h2 id="observability"><a class="anchor" href="#observability" aria-hidden="true">#</a>Observability</h2>
+<p>You can&#39;t fix what you can&#39;t see. Before launch, add <strong>performance metrics</strong> and <strong>error reporting</strong>.</p>
+<h3 id="expo-observe"><a class="anchor" href="#expo-observe" aria-hidden="true">#</a>Expo Observe</h3>
+<p><strong>Expo Observe</strong> (<code>expo-observe</code>) records startup performance (time to first render, time to interactive), per-route navigation timings, and — from SDK 57 — unhandled JS errors, viewable in the Expo dashboard and via <code>eas observe:*</code> CLI commands. It needs a development or production build.</p>
+<figure class="code"><figcaption><span>src/app/_layout.tsx (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Observe</span>, <span class="hljs-title class_">ObserveRoot</span>, useObserve } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-observe&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">SplashScreen</span>, <span class="hljs-title class_">Stack</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-router&#x27;</span>;
+<span class="hljs-keyword">import</span> { useEffect } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>;
+
+<span class="hljs-title class_">Observe</span>.<span class="hljs-title function_">configure</span>({ <span class="hljs-attr">integrations</span>: { <span class="hljs-string">&#x27;expo-router&#x27;</span>: <span class="hljs-literal">true</span> } }); <span class="hljs-comment">// per-route metrics; call once, at module scope</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">RootLayout</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { markInteractive } = <span class="hljs-title function_">useObserve</span>();
+  <span class="hljs-keyword">const</span> ready = <span class="hljs-title function_">useAppReady</span>(); <span class="hljs-comment">// your session/db/fonts readiness</span>
+
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">if</span> (ready) {
+      <span class="hljs-title class_">SplashScreen</span>.<span class="hljs-title function_">hide</span>();
+      <span class="hljs-title function_">markInteractive</span>();
+    }
+  }, [ready, markInteractive]);
+
+  <span class="hljs-keyword">if</span> (!ready) <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Stack</span> /&gt;</span></span>;
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-title class_">ObserveRoot</span>.<span class="hljs-title function_">wrap</span>(<span class="hljs-title class_">RootLayout</span>);</code></pre></figure>
+<p>Report handled errors you recover from (a failed sync) with <code>Observe.reportError(error)</code>, and enable source-map upload in the production build profile so stack traces point at your TypeScript. SDK 58 adds an <code>errorHandlingEnabled</code> option if you prefer another tool for errors, and <code>Observe.clientId</code> to correlate data with other systems. (<code>AppMetrics</code>, the SDK 55 name, is deprecated.)</p>
+<h3 id="sentry-or-similar"><a class="anchor" href="#sentry-or-similar" aria-hidden="true">#</a>Sentry (or similar)</h3>
+<p>Many teams also use <strong>Sentry</strong> (<code>@sentry/react-native</code>, with an Expo config plugin) for crash reporting with native crash symbolication, breadcrumbs and release health. Whatever you choose:</p>
+<ul>
+<li>Upload <strong>source maps</strong> for every build <em>and every OTA update</em>, or stack traces are useless.</li>
+<li>Tag events with the <strong>update ID / runtime version</strong> so you can tell whether a crash came from a specific OTA update — and roll it back (module 12).</li>
+<li>Scrub personal data before it leaves the device.</li>
+</ul>
+<h2 id="security-checklist"><a class="anchor" href="#security-checklist" aria-hidden="true">#</a>Security checklist</h2>
+<ul>
+<li><strong>No secrets in the bundle</strong> — no API keys with write access, no service credentials. Proxy privileged calls through your server or API routes.</li>
+<li><strong>Tokens in SecureStore</strong>, never in AsyncStorage/kv-store or logs.</li>
+<li><strong>HTTPS only</strong>; consider certificate pinning for high-risk apps (finance, health) via a dedicated library.</li>
+<li><strong>Validate deep-link input.</strong> A link like <code>fieldnotes://note/../../settings?debug=1</code> is attacker-controlled input. Never perform destructive actions directly from a link without confirmation.</li>
+<li><strong>Least privilege permissions</strong>; block unused ones on Android.</li>
+<li><strong>Disable backups of sensitive data</strong> (Android <code>allowBackup</code> — module 08&#39;s plugin), and clear sensitive state on sign-out.</li>
+<li><strong>Dependency hygiene</strong>: <code>npm audit</code>, lockfiles committed, review new native dependencies like you&#39;d review server code.</li>
+<li><strong>Protect your production update channel</strong> (<code>eas channel:protect</code>) and require reviews for workflow changes — an OTA update is a code deploy to every user.</li>
+</ul>
+<h2 id="the-same-codebase-on-the-web"><a class="anchor" href="#the-same-codebase-on-the-web" aria-hidden="true">#</a>The same codebase on the web</h2>
+<p>Expo Router apps run on the web with <code>react-native-web</code>. Press <code>w</code> in Metro to try it. Most of Field Notes works unchanged; native-only modules need fallbacks (<code>Platform.OS === &#39;web&#39;</code> checks or <code>.web.tsx</code> files — e.g. SecureStore → <code>localStorage</code>, as in module 07).</p>
+<p>Expo Router can also run <strong>server code</strong>:</p>
+<figure class="code"><figcaption><span>src/app/api/summarize+api.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">POST</span>(<span class="hljs-params"><span class="hljs-attr">request</span>: <span class="hljs-title class_">Request</span></span>) {
+  <span class="hljs-keyword">const</span> { text } = <span class="hljs-keyword">await</span> request.<span class="hljs-title function_">json</span>();
+  <span class="hljs-comment">// Secrets are safe here: this runs on the server, never in the app bundle.</span>
+  <span class="hljs-keyword">const</span> res = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;https://api.example-llm.com/v1/summarize&#x27;</span>, {
+    <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>,
+    <span class="hljs-attr">headers</span>: { <span class="hljs-title class_">Authorization</span>: <span class="hljs-string">`Bearer <span class="hljs-subst">${process.env.LLM_API_KEY}</span>`</span>, <span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json&#x27;</span> },
+    <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({ text }),
+  });
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Response</span>.<span class="hljs-title function_">json</span>(<span class="hljs-keyword">await</span> res.<span class="hljs-title function_">json</span>());
+}</code></pre></figure>
+<p>The native app calls it like any API. Recent SDKs extend this with <strong>server-side rendering, data loaders and middleware</strong> (stable in SDK 58), and server output is the default web output when <code>web.output</code> isn&#39;t set.</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo <span class="hljs-built_in">export</span> --platform web   <span class="hljs-comment"># build the web app (and server bundle)</span>
+eas deploy                       <span class="hljs-comment"># deploy to Expo Hosting</span></code></pre></figure>
+<div class="callout callout-sdk"><div class="callout-title">Static-export metadata in SDK 58</div><p>With <code>web.output: &quot;static&quot;</code>, <code>&lt;Head&gt;</code> from <code>expo-router/head</code> no longer reaches the exported HTML. Export a <code>generateMetadata()</code> function from each route instead (type <code>Metadata</code> from <code>expo-router/server</code>), and put shared tags in <code>src/app/+html.tsx</code>.</p>
+</div><h2 id="upgrading-sdks-without-fear"><a class="anchor" href="#upgrading-sdks-without-fear" aria-hidden="true">#</a>Upgrading SDKs without fear</h2>
+<p>Expo releases about three SDKs a year, each tracking a React Native version. Staying within one or two SDKs of current keeps upgrades small and keeps you on supported store toolchains (Apple and Google raise minimum SDK requirements yearly).</p>
+<p>A calm routine:</p>
+<ol>
+<li><p><strong>Read the changelog and the upgrade guide</strong> for the target SDK (and for any SDKs you skip). Note breaking changes for packages you use.</p>
+</li>
+<li><p><strong>Upgrade on a branch</strong>, one SDK at a time:</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install expo@^58.0.0 --fix
+npx expo-doctor@latest</code></pre></figure>
+</li>
+<li><p><strong>Run codemods</strong> mentioned in the release notes (e.g. Expo Router import changes, vector-icons migration).</p>
+</li>
+<li><p><strong>Regenerate native projects</strong> (<code>npx expo prebuild --clean</code>) and rebuild development builds. CNG is what makes this step trivial.</p>
+</li>
+<li><p><strong>Run tests + E2E flows</strong>, then click through every screen on both platforms, including dark mode and large text.</p>
+</li>
+<li><p>Ship a new <strong>store build</strong> — SDK upgrades change the runtime version, so they can&#39;t go out as OTA updates.</p>
+</li>
+</ol>
+<p>Coding agents are genuinely good at this: Expo publishes an <strong><code>expo-upgrade</code> skill</strong> for Claude Code, Codex and others that walks through the steps, applies codemods and reads the right migration guides.</p>
+<div class="callout callout-note"><div class="callout-title">EAS → Expo naming</div><p>Expo renamed its cloud services in 2026: EAS Build → <strong>Expo Build</strong>, EAS Update → <strong>Expo Update</strong>, EAS Submit → <strong>Expo Submit</strong>, EAS Workflows → <strong>Expo Workflows</strong>, EAS Hosting → <strong>Expo Hosting</strong>, and so on. The services didn&#39;t change, and the <code>eas</code> CLI, <code>eas.json</code> and <code>EAS_*</code> variables keep their names. Older tutorials use the old names.</p>
+</div><div class="callout callout-exercise"><div class="callout-title">Production-readiness pass</div><ol>
+<li>Add <code>expo-observe</code> with <code>ObserveRoot</code>, <code>markInteractive()</code> after your readiness check, and the Expo Router integration. Make a production-profile build and find your startup metrics in the dashboard.</li>
+<li>Measure bundle size and remove one unnecessary heavy dependency.</li>
+<li>Audit Field Notes against the security checklist and fix at least two issues.</li>
+<li>Run the app on the web. Add web fallbacks for SecureStore and the camera, and create an API route for any call that needs a secret.</li>
+<li>Write an <code>UPGRADING.md</code> for your team with the routine above and your app-specific checks.</li>
+</ol>
+</div><section class="quiz" id="quiz-13" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">Where should a third-party API key with billing access live?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">In an <code>EXPO_PUBLIC_</code> variable</button><button type="button" class="quiz-opt" data-correct="0">In SecureStore, set on first launch</button><button type="button" class="quiz-opt" data-correct="1">On a server — e.g. in an Expo Router API route&#39;s environment</button><button type="button" class="quiz-opt" data-correct="0">Obfuscated inside the JS bundle</button></div>
+<div class="quiz-explain" hidden>Anything shipped to devices can be extracted. Privileged keys belong server-side.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">Why tag error reports with the OTA update ID?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1">To tell whether a crash was introduced by a specific update, so you can roll it back</button><button type="button" class="quiz-opt" data-correct="0">Because Apple requires it</button><button type="button" class="quiz-opt" data-correct="0">To reduce bundle size</button><button type="button" class="quiz-opt" data-correct="0">It&#39;s needed for source maps to upload</button></div>
+<div class="quiz-explain" hidden>Updates change code without changing the store version; the update ID identifies which code was running.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">Can an SDK upgrade be shipped as an over-the-air update?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Yes, always</button><button type="button" class="quiz-opt" data-correct="1">No — it changes native code and the runtime version, so it needs a new store build</button><button type="button" class="quiz-opt" data-correct="0">Only on Android</button><button type="button" class="quiz-opt" data-correct="0">Only with the <code>appVersion</code> policy</button></div>
+<div class="quiz-explain" hidden>SDK upgrades change the native binary.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">What does <code>ObserveRoot.wrap(RootLayout)</code> measure on its own?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Every network request</button><button type="button" class="quiz-opt" data-correct="1">Time to first render</button><button type="button" class="quiz-opt" data-correct="0">Memory leaks</button><button type="button" class="quiz-opt" data-correct="0">Crash-free sessions</button></div>
+<div class="quiz-explain" hidden>The wrapper measures time to first render; <code>markInteractive()</code> adds time to interactive.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="production">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="updates-and-cicd.html"><small>Previous</small>Over-the-air updates &amp; CI/CD</a>
+      <a class="next" href="capstone.html"><small>Next</small>Capstone: ship Field Notes</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#performance-what-users-feel">Performance: what users feel</a></li><li><a href="#observability">Observability</a></li><li><a href="#security-checklist">Security checklist</a></li><li><a href="#the-same-codebase-on-the-web">The same codebase on the web</a></li><li><a href="#upgrading-sdks-without-fear">Upgrading SDKs without fear</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

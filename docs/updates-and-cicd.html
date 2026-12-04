@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Over-the-air updates &amp; CI/CD · Expo Dev Course</title>
+<meta name="description" content="Ship JavaScript fixes in minutes with Expo Update, keep updates compatible with runtime versions and fingerprints, recover safely with rollbacks, and automate everything with Expo Workflows.">
+<meta property="og:title" content="Over-the-air updates &amp; CI/CD · Expo Dev Course">
+<meta property="og:description" content="Ship JavaScript fixes in minutes with Expo Update, keep updates compatible with runtime versions and fingerprints, recover safely with rollbacks, and automate everything with Expo Workflows.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd" aria-current="page"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="updates-and-cicd">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 4 · Shipping · Module 12 · 75 min</div>
+    <h1>Over-the-air updates &amp; CI/CD</h1>
+    <p class="lede">Ship JavaScript fixes in minutes with Expo Update, keep updates compatible with runtime versions and fingerprints, recover safely with rollbacks, and automate everything with Expo Workflows.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Explain what an OTA update can and cannot change</li><li>Configure runtime versions, channels and branches</li><li>Control when updates download and apply</li><li>Automate previews and production deploys with Expo Workflows</li></ul></div>
+    <div class="prose"><h2 id="what-an-update-is"><a class="anchor" href="#what-an-update-is" aria-hidden="true">#</a>What an update is</h2>
+<p>An Expo app has two layers: the <strong>native binary</strong> (compiled Swift/Kotlin/C++, from the store) and the <strong>JavaScript bundle + assets</strong> it runs. <code>expo-updates</code> lets the binary download a newer JS bundle and assets from a server and run them — an <strong>over-the-air (OTA) update</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Can change with an update</th>
+<th>Needs a new store build</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JS/TS code, React components, styles</td>
+<td>Adding or upgrading a native library</td>
+</tr>
+<tr>
+<td>Images, fonts loaded at runtime, JSON</td>
+<td>Config plugin options, permissions, entitlements</td>
+</tr>
+<tr>
+<td>Business logic, copy, bug fixes</td>
+<td>App icon, splash, app name, bundle ID</td>
+</tr>
+<tr>
+<td>New screens built from existing native modules</td>
+<td>SDK upgrades</td>
+</tr>
+</tbody></table>
+<p>Store policies permit OTA updates of interpreted code as long as you don&#39;t change the app&#39;s primary purpose or bypass review for features that would need it. Use updates for fixes and iteration, not to ship a different app.</p>
+<h2 id="setup"><a class="anchor" href="#setup" aria-hidden="true">#</a>Setup</h2>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install expo-updates
+eas update:configure</code></pre></figure>
+<p>This writes <code>updates.url</code> (your project&#39;s update endpoint) and a <code>runtimeVersion</code> to app config, and sets <code>channel</code> on your <code>preview</code> and <code>production</code> profiles in <code>eas.json</code>. Then rebuild — the binary must contain <code>expo-updates</code> and know its channel.</p>
+<h2 id="runtime-versions-the-compatibility-contract"><a class="anchor" href="#runtime-versions-the-compatibility-contract" aria-hidden="true">#</a>Runtime versions: the compatibility contract</h2>
+<p>An update must only run on binaries with <strong>compatible native code</strong>; otherwise JS might call a native module that doesn&#39;t exist and crash. The <code>runtimeVersion</code> is that contract: an update is only delivered to builds with the <em>same</em> runtime version.</p>
+<figure class="code"><figcaption><span>app.json (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;expo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;runtimeVersion&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;policy&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fingerprint&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span></code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Runtime version is…</th>
+<th>Trade-off</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&quot;appVersion&quot;</code></td>
+<td>your <code>version</code> (e.g. <code>1.4.0</code>)</td>
+<td>Simple; <strong>you</strong> must bump <code>version</code> whenever native code changes</td>
+</tr>
+<tr>
+<td><code>&quot;fingerprint&quot;</code></td>
+<td>a hash of all native inputs (packages with native code, config plugins, app config native fields)</td>
+<td>Automatic and safe; changes whenever anything native changes</td>
+</tr>
+<tr>
+<td>a literal string</td>
+<td>whatever you set</td>
+<td>Full manual control</td>
+</tr>
+</tbody></table>
+<p><code>fingerprint</code> is the safest default: you can&#39;t accidentally ship JS that needs native code an old binary lacks. Check what changed with <code>npx @expo/fingerprint</code>.</p>
+<h2 id="channels-and-branches"><a class="anchor" href="#channels-and-branches" aria-hidden="true">#</a>Channels and branches</h2>
+<ul>
+<li>A <strong>channel</strong> is baked into each build at build time (<code>&quot;channel&quot;: &quot;production&quot;</code> in the profile).</li>
+<li>A <strong>branch</strong> is an ordered list of updates, like a git branch.</li>
+<li>Each channel <strong>points to</strong> a branch. By default, channel <code>production</code> → branch <code>production</code>.</li>
+</ul>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">eas update --channel preview --message <span class="hljs-string">&quot;Fix photo rotation&quot;</span> --environment preview
+eas update --channel production --message <span class="hljs-string">&quot;Fix photo rotation&quot;</span> --environment production</code></pre></figure>
+<p><code>--environment</code> selects which Expo environment variables are inlined (required in SDK 55+). Because channels point at branches, you can do things like test an update on <code>preview</code>, then repoint or republish it to production, or point a channel at a different branch entirely.</p>
+<h2 id="controlling-when-updates-apply"><a class="anchor" href="#controlling-when-updates-apply" aria-hidden="true">#</a>Controlling when updates apply</h2>
+<p>By default, a release build <strong>checks for an update on launch</strong>, downloads it in the background, and runs it on the <strong>next</strong> cold start. That&#39;s safe and invisible, but a fix can take two launches to reach a user.</p>
+<p>For faster adoption, use the <code>useUpdates</code> hook to offer a reload when an update has downloaded:</p>
+<figure class="code"><figcaption><span>src/components/update-banner.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Updates</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-updates&#x27;</span>;
+<span class="hljs-keyword">import</span> { useEffect } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Pressable</span>, <span class="hljs-title class_">Text</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">UpdateBanner</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { isUpdateAvailable, isUpdatePending } = <span class="hljs-title class_">Updates</span>.<span class="hljs-title function_">useUpdates</span>();
+
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">if</span> (isUpdateAvailable) <span class="hljs-title class_">Updates</span>.<span class="hljs-title function_">fetchUpdateAsync</span>();
+  }, [isUpdateAvailable]);
+
+  <span class="hljs-keyword">if</span> (!isUpdatePending) <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Pressable</span> <span class="hljs-attr">onPress</span>=<span class="hljs-string">{()</span> =&gt;</span> Updates.reloadAsync()} accessibilityRole=&quot;button&quot;&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">Text</span>&gt;</span>A new version of Field Notes is ready — tap to restart.<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">Pressable</span>&gt;</span></span>
+  );
+}</code></pre></figure>
+<p>Call <code>Updates.checkForUpdateAsync()</code> when the app returns to the foreground to catch updates for long-running sessions. <code>updates.checkAutomatically</code> and <code>fallbackToCacheTimeout</code> in app config tune launch behaviour.</p>
+<div class="callout callout-warn"><div class="callout-title">Test updates in release builds</div><p>Development builds load JS from Metro, so they don&#39;t exercise the update path. Test with a <strong>preview</strong> build: publish to <code>preview</code>, force-quit and relaunch (twice with default settings). Development builds can also <em>load</em> published updates from their Extensions tab — handy for reviewing someone&#39;s PR.</p>
+</div><h2 id="safe-releases-rollouts-rollbacks-and-pausing"><a class="anchor" href="#safe-releases-rollouts-rollbacks-and-pausing" aria-hidden="true">#</a>Safe releases: rollouts, rollbacks and pausing</h2>
+<p>Treat production updates like deployments:</p>
+<ul>
+<li><strong>Rollouts.</strong> Publish to a percentage of users first, watch errors, then increase. See <a href="https://docs.expo.dev/eas-update/rollouts/" target="_blank" rel="noopener">Expo&#39;s rollout docs</a> for the commands.</li>
+<li><strong>Rollback.</strong> <code>eas update:rollback</code> republishes a previous update (or tells clients to fall back to the update embedded in the binary). <code>eas update:republish --group &lt;id&gt;</code> re-publishes a specific known-good update.</li>
+<li><strong>Pause.</strong> <code>eas channel:pause production</code> stops serving new updates without changing what users already have; <code>eas channel:resume</code> resumes.</li>
+<li><strong>Protect.</strong> <code>eas channel:protect production</code> restricts who can publish to it.</li>
+</ul>
+<p><code>expo-updates</code> also has built-in <strong>emergency launch</strong> protection: if a new update crashes on launch, the app falls back to the previous working bundle.</p>
+<h2 id="cicd-with-expo-workflows"><a class="anchor" href="#cicd-with-expo-workflows" aria-hidden="true">#</a>CI/CD with Expo Workflows</h2>
+<p><strong>Expo Workflows</strong> is Expo&#39;s CI/CD service. Workflows are YAML files in <code>.eas/workflows/</code>, triggered by GitHub events (once you link the repo in the Expo dashboard), schedules, or <code>eas workflow:run</code>. Jobs run on Expo&#39;s macOS and Linux machines and include pre-packaged types: <code>build</code>, <code>submit</code>, <code>update</code>, <code>fingerprint</code>, <code>get-build</code>, <code>maestro</code>, <code>slack</code>, plus custom steps.</p>
+<h3 id="preview-update-on-every-push"><a class="anchor" href="#preview-update-on-every-push" aria-hidden="true">#</a>Preview update on every push</h3>
+<figure class="code"><figcaption><span>.eas/workflows/publish-preview-update.yml</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">Publish</span> <span class="hljs-string">preview</span> <span class="hljs-string">update</span>
+
+<span class="hljs-attr">on:</span>
+  <span class="hljs-attr">push:</span>
+    <span class="hljs-attr">branches:</span> [<span class="hljs-string">&#x27;*&#x27;</span>]
+
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">publish_preview_update:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">Publish</span> <span class="hljs-string">preview</span> <span class="hljs-string">update</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">update</span>
+    <span class="hljs-attr">params:</span>
+      <span class="hljs-attr">branch:</span> <span class="hljs-string">${{</span> <span class="hljs-string">github.ref_name</span> <span class="hljs-string">||</span> <span class="hljs-string">&#x27;test&#x27;</span> <span class="hljs-string">}}</span></code></pre></figure>
+<p>Every branch gets its own update branch. Reviewers open it from the Expo dashboard (QR code) or from a development build — no local checkout needed.</p>
+<h3 id="the-golden-production-workflow"><a class="anchor" href="#the-golden-production-workflow" aria-hidden="true">#</a>The &quot;golden&quot; production workflow</h3>
+<p>On every push to <code>main</code>: compute the native fingerprint; if a store build with that fingerprint already exists, ship an <strong>OTA update</strong>; if not, <strong>build and submit</strong> a new binary. Here it is for Android (iOS is the same jobs with <code>platform: ios</code>):</p>
+<figure class="code"><figcaption><span>.eas/workflows/deploy-to-production.yml</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-yaml"><span class="hljs-attr">name:</span> <span class="hljs-string">Deploy</span> <span class="hljs-string">to</span> <span class="hljs-string">production</span>
+
+<span class="hljs-attr">on:</span>
+  <span class="hljs-attr">push:</span>
+    <span class="hljs-attr">branches:</span> [<span class="hljs-string">&#x27;main&#x27;</span>]
+
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">fingerprint:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">Fingerprint</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">fingerprint</span>
+    <span class="hljs-attr">environment:</span> <span class="hljs-string">production</span>
+
+  <span class="hljs-attr">get_android_build:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">Check</span> <span class="hljs-string">for</span> <span class="hljs-string">existing</span> <span class="hljs-string">Android</span> <span class="hljs-string">build</span>
+    <span class="hljs-attr">needs:</span> [<span class="hljs-string">fingerprint</span>]
+    <span class="hljs-attr">type:</span> <span class="hljs-string">get-build</span>
+    <span class="hljs-attr">params:</span>
+      <span class="hljs-attr">fingerprint_hash:</span> <span class="hljs-string">${{</span> <span class="hljs-string">needs.fingerprint.outputs.android_fingerprint_hash</span> <span class="hljs-string">}}</span>
+      <span class="hljs-attr">profile:</span> <span class="hljs-string">production</span>
+
+  <span class="hljs-attr">build_android:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">Build</span> <span class="hljs-string">Android</span>
+    <span class="hljs-attr">needs:</span> [<span class="hljs-string">get_android_build</span>]
+    <span class="hljs-attr">if:</span> <span class="hljs-string">${{</span> <span class="hljs-type">!needs.get_android_build.outputs.build_id</span> <span class="hljs-string">}}</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">build</span>
+    <span class="hljs-attr">params:</span>
+      <span class="hljs-attr">platform:</span> <span class="hljs-string">android</span>
+      <span class="hljs-attr">profile:</span> <span class="hljs-string">production</span>
+
+  <span class="hljs-attr">submit_android_build:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">Submit</span> <span class="hljs-string">Android</span> <span class="hljs-string">build</span>
+    <span class="hljs-attr">needs:</span> [<span class="hljs-string">build_android</span>]
+    <span class="hljs-attr">type:</span> <span class="hljs-string">submit</span>
+    <span class="hljs-attr">params:</span>
+      <span class="hljs-attr">build_id:</span> <span class="hljs-string">${{</span> <span class="hljs-string">needs.build_android.outputs.build_id</span> <span class="hljs-string">}}</span>
+
+  <span class="hljs-attr">publish_android_update:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">Publish</span> <span class="hljs-string">Android</span> <span class="hljs-string">update</span>
+    <span class="hljs-attr">needs:</span> [<span class="hljs-string">get_android_build</span>]
+    <span class="hljs-attr">if:</span> <span class="hljs-string">${{</span> <span class="hljs-string">needs.get_android_build.outputs.build_id</span> <span class="hljs-string">}}</span>
+    <span class="hljs-attr">type:</span> <span class="hljs-string">update</span>
+    <span class="hljs-attr">params:</span>
+      <span class="hljs-attr">branch:</span> <span class="hljs-string">production</span>
+      <span class="hljs-attr">platform:</span> <span class="hljs-string">android</span></code></pre></figure>
+<p>Combined with <code>runtimeVersion: { policy: &quot;fingerprint&quot; }</code>, this gives you a pipeline where <strong>a merged PR always reaches users by the fastest safe route</strong> — minutes for JS-only changes, a store build when native code changed.</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">eas workflow:validate .eas/workflows/deploy-to-production.yml
+eas workflow:run .eas/workflows/deploy-to-production.yml</code></pre></figure>
+<div class="callout callout-tip"><div class="callout-title">Add tests to the pipeline</div><p>Run Jest in a custom job with <code>steps</code> (<code>eas/checkout</code>, <code>eas/install_node_modules</code>, then <code>npm test</code>), and add a <code>maestro</code> job that runs your E2E flows against a fresh build before submitting. Use <code>needs:</code> to make deploy jobs depend on them. If you already use GitHub Actions, the same <code>eas</code> commands work there with an <code>EXPO_TOKEN</code> secret.</p>
+</div><div class="callout callout-exercise"><div class="callout-title">Ship a fix over the air</div><ol>
+<li>Run <code>eas update:configure</code>, set <code>runtimeVersion</code> to the <code>fingerprint</code> policy, and rebuild your <code>preview</code> build.</li>
+<li>Change some visible copy, run <code>eas update --channel preview --message &quot;copy tweak&quot; --environment preview</code>, and watch it arrive on the preview build after relaunching.</li>
+<li>Add <code>UpdateBanner</code> so updates apply with one tap.</li>
+<li>Add a native package (e.g. <code>expo-haptics</code> if you haven&#39;t), and run <code>npx @expo/fingerprint</code> before and after to see the runtime version change. Explain why an update published now wouldn&#39;t reach the old build.</li>
+<li>Link your GitHub repo in the Expo dashboard and add the preview-update workflow. Push a branch and open its update from the dashboard.</li>
+<li>Stretch: add the golden production workflow for one platform, with a Jest job it depends on.</li>
+</ol>
+</div><section class="quiz" id="quiz-12" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">Which change can be shipped as an OTA update?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1">Fixing a bug in a React component&#39;s logic</button><button type="button" class="quiz-opt" data-correct="0">Adding <code>expo-camera</code> to the project</button><button type="button" class="quiz-opt" data-correct="0">Changing the iOS camera permission string</button><button type="button" class="quiz-opt" data-correct="0">Upgrading from SDK 57 to SDK 58</button></div>
+<div class="quiz-explain" hidden>Updates replace JS and assets. Anything that changes the native binary needs a new build.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">With the <code>fingerprint</code> runtime version policy, what happens when you add a native library?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Nothing until you bump <code>version</code></button><button type="button" class="quiz-opt" data-correct="1">The runtime version changes, so new updates won&#39;t be delivered to older binaries that lack the library</button><button type="button" class="quiz-opt" data-correct="0">Old binaries download the library automatically</button><button type="button" class="quiz-opt" data-correct="0">The update fails to publish</button></div>
+<div class="quiz-explain" hidden>The fingerprint hashes native inputs, keeping updates compatible with the binaries that receive them.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">By default, when does a downloaded update start running?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Immediately, mid-session</button><button type="button" class="quiz-opt" data-correct="1">On the next cold start of the app</button><button type="button" class="quiz-opt" data-correct="0">After the user reinstalls</button><button type="button" class="quiz-opt" data-correct="0">Only after approving in the App Store</button></div>
+<div class="quiz-explain" hidden>Default behaviour downloads in the background and applies on next launch; <code>useUpdates</code> + <code>reloadAsync</code> can apply sooner.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">In the golden workflow, why is there a <code>get-build</code> job after <code>fingerprint</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">To download the source code</button><button type="button" class="quiz-opt" data-correct="1">To check whether a store build matching the current native fingerprint already exists, deciding between an OTA update and a new build</button><button type="button" class="quiz-opt" data-correct="0">To submit to the stores</button><button type="button" class="quiz-opt" data-correct="0">To run tests</button></div>
+<div class="quiz-explain" hidden>If a compatible binary exists, an update is enough; otherwise the workflow builds and submits.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="updates-and-cicd">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="build-and-submit.html"><small>Previous</small>Building, signing &amp; submitting to the stores</a>
+      <a class="next" href="production.html"><small>Next</small>Running in production — performance, observability, web &amp; upgrades</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#what-an-update-is">What an update is</a></li><li><a href="#setup">Setup</a></li><li><a href="#runtime-versions-the-compatibility-contract">Runtime versions: the compatibility contract</a></li><li><a href="#channels-and-branches">Channels and branches</a></li><li><a href="#controlling-when-updates-apply">Controlling when updates apply</a></li><li><a href="#safe-releases-rollouts-rollbacks-and-pausing">Safe releases: rollouts, rollbacks and pausing</a></li><li><a href="#cicd-with-expo-workflows">CI/CD with Expo Workflows</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

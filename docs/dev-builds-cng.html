@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development builds, prebuild &amp; config plugins · Expo Dev Course</title>
+<meta name="description" content="Graduate from Expo Go to your own development build, understand exactly what prebuild generates, and customise native projects with config plugins instead of hand edits.">
+<meta property="og:title" content="Development builds, prebuild &amp; config plugins · Expo Dev Course">
+<meta property="og:description" content="Graduate from Expo Go to your own development build, understand exactly what prebuild generates, and customise native projects with config plugins instead of hand edits.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng" aria-current="page"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="dev-builds-cng">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 3 · Going native · Module 08 · 70 min</div>
+    <h1>Development builds, prebuild &amp; config plugins</h1>
+    <p class="lede">Graduate from Expo Go to your own development build, understand exactly what prebuild generates, and customise native projects with config plugins instead of hand edits.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Create development builds locally and in the cloud</li><li>Explain what Continuous Native Generation does and why native folders aren&#39;t committed</li><li>Configure native settings with expo-build-properties</li><li>Write your own config plugin</li></ul></div>
+    <div class="prose"><h2 id="why-you-outgrow-expo-go"><a class="anchor" href="#why-you-outgrow-expo-go" aria-hidden="true">#</a>Why you outgrow Expo Go</h2>
+<p>By now Field Notes needs things Expo Go can&#39;t give it: your own permission strings, embedded fonts, Sign in with Apple, push on Android, and soon your own native code. The answer is a <strong>development build</strong> — your actual app binary, plus <code>expo-dev-client</code>, which adds a launcher screen, a better dev menu, and the ability to load any JS bundle (from Metro, or from an update — module 12).</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install expo-dev-client</code></pre></figure>
+<p>You rebuild the development build <strong>only when native code changes</strong> — adding a native library, changing a config plugin option, bumping the SDK. Everyday JS work still hot-reloads through Metro exactly like before.</p>
+<h2 id="building-it-local-or-cloud"><a class="anchor" href="#building-it-local-or-cloud" aria-hidden="true">#</a>Building it: local or cloud</h2>
+<p><strong>Locally</strong> (needs Xcode for iOS, Android Studio/SDK for Android):</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo run:ios                 <span class="hljs-comment"># builds, installs and launches on the iOS Simulator</span>
+npx expo run:ios --device        <span class="hljs-comment"># on a connected iPhone (needs signing)</span>
+npx expo run:android             <span class="hljs-comment"># emulator or connected device</span></code></pre></figure>
+<p>These commands run <code>prebuild</code> for you if <code>ios/</code> or <code>android/</code> don&#39;t exist yet, compile with the native toolchain, install the app and start Metro.</p>
+<p><strong>In the cloud</strong> with Expo Build (EAS Build) — no Xcode or Android Studio required, and it handles iOS signing for you:</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npm install -g eas-cli
+eas login
+eas build:configure                                <span class="hljs-comment"># creates eas.json</span>
+eas build --profile development --platform android
+eas build --profile development --platform ios     <span class="hljs-comment"># registered devices, or simulator builds</span></code></pre></figure>
+<p><code>eas build:configure</code> creates a <code>development</code> profile with <code>&quot;developmentClient&quot;: true</code> and <code>&quot;distribution&quot;: &quot;internal&quot;</code>. For the iOS Simulator, add a profile with <code>&quot;ios&quot;: { &quot;simulator&quot;: true }</code>. When the build finishes you get a QR code / link to install it; <strong>Expo Orbit</strong> (a menu-bar app) installs builds onto simulators and devices in one click. Module 11 covers <code>eas.json</code> in depth.</p>
+<p>Then start Metro as usual — <code>npx expo start</code> detects <code>expo-dev-client</code> and serves your development build instead of Expo Go.</p>
+<div class="callout callout-tip"><div class="callout-title">The day-to-day loop</div><p>Install the dev build once → <code>npx expo start</code> → edit JS all day. When you add a native dependency, <code>expo start</code> usually warns you that the JS references native code the binary doesn&#39;t contain; that&#39;s your cue to rebuild. Tools like <code>@expo/fingerprint</code> hash your native inputs so CI can tell when a rebuild is actually needed.</p>
+</div><h2 id="continuous-native-generation-cng"><a class="anchor" href="#continuous-native-generation-cng" aria-hidden="true">#</a>Continuous Native Generation (CNG)</h2>
+<p><code>npx expo prebuild</code> generates the <code>ios/</code> and <code>android/</code> projects from:</p>
+<ol>
+<li>The Expo <strong>template</strong> for your SDK version (a clean React Native app),</li>
+<li>Your <strong>app config</strong> (<code>name</code>, <code>bundleIdentifier</code>, <code>icon</code>, <code>scheme</code>, <code>ios.infoPlist</code>, <code>android.permissions</code>…),</li>
+<li><strong>Autolinking</strong> of every installed package with native code,</li>
+<li>Every <strong>config plugin</strong> listed in <code>plugins</code> (and those that packages apply automatically).</li>
+</ol>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo prebuild            <span class="hljs-comment"># generate if missing / apply changes</span>
+npx expo prebuild --clean    <span class="hljs-comment"># delete and regenerate from scratch</span></code></pre></figure>
+<p>Because the native projects are a pure function of your config, the default <code>.gitignore</code> excludes <code>/ios</code> and <code>/android</code>. Benefits:</p>
+<ul>
+<li><strong>Upgrades are easy.</strong> Bumping the SDK means regenerating from a new template, not merging Xcode project diffs by hand.</li>
+<li><strong>No drift.</strong> Every machine and CI job produces the same native project.</li>
+<li><strong>Reviewable changes.</strong> Native changes show up as small, readable diffs to <code>app.json</code> or a plugin file.</li>
+</ul>
+<div class="callout callout-warn"><div class="callout-title">Hand edits get wiped</div><p>If you open <code>ios/</code> in Xcode and change a setting, the next <code>prebuild --clean</code> (and every cloud build, which runs prebuild) throws it away. Express every native change as app config or a config plugin. It&#39;s fine to <em>open</em> the generated projects to debug: <code>xed ios</code> or Android Studio on <code>android/</code>.</p>
+</div><p>You <em>can</em> commit native folders and maintain them manually (that&#39;s how existing React Native apps adopt Expo). It works — Expo Build, Update and the SDK all support it — but you give up the upgrade and consistency benefits. Prefer CNG for new apps.</p>
+<h2 id="app-config-covers-a-lot"><a class="anchor" href="#app-config-covers-a-lot" aria-hidden="true">#</a>App config covers a lot</h2>
+<p>Before writing any plugin, check whether app config already exposes the setting:</p>
+<figure class="code"><figcaption><span>app.json (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;expo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;ios&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;bundleIdentifier&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;dev.yourname.fieldnotes&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;supportsTablet&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;infoPlist&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;UIBackgroundModes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;remote-notification&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;config&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;usesNonExemptEncryption&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;usesAppleSignIn&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;android&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;package&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;dev.yourname.fieldnotes&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;adaptiveIcon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;foregroundImage&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;./assets/images/adaptive-icon.png&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;backgroundColor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;#F6F3EE&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;permissions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;android.permission.CAMERA&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;blockedPermissions&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;android.permission.RECORD_AUDIO&quot;</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<p><code>ios.infoPlist</code> and <code>ios.entitlements</code> are escape hatches for arbitrary keys. <code>android.blockedPermissions</code> removes permissions that libraries add but you don&#39;t use — reviewers notice unexplained permissions.</p>
+<h2 id="expo-build-properties"><a class="anchor" href="#expo-build-properties" aria-hidden="true">#</a>expo-build-properties</h2>
+<p>Build-system settings (deployment targets, Gradle/Kotlin options, static frameworks, R8) go through the <code>expo-build-properties</code> plugin:</p>
+<figure class="code"><figcaption><span>app.json (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">[</span><span class="hljs-string">&quot;expo-build-properties&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;ios&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;useFrameworks&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;static&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;android&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;enableMinifyInReleaseBuilds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;enableShrinkResourcesInReleaseBuilds&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span></code></pre></figure>
+<div class="callout callout-sdk"><div class="callout-title">R8 is on by default in SDK 58</div><p>New Android release builds enable R8 minification (<code>android.enableMinifyInReleaseBuilds=true</code> in <code>gradle.properties</code>). It shrinks your app noticeably. Libraries that rely on reflection may need ProGuard keep rules; to opt out, set <code>enableMinifyInReleaseBuilds: false</code> via <code>expo-build-properties</code>. iOS apps built with SDK 58 also adopt the UIKit <strong>scene-based life cycle</strong> required by the iOS 27 SDK — prebuild generates a <code>SceneDelegate</code> for you, but custom <code>AppDelegate</code> code may need migrating.</p>
+</div><h2 id="writing-a-config-plugin"><a class="anchor" href="#writing-a-config-plugin" aria-hidden="true">#</a>Writing a config plugin</h2>
+<p>A config plugin is a function <code>(config, props) =&gt; config</code> that registers <strong>mods</strong> — callbacks that edit a specific native file during prebuild. Expo provides typed helpers for the common files: <code>withInfoPlist</code>, <code>withEntitlementsPlist</code>, <code>withAndroidManifest</code>, <code>withStringsXml</code>, <code>withAppBuildGradle</code>, <code>withPodfile</code>, and more.</p>
+<p>Let&#39;s write one for Field Notes that disables Android&#39;s auto-backup (so a restored phone doesn&#39;t resurrect a signed-in session) and adds a custom iOS Info.plist key:</p>
+<figure class="code"><figcaption><span>plugins/with-field-notes-native.js</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> { withAndroidManifest, withInfoPlist, <span class="hljs-title class_">AndroidConfig</span> } = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;expo/config-plugins&#x27;</span>);
+
+<span class="hljs-comment">/** <span class="hljs-doctag">@type</span> {<span class="hljs-type">import(&#x27;expo/config-plugins&#x27;).ConfigPlugin&lt;{ allowBackup?: boolean; supportEmail: string </span>}&gt;} */</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">withFieldNotesNative</span> = (<span class="hljs-params">config, { allowBackup = <span class="hljs-literal">false</span>, supportEmail }</span>) =&gt; {
+  config = <span class="hljs-title function_">withAndroidManifest</span>(config, <span class="hljs-function">(<span class="hljs-params">cfg</span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> app = <span class="hljs-title class_">AndroidConfig</span>.<span class="hljs-property">Manifest</span>.<span class="hljs-title function_">getMainApplicationOrThrow</span>(cfg.<span class="hljs-property">modResults</span>);
+    app.<span class="hljs-property">$</span>[<span class="hljs-string">&#x27;android:allowBackup&#x27;</span>] = <span class="hljs-title class_">String</span>(allowBackup);
+    <span class="hljs-keyword">return</span> cfg;
+  });
+
+  config = <span class="hljs-title function_">withInfoPlist</span>(config, <span class="hljs-function">(<span class="hljs-params">cfg</span>) =&gt;</span> {
+    cfg.<span class="hljs-property">modResults</span>.<span class="hljs-property">FieldNotesSupportEmail</span> = supportEmail;
+    <span class="hljs-keyword">return</span> cfg;
+  });
+
+  <span class="hljs-keyword">return</span> config;
+};
+
+<span class="hljs-variable language_">module</span>.<span class="hljs-property">exports</span> = withFieldNotesNative;</code></pre></figure>
+<figure class="code"><figcaption><span>app.json (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-attr">&quot;plugins&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;./plugins/with-field-notes-native&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;allowBackup&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;supportEmail&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;help@fieldnotes.dev&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">]</span></code></pre></figure>
+<p>Verify without building anything:</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo prebuild --clean --no-install
+grep allowBackup android/app/src/main/AndroidManifest.xml
+/usr/libexec/PlistBuddy -c <span class="hljs-string">&quot;Print :FieldNotesSupportEmail&quot;</span> ios/FieldNotes/Info.plist   <span class="hljs-comment"># macOS</span></code></pre></figure>
+<p>Plugin rules of thumb:</p>
+<ul>
+<li><strong>Be idempotent.</strong> Running prebuild twice must give the same result — check before you append.</li>
+<li><strong>Prefer typed mods</strong> over <code>withDangerousMod</code> (raw file access). Use the dangerous variant only for files without a helper, like copying an asset into the native project.</li>
+<li><strong>Keep them small and named.</strong> One plugin per concern; publish to npm if you reuse them across apps.</li>
+<li>Look at how existing Expo packages&#39; <code>plugin/</code> directories are written — they&#39;re excellent references.</li>
+</ul>
+<div class="callout callout-pro"><div class="callout-title">Native &quot;code&quot; via plugins vs modules</div><p>Config plugins change <strong>configuration and project files</strong>. When you need new native <em>behaviour</em> — calling an iOS API, rendering a native view — that&#39;s a native module (next module). Many real features use both: a module for the code, and a plugin that adds the entitlement, Info.plist keys or Gradle dependency it needs.</p>
+</div><div class="callout callout-exercise"><div class="callout-title">Ship your first development build</div><ol>
+<li>Install <code>expo-dev-client</code> and create a development build for at least one platform — locally with <code>npx expo run:*</code>, or in the cloud with <code>eas build --profile development</code>.</li>
+<li>Confirm your permission strings, app name, icon and embedded fonts appear correctly (they didn&#39;t in Expo Go).</li>
+<li>Run <code>npx expo prebuild --clean --no-install</code> and look through <code>ios/</code> and <code>android/</code>. Find where your <code>scheme</code>, permissions and fonts ended up. Then delete both folders again.</li>
+<li>Write <code>with-field-notes-native.js</code>, add it to <code>plugins</code>, and verify its effect with prebuild.</li>
+<li>Use <code>android.blockedPermissions</code> to remove any permission your app doesn&#39;t need (check the merged manifest after prebuild).</li>
+</ol>
+</div><section class="quiz" id="quiz-8" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">When do you need to rebuild your development build?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">After every JavaScript change</button><button type="button" class="quiz-opt" data-correct="1">When native code or native configuration changes, such as adding a native library or changing a config plugin option</button><button type="button" class="quiz-opt" data-correct="0">Once a day, to keep it fresh</button><button type="button" class="quiz-opt" data-correct="0">Only when upgrading Node.js</button></div>
+<div class="quiz-explain" hidden>JS changes are served by Metro. The binary only needs rebuilding when its native contents change.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">You changed a setting directly in Xcode in the generated <code>ios/</code> folder. What happens on the next cloud build?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">The change is uploaded with your project</button><button type="button" class="quiz-opt" data-correct="1">Prebuild regenerates the native project and the hand edit is lost</button><button type="button" class="quiz-opt" data-correct="0">The build fails with a merge conflict</button><button type="button" class="quiz-opt" data-correct="0">Expo detects the change and converts it into a plugin</button></div>
+<div class="quiz-explain" hidden>With CNG, native projects are regenerated from config. Put changes in app config or a config plugin.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">What is a config plugin?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">A Babel plugin that rewrites imports</button><button type="button" class="quiz-opt" data-correct="1">A function that modifies the app config and registers mods that edit native files during prebuild</button><button type="button" class="quiz-opt" data-correct="0">A native module written in Swift</button><button type="button" class="quiz-opt" data-correct="0">A Metro transformer</button></div>
+<div class="quiz-explain" hidden>Config plugins run at prebuild time to change native project files such as Info.plist and AndroidManifest.xml.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">Which tool should you reach for to change the Android minification setting?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">A <code>withDangerousMod</code> plugin that edits <code>build.gradle</code> by regex</button><button type="button" class="quiz-opt" data-correct="1">The <code>expo-build-properties</code> plugin</button><button type="button" class="quiz-opt" data-correct="0">Editing <code>android/gradle.properties</code> and committing it</button><button type="button" class="quiz-opt" data-correct="0">An environment variable in <code>.env</code></button></div>
+<div class="quiz-explain" hidden><code>expo-build-properties</code> exposes build-system settings in a declarative, prebuild-safe way.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="dev-builds-cng">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="authentication.html"><small>Previous</small>Authentication &amp; protected routes</a>
+      <a class="next" href="native-modules.html"><small>Next</small>Writing native code with the Expo Modules API</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#why-you-outgrow-expo-go">Why you outgrow Expo Go</a></li><li><a href="#building-it-local-or-cloud">Building it: local or cloud</a></li><li><a href="#continuous-native-generation-cng">Continuous Native Generation (CNG)</a></li><li><a href="#app-config-covers-a-lot">App config covers a lot</a></li><li><a href="#expo-build-properties">expo-build-properties</a></li><li><a href="#writing-a-config-plugin">Writing a config plugin</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
