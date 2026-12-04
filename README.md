@@ -27,12 +27,13 @@ Every module has runnable code, an exercise that builds up the **Field Notes** a
 
 ## Editing the course
 
-Lessons are Markdown files in `content/`. The site is generated into `docs/` (served by GitHub Pages from the `main` branch, `/docs` folder).
+Lessons are Markdown files in `content/`. The site is generated into `docs/`, and GitHub Pages serves the `gh-pages` branch, which holds a copy of `docs/`.
 
 ```sh
 npm install
 node build.mjs        # regenerates docs/
 npx serve docs        # preview locally
+npm run deploy        # rebuild and publish docs/ to the gh-pages branch
 ```
 
 Markdown extensions:
