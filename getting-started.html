@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expo, the mental model &amp; your first app · Expo Dev Course</title>
+<meta name="description" content="What Expo actually is, how the pieces fit together, and how to get a project running on your phone in minutes.">
+<meta property="og:title" content="Expo, the mental model &amp; your first app · Expo Dev Course">
+<meta property="og:description" content="What Expo actually is, how the pieces fit together, and how to get a project running on your phone in minutes.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started" aria-current="page"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="getting-started">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 1 · Foundations · Module 01 · 50 min</div>
+    <h1>Expo, the mental model &amp; your first app</h1>
+    <p class="lede">What Expo actually is, how the pieces fit together, and how to get a project running on your phone in minutes.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Explain the difference between React Native, the Expo framework and Expo&#39;s cloud services</li><li>Choose between Expo Go and a development build for a given task</li><li>Create, run and edit a new SDK 58 project</li><li>Navigate the default project layout and app config</li></ul></div>
+    <div class="prose"><h2 id="why-expo-exists"><a class="anchor" href="#why-expo-exists" aria-hidden="true">#</a>Why Expo exists</h2>
+<p>React Native lets you write a mobile UI in React and render it with <strong>real native views</strong> — a <code>&lt;View&gt;</code> becomes a <code>UIView</code> on iOS and an <code>android.view.View</code> on Android. That&#39;s the engine. On its own, though, it leaves you with a lot of plumbing: two native projects to maintain, dozens of native libraries to wire up, build signing, store submission, and an upgrade story that historically hurt.</p>
+<p>Expo is the layer that takes that plumbing off your plate. The React Native team itself now recommends starting new apps with a framework, and Expo is the main one. Think of the relationship like this:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Web analogy</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>React</strong></td>
+<td>React</td>
+<td>Components, hooks, state</td>
+</tr>
+<tr>
+<td><strong>React Native</strong></td>
+<td><code>react-dom</code></td>
+<td>Renders React to native views, the JS engine (Hermes), the bridge-less &quot;New Architecture&quot;</td>
+</tr>
+<tr>
+<td><strong>Expo framework</strong> (open source)</td>
+<td>Next.js</td>
+<td>CLI, file-based routing (Expo Router), ~100 native modules (<code>expo-camera</code>, <code>expo-sqlite</code>…), config plugins, Continuous Native Generation</td>
+</tr>
+<tr>
+<td><strong>Expo Services</strong> (cloud, optional)</td>
+<td>Vercel</td>
+<td>Cloud builds, store submission, over-the-air updates, CI workflows, hosting, observability. Historically branded <strong>EAS</strong>; the CLI is still <code>eas</code></td>
+</tr>
+</tbody></table>
+<p>Everything in the framework is free and open source. The cloud services have a free tier and are entirely optional — you can build locally with Xcode/Android Studio and ship with any CI you like. This course uses them because they remove the most friction, and it shows the local alternative where it matters.</p>
+<div class="callout callout-pro"><div class="callout-title">Senior insight</div><p>The single most important idea in modern Expo is <strong>Continuous Native Generation (CNG)</strong>. Your <code>ios/</code> and <code>android/</code> folders are <em>build artifacts</em>, generated from your app config and installed packages by <code>npx expo prebuild</code>. You don&#39;t hand-edit them and you usually don&#39;t commit them. That&#39;s what makes SDK upgrades a <code>package.json</code> change instead of a week of diffing Xcode projects. Module 08 goes deep on this.</p>
+</div><h2 id="expo-go-vs-development-builds"><a class="anchor" href="#expo-go-vs-development-builds" aria-hidden="true">#</a>Expo Go vs development builds</h2>
+<p>There are two ways to run your JavaScript on a device during development:</p>
+<p><strong>Expo Go</strong> is a pre-built app from the App Store / Play Store that already contains the whole Expo SDK. You scan a QR code and your JS loads into it. Zero native tooling — perfect for learning and prototyping.</p>
+<p><strong>A development build</strong> is <em>your own app</em> with the <code>expo-dev-client</code> library added. It contains exactly the native code your project needs — including any third-party native library or your own Swift/Kotlin. You build it once (locally or in the cloud) and then iterate on JS just like Expo Go.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Expo Go</th>
+<th>Development build</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Setup time</td>
+<td>Seconds</td>
+<td>One build (~5–15 min)</td>
+</tr>
+<tr>
+<td>Custom native code / any npm native library</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Your app icon, name, bundle ID, permissions text</td>
+<td>✗</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Push notifications (Android), some Apple capabilities</td>
+<td>Limited</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Matches production behaviour</td>
+<td>Roughly</td>
+<td>Closely</td>
+</tr>
+</tbody></table>
+<p>The rule of thumb: <strong>learn in Expo Go, build real products with a development build.</strong> Every serious Expo app ends up on a development build, and that&#39;s what the later modules assume.</p>
+<div class="callout callout-sdk"><div class="callout-title">Expo Go during SDK transitions</div><p>Expo Go in the stores supports exactly one SDK at a time, and after each SDK release there&#39;s a window where the store version lags. Right after SDK 58 shipped, <code>create-expo-app@latest</code> without a template still created a project for whichever SDK the store Expo Go supported. If you want SDK 58 explicitly, pass the template tag, and use a development build or <code>npx expo start</code> on a simulator (Expo CLI can install a matching Expo Go on Android devices and iOS simulators for you):</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx create-expo-app@latest field-notes --template default@sdk-58</code></pre></figure>
+<p>Check the <a href="https://docs.expo.dev/more/create-expo/" target="_blank" rel="noopener">create-expo-app docs</a> for the current default.</p>
+</div><h2 id="set-up-your-machine"><a class="anchor" href="#set-up-your-machine" aria-hidden="true">#</a>Set up your machine</h2>
+<p>You need:</p>
+<ul>
+<li><strong>Node.js 22.13+ or 24.3+.</strong> SDK 58 doesn&#39;t support odd-numbered Node releases (23, 25). Use <code>fnm</code>, <code>nvm</code> or <code>volta</code> to switch versions.</li>
+<li><strong>A device or simulator.</strong><ul>
+<li>iOS Simulator: macOS + Xcode (from the Mac App Store). Open Xcode once to install components.</li>
+<li>Android Emulator: Android Studio (any OS) → Device Manager → create a recent Pixel image.</li>
+<li>Physical phone: install Expo Go from the store for now.</li>
+</ul>
+</li>
+<li><strong>Git</strong> and an editor. VS Code with the official <strong>Expo Tools</strong> extension gives you app.json autocomplete and debugging.</li>
+</ul>
+<p>Windows and Linux work fine for Android and for everything that runs in the cloud. You only need a Mac to run the iOS Simulator or build iOS locally — cloud builds (module 11) remove even that.</p>
+<h2 id="create-your-first-project"><a class="anchor" href="#create-your-first-project" aria-hidden="true">#</a>Create your first project</h2>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx create-expo-app@latest field-notes
+<span class="hljs-built_in">cd</span> field-notes
+npx expo start</code></pre></figure>
+<p><code>expo start</code> launches <strong>Metro</strong>, the JavaScript bundler, and prints a QR code. Then:</p>
+<ul>
+<li>Press <code>i</code> to open the iOS Simulator, <code>a</code> for the Android emulator, or <code>w</code> for a web browser.</li>
+<li>On a phone, scan the QR code (Camera app on iOS, Expo Go on Android). Phone and computer must be on the same network; if your network blocks it, use <code>npx expo start --tunnel</code>.</li>
+</ul>
+<p>Now open <code>src/app/index.tsx</code>, change some text and save. The app updates in under a second without losing state — that&#39;s <strong>Fast Refresh</strong>.</p>
+<div class="callout callout-tip"><div class="callout-title">Keyboard shortcuts in the Metro terminal</div><p><code>r</code> reloads the app, <code>m</code> toggles the in-app dev menu, <code>j</code> opens React Native DevTools (Chrome-based debugger with console, sources, React components and profiler), <code>shift+m</code> shows more tools. Learn these now — you&#39;ll use them hundreds of times.</p>
+</div><h2 id="tour-of-the-default-project"><a class="anchor" href="#tour-of-the-default-project" aria-hidden="true">#</a>Tour of the default project</h2>
+<figure class="code"><figcaption><span>project layout</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-text">field-notes/
+├── src/
+│   ├── app/               ← routes: every file is a screen (Expo Router)
+│   │   ├── _layout.tsx    ← root layout: wraps every screen (tabs here)
+│   │   ├── index.tsx      ← &quot;/&quot;  — the Home tab
+│   │   └── explore.tsx    ← &quot;/explore&quot;
+│   ├── components/        ← reusable UI (themed-text, themed-view…)
+│   ├── constants/         ← theme colors etc.
+│   └── hooks/
+├── assets/                ← images, fonts, app icon, splash
+├── app.json               ← app config (name, icons, plugins, permissions)
+├── package.json
+├── tsconfig.json          ← includes the &quot;@/…&quot; → src/ path alias
+└── AGENTS.md              ← context for AI coding agents</code></pre></figure>
+<p>A few things to notice:</p>
+<ul>
+<li><strong>Routes live in <code>src/app</code>.</strong> The file tree <em>is</em> your navigation. Anything outside <code>src/app</code> (components, hooks, lib code) is never a route.</li>
+<li><strong><code>@/</code> imports.</strong> <code>import { ThemedText } from &#39;@/components/themed-text&#39;</code> resolves to <code>src/components/…</code>. Use it to avoid <code>../../../</code> chains.</li>
+<li><strong>TypeScript by default.</strong> Keep it. Native APIs have rich types and you&#39;ll lean on them.</li>
+<li><strong>There&#39;s no <code>ios/</code> or <code>android/</code> folder.</strong> That&#39;s CNG: they&#39;re generated when you need them.</li>
+</ul>
+<h3 id="the-app-config"><a class="anchor" href="#the-app-config" aria-hidden="true">#</a>The app config</h3>
+<p><code>app.json</code> describes your app to the build system. A trimmed version:</p>
+<figure class="code"><figcaption><span>app.json</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;expo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Field Notes&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;slug&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;field-notes&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;scheme&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fieldnotes&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;orientation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;portrait&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;icon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;./assets/images/icon.png&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;userInterfaceStyle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;automatic&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;ios&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;bundleIdentifier&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;com.yourname.fieldnotes&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;android&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;package&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;com.yourname.fieldnotes&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;plugins&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;expo-router&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;experiments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;typedRoutes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<ul>
+<li><code>name</code> is what users see under the icon; <code>slug</code> is the URL-safe project name in Expo&#39;s services.</li>
+<li><code>scheme</code> enables deep links like <code>fieldnotes://note/42</code> (module 03).</li>
+<li><code>ios.bundleIdentifier</code> / <code>android.package</code> are your app&#39;s permanent identity in the stores. Pick them carefully — you can&#39;t change them after publishing.</li>
+<li><code>plugins</code> lists <strong>config plugins</strong> — small functions that modify the generated native projects (module 08).</li>
+</ul>
+<p>When you need logic (environment-specific values, reading env vars), rename it to <code>app.config.ts</code> and export a function:</p>
+<figure class="code"><figcaption><span>app.config.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">ExpoConfig</span>, <span class="hljs-title class_">ConfigContext</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo/config&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-title function_">default</span> ({ config }: <span class="hljs-title class_">ConfigContext</span>): <span class="hljs-function"><span class="hljs-params">ExpoConfig</span> =&gt;</span> ({
+  ...config, <span class="hljs-comment">// values from app.json, if you keep both</span>
+  <span class="hljs-attr">name</span>: process.<span class="hljs-property">env</span>.<span class="hljs-property">APP_VARIANT</span> === <span class="hljs-string">&#x27;preview&#x27;</span> ? <span class="hljs-string">&#x27;Field Notes (Preview)&#x27;</span> : <span class="hljs-string">&#x27;Field Notes&#x27;</span>,
+  <span class="hljs-attr">slug</span>: <span class="hljs-string">&#x27;field-notes&#x27;</span>,
+});</code></pre></figure>
+<p>Run <code>npx expo config</code> at any time to print the fully resolved config.</p>
+<h2 id="installing-packages-always-npx-expo-install"><a class="anchor" href="#installing-packages-always-npx-expo-install" aria-hidden="true">#</a>Installing packages: always <code>npx expo install</code></h2>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install expo-image expo-haptics</code></pre></figure>
+<p><code>expo install</code> is a wrapper around your package manager that picks <strong>the version compatible with your SDK</strong>. Native libraries are tightly coupled to the React Native version; <code>npm install some-lib@latest</code> is the #1 cause of mysterious native crashes. After upgrades, <code>npx expo install --fix</code> realigns everything and <code>npx expo-doctor</code> checks your project for known problems.</p>
+<h2 id="working-with-ai-coding-agents"><a class="anchor" href="#working-with-ai-coding-agents" aria-hidden="true">#</a>Working with AI coding agents</h2>
+<p>New projects include an <code>AGENTS.md</code> (and, if Claude Code is installed, a <code>.claude/settings.json</code>) with Expo-specific context. Expo also publishes official <strong>agent skills</strong> and an <strong>MCP server</strong> that let an agent read current docs, run builds, inspect crashes and drive simulators:</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash"><span class="hljs-comment"># Claude Code: installs Expo skills and registers the Expo MCP server</span>
+claude plugin install expo@claude-plugins-official</code></pre></figure>
+<p>Agents are most useful in Expo for chores with precise, documented steps: SDK upgrades, writing EAS workflow YAML, config plugins, and debugging build logs. Keep reading the code they write — this course teaches you what &quot;right&quot; looks like.</p>
+<div class="callout callout-exercise"><div class="callout-title">Make it yours</div><ol>
+<li>Create the <code>field-notes</code> project and run it on at least one simulator <strong>and</strong> your phone.</li>
+<li>In <code>app.json</code>, set <code>name</code> to &quot;Field Notes&quot;, set a <code>scheme</code>, and set iOS/Android identifiers using a reverse-domain you own (e.g. <code>dev.yourname.fieldnotes</code>).</li>
+<li>Change the home screen title, and confirm Fast Refresh keeps state when you edit (add a <code>useState</code> counter, tap it a few times, then edit the text).</li>
+<li>Open React Native DevTools with <code>j</code>, find your component in the Components panel, and add a <code>console.log</code> that shows up in the console.</li>
+</ol>
+</div><section class="quiz" id="quiz-1" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">You need to use a third-party library that ships its own Swift and Kotlin code. What do you need?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Nothing special — Expo Go includes every library on npm</button><button type="button" class="quiz-opt" data-correct="1">A development build that includes the library&#39;s native code</button><button type="button" class="quiz-opt" data-correct="0">To eject the project to bare React Native</button><button type="button" class="quiz-opt" data-correct="0">To use the web version of the library</button></div>
+<div class="quiz-explain" hidden>Expo Go only contains the native code that ships with the Expo SDK. A development build is your own app binary, so it can include any native library. &quot;Ejecting&quot; is an obsolete concept — with CNG you never leave Expo.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">Why should you install native packages with <code>npx expo install</code> instead of <code>npm install pkg@latest</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">It installs packages faster</button><button type="button" class="quiz-opt" data-correct="1">It picks the version known to be compatible with your project&#39;s Expo SDK and React Native version</button><button type="button" class="quiz-opt" data-correct="0"><code>npm</code> cannot install native packages</button><button type="button" class="quiz-opt" data-correct="0">It automatically commits the change</button></div>
+<div class="quiz-explain" hidden>Native libraries are coupled to specific React Native versions. <code>expo install</code> resolves the compatible version range for your SDK.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">In the default project, which file defines the route <code>/explore</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0"><code>app.json</code></button><button type="button" class="quiz-opt" data-correct="0"><code>src/screens/Explore.tsx</code></button><button type="button" class="quiz-opt" data-correct="1"><code>src/app/explore.tsx</code></button><button type="button" class="quiz-opt" data-correct="0"><code>src/components/explore.tsx</code></button></div>
+<div class="quiz-explain" hidden>Expo Router maps files in <code>src/app</code> to URLs. Only files inside <code>src/app</code> become routes.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">With Continuous Native Generation, how should you treat the <code>ios/</code> and <code>android/</code> directories?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1">As generated output of <code>npx expo prebuild</code>, usually not committed or edited by hand</button><button type="button" class="quiz-opt" data-correct="0">As the source of truth that you edit after every SDK upgrade</button><button type="button" class="quiz-opt" data-correct="0">As folders that must never exist on disk</button><button type="button" class="quiz-opt" data-correct="0">As web build output</button></div>
+<div class="quiz-explain" hidden>CNG regenerates native projects from app config + packages. Customisations go into config plugins, not hand edits.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="getting-started">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <span></span>
+      <a class="next" href="react-native-essentials.html"><small>Next</small>React Native essentials for React developers</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#why-expo-exists">Why Expo exists</a></li><li><a href="#expo-go-vs-development-builds">Expo Go vs development builds</a></li><li><a href="#set-up-your-machine">Set up your machine</a></li><li><a href="#create-your-first-project">Create your first project</a></li><li><a href="#tour-of-the-default-project">Tour of the default project</a></li><li><a href="#installing-packages-always-npx-expo-install">Installing packages: always npx expo install</a></li><li><a href="#working-with-ai-coding-agents">Working with AI coding agents</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation with Expo Router · Expo Dev Course</title>
+<meta name="description" content="File-based routing for native and web — stacks, native tabs, dynamic routes, modals, deep links and the navigation changes in SDK 58.">
+<meta property="og:title" content="Navigation with Expo Router · Expo Dev Course">
+<meta property="og:description" content="File-based routing for native and web — stacks, native tabs, dynamic routes, modals, deep links and the navigation changes in SDK 58.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router" aria-current="page"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="expo-router">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 1 · Foundations · Module 03 · 75 min</div>
+    <h1>Navigation with Expo Router</h1>
+    <p class="lede">File-based routing for native and web — stacks, native tabs, dynamic routes, modals, deep links and the navigation changes in SDK 58.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Build nested navigation from files and layouts</li><li>Pass and read route params with full type safety</li><li>Present modals and native tabs</li><li>Make every screen deep-linkable</li></ul></div>
+    <div class="prose"><h2 id="the-big-idea-every-screen-has-a-url"><a class="anchor" href="#the-big-idea-every-screen-has-a-url" aria-hidden="true">#</a>The big idea: every screen has a URL</h2>
+<p>Expo Router brings the Next.js / Remix model to native apps: <strong>files in <code>src/app</code> are routes, and <code>_layout.tsx</code> files decide how their children are presented</strong> (stack, tabs, drawer…). Because every screen has a URL, you get deep links, universal links, web support and shareable state for free.</p>
+<figure class="code"><figcaption><span>src/app (Field Notes)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-text">src/app/
+├── _layout.tsx            → root Stack
+├── (tabs)/                → a group: organises files, NOT part of the URL
+│   ├── _layout.tsx        → NativeTabs
+│   ├── index.tsx          → /
+│   ├── map.tsx            → /map
+│   └── settings.tsx       → /settings
+├── note/
+│   └── [id].tsx           → /note/42   (dynamic segment)
+├── new-note.tsx           → /new-note  (presented as a modal)
+└── +not-found.tsx         → any unmatched URL</code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>File pattern</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>index.tsx</code></td>
+<td>The default route for a directory (<code>/</code> or <code>/settings/</code>)</td>
+</tr>
+<tr>
+<td><code>[id].tsx</code></td>
+<td>Dynamic segment, read with <code>useLocalSearchParams()</code></td>
+</tr>
+<tr>
+<td><code>[...rest].tsx</code></td>
+<td>Catch-all: matches <code>/a/b/c</code></td>
+</tr>
+<tr>
+<td><code>(group)/</code></td>
+<td>Groups routes for shared layouts without changing the URL</td>
+</tr>
+<tr>
+<td><code>_layout.tsx</code></td>
+<td>Wraps sibling and child routes in a navigator or UI shell</td>
+</tr>
+<tr>
+<td><code>+not-found.tsx</code></td>
+<td>Rendered for unmatched routes</td>
+</tr>
+<tr>
+<td><code>+api.ts</code></td>
+<td>Server endpoint (API route), covered in module 13</td>
+</tr>
+</tbody></table>
+<h2 id="layouts-and-the-stack"><a class="anchor" href="#layouts-and-the-stack" aria-hidden="true">#</a>Layouts and the Stack</h2>
+<p>The root layout usually renders a <code>Stack</code>. Every route file in the directory becomes a screen in it automatically; you only declare <code>Stack.Screen</code> when you want to configure options.</p>
+<figure class="code"><figcaption><span>src/app/_layout.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Stack</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-router&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">RootLayout</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Stack</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Stack.Screen</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;(tabs)&quot;</span> <span class="hljs-attr">options</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">headerShown:</span> <span class="hljs-attr">false</span> }} /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Stack.Screen</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;note/[id]&quot;</span> <span class="hljs-attr">options</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">title:</span> &#x27;<span class="hljs-attr">Note</span>&#x27; }} /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Stack.Screen</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;new-note&quot;</span> <span class="hljs-attr">options</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">presentation:</span> &#x27;<span class="hljs-attr">modal</span>&#x27;, <span class="hljs-attr">title:</span> &#x27;<span class="hljs-attr">New</span> <span class="hljs-attr">note</span>&#x27; }} /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">Stack</span>&gt;</span></span>
+  );
+}</code></pre></figure>
+<p><code>Stack</code> is a <strong>native</strong> stack: real <code>UINavigationController</code> / Android fragments, with native gestures (swipe back), large titles and platform header styling. <code>presentation: &#39;modal&#39;</code> gives you a native sheet; <code>&#39;formSheet&#39;</code> with <code>sheetAllowedDetents</code> gives you a resizable bottom sheet on iOS.</p>
+<p>A screen can also configure itself — handy when the title depends on loaded data:</p>
+<figure class="code"><figcaption><span>src/app/note/[id].tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Stack</span>, useLocalSearchParams } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-router&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">ScrollView</span>, <span class="hljs-title class_">Text</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+<span class="hljs-keyword">import</span> { useNote } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@/lib/notes&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">NoteScreen</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { id } = useLocalSearchParams&lt;{ <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span> }&gt;();
+  <span class="hljs-keyword">const</span> note = <span class="hljs-title function_">useNote</span>(id);
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Stack.Screen</span> <span class="hljs-attr">options</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">title:</span> <span class="hljs-attr">note</span>?<span class="hljs-attr">.title</span> ?? &#x27;<span class="hljs-attr">Note</span>&#x27; }} /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">ScrollView</span> <span class="hljs-attr">contentInsetAdjustmentBehavior</span>=<span class="hljs-string">&quot;automatic&quot;</span> <span class="hljs-attr">contentContainerStyle</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">padding:</span> <span class="hljs-attr">16</span> }}&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Text</span>&gt;</span>{note?.body}<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">ScrollView</span>&gt;</span>
+    <span class="hljs-tag">&lt;/&gt;</span></span>
+  );
+}</code></pre></figure>
+<div class="callout callout-sdk"><div class="callout-title">Liquid Glass headers on iOS</div><p>On iOS 26+, SDK 58 makes <code>Stack</code> headers <strong>transparent by default</strong> (Liquid Glass), so content can slide underneath. For scrollable screens, <code>contentInsetAdjustmentBehavior=&quot;automatic&quot;</code> (as above) is the fix. For non-scrolling screens, set <code>headerTransparent: false</code> in the screen&#39;s options. Don&#39;t use <code>SafeAreaView</code> to push content below a header. Headers also now use system fonts; set <code>fontFamily</code> in <code>headerTitleStyle</code> if you want a custom one.</p>
+</div><h2 id="native-tabs"><a class="anchor" href="#native-tabs" aria-hidden="true">#</a>Native tabs</h2>
+<p>Tabs are a layout too. SDK 58 promotes <strong>native tabs</strong> to stable — the system tab bar, including Liquid Glass on iOS and Material 3 on Android:</p>
+<figure class="code"><figcaption><span>src/app/(tabs)/_layout.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">NativeTabs</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-router/native-tabs&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">TabsLayout</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">NativeTabs</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">NativeTabs.Trigger</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;index&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">NativeTabs.Trigger.Label</span>&gt;</span>Notes<span class="hljs-tag">&lt;/<span class="hljs-name">NativeTabs.Trigger.Label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">NativeTabs.Trigger.Icon</span> <span class="hljs-attr">sf</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">default:</span> &#x27;<span class="hljs-attr">note.text</span>&#x27;, <span class="hljs-attr">selected:</span> &#x27;<span class="hljs-attr">note.text</span>&#x27; }} <span class="hljs-attr">md</span>=<span class="hljs-string">&quot;description&quot;</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">NativeTabs.Trigger</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">NativeTabs.Trigger</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;map&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">NativeTabs.Trigger.Label</span>&gt;</span>Map<span class="hljs-tag">&lt;/<span class="hljs-name">NativeTabs.Trigger.Label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">NativeTabs.Trigger.Icon</span> <span class="hljs-attr">sf</span>=<span class="hljs-string">&quot;map&quot;</span> <span class="hljs-attr">md</span>=<span class="hljs-string">&quot;map&quot;</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">NativeTabs.Trigger</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">NativeTabs.Trigger</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;settings&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">NativeTabs.Trigger.Label</span>&gt;</span>Settings<span class="hljs-tag">&lt;/<span class="hljs-name">NativeTabs.Trigger.Label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">NativeTabs.Trigger.Icon</span> <span class="hljs-attr">sf</span>=<span class="hljs-string">&quot;gear&quot;</span> <span class="hljs-attr">md</span>=<span class="hljs-string">&quot;settings&quot;</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">NativeTabs.Trigger</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">NativeTabs</span>&gt;</span></span>
+  );
+}</code></pre></figure>
+<p><code>sf</code> takes an Apple SF Symbol name, <code>md</code> a Material Symbol name. Unlike <code>Stack</code>, tabs must be listed explicitly with <code>NativeTabs.Trigger</code>.</p>
+<div class="callout callout-note"><div class="callout-title">Three flavours of tabs</div><p><strong>Native tabs</strong> (<code>expo-router/native-tabs</code>) — the platform&#39;s own tab bar; best default. <strong>JavaScript tabs</strong> (<code>Tabs</code> from <code>expo-router</code>) — React Navigation&#39;s JS tab bar; more styling freedom. <strong>Custom tabs</strong> (<code>expo-router/ui</code>) — headless primitives for completely bespoke designs. In SDK 55–57 native tabs lived at <code>expo-router/unstable-native-tabs</code>.</p>
+</div><p>If a tab needs its own stack (e.g. Notes list → Note detail while keeping the tab bar visible), make the tab a directory with its own <code>_layout.tsx</code> that renders a <code>Stack</code>.</p>
+<h2 id="navigating"><a class="anchor" href="#navigating" aria-hidden="true">#</a>Navigating</h2>
+<p>Declaratively with <code>Link</code>, imperatively with <code>useRouter</code>:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Link</span>, useRouter } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-router&#x27;</span>;
+
+<span class="hljs-comment">// Declarative — renders a pressable Text by default</span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/settings&quot;</span>&gt;</span>Settings<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span></span>
+
+<span class="hljs-comment">// Wrap your own component</span>
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Link</span> <span class="hljs-attr">href</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">pathname:</span> &#x27;/<span class="hljs-attr">note</span>/[<span class="hljs-attr">id</span>]&#x27;, <span class="hljs-attr">params:</span> { <span class="hljs-attr">id:</span> <span class="hljs-attr">note.id</span> } }} <span class="hljs-attr">asChild</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">Pressable</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">NoteCard</span> {<span class="hljs-attr">...note</span>} /&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">Pressable</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">Link</span>&gt;</span></span>
+
+<span class="hljs-comment">// Imperative</span>
+<span class="hljs-keyword">const</span> router = <span class="hljs-title function_">useRouter</span>();
+router.<span class="hljs-title function_">push</span>(<span class="hljs-string">&#x27;/new-note&#x27;</span>);          <span class="hljs-comment">// push onto the stack</span>
+router.<span class="hljs-title function_">replace</span>(<span class="hljs-string">&#x27;/&#x27;</span>);               <span class="hljs-comment">// replace current screen (no back)</span>
+router.<span class="hljs-title function_">back</span>();                     <span class="hljs-comment">// go back</span>
+router.<span class="hljs-title function_">dismiss</span>();                  <span class="hljs-comment">// close a modal</span>
+router.<span class="hljs-title function_">setParams</span>({ <span class="hljs-attr">filter</span>: <span class="hljs-string">&#x27;today&#x27;</span> }); <span class="hljs-comment">// update current route&#x27;s params</span></code></pre></figure>
+<p><code>Link</code> with <code>asChild</code> passes its press handler to your child component — use it for cards and buttons so you keep correct accessibility semantics and link previews.</p>
+<p>With <code>experiments.typedRoutes</code> enabled, <code>href</code> values are <strong>type-checked</strong>: <code>router.push(&#39;/nots/1&#39;)</code> is a compile error. Expo generates the route types while <code>expo start</code> runs.</p>
+<div class="callout callout-sdk"><div class="callout-title">SDK 58 navigation changes</div><p>Expo Router no longer depends on React Navigation as a public API (since SDK 56), and SDK 58 finishes the cleanup:</p>
+<ul>
+<li><strong>Prefer <code>useRouter()</code></strong> over <code>useNavigation().navigate()</code> for moving between screens. Keep <code>useNavigation</code> for navigator-specific things like events and options.</li>
+<li><strong>Navigate with complete hrefs.</strong> The old <code>navigate(&#39;(tabs)&#39;, { screen: &#39;feed&#39;, params })</code> nesting trick is gone: <code>screen</code>, <code>params</code> and <code>initial</code> are now ordinary params. Push <code>{ pathname: &#39;/(tabs)/feed/[id]&#39;, params: { id } }</code> instead.</li>
+<li><strong><code>initialRouteName</code> is removed.</strong> To guarantee a &quot;back&quot; destination when someone deep links into a nested screen, export <code>unstable_settings = { anchor: &#39;index&#39; }</code> from that stack&#39;s layout.</li>
+<li>Imports from <code>@react-navigation/*</code> in app code should become <code>expo-router</code> imports. Upgrading from older SDKs? Run <code>npx expo-codemod sdk-56-expo-router-react-navigation-replace src</code>.</li>
+</ul>
+</div><h2 id="reading-params"><a class="anchor" href="#reading-params" aria-hidden="true">#</a>Reading params</h2>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { useLocalSearchParams, useGlobalSearchParams } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-router&#x27;</span>;
+
+<span class="hljs-comment">// /note/42?highlight=true</span>
+<span class="hljs-keyword">const</span> { id, highlight } = useLocalSearchParams&lt;{ <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">highlight</span>?: <span class="hljs-built_in">string</span> }&gt;();</code></pre></figure>
+<ul>
+<li><strong><code>useLocalSearchParams</code></strong> — params for <em>this</em> screen. Use it almost always; it doesn&#39;t re-render when other screens&#39; params change.</li>
+<li><strong><code>useGlobalSearchParams</code></strong> — params of the currently focused URL, wherever you are. Use sparingly (e.g. analytics).</li>
+</ul>
+<p>Params are always <strong>strings</strong> (or string arrays for catch-alls). Parse numbers and booleans yourself, and never put large objects in params — pass an ID and load the data.</p>
+<h2 id="redirects-and-protected-routes"><a class="anchor" href="#redirects-and-protected-routes" aria-hidden="true">#</a>Redirects and protected routes</h2>
+<p>Render <code>&lt;Redirect href=&quot;/sign-in&quot; /&gt;</code> to redirect from a component. For auth, Expo Router has <strong>protected routes</strong>: screens inside a <code>Stack.Protected</code> with a falsy <code>guard</code> simply don&#39;t exist, and navigating to them falls back to the anchor screen.</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript">&lt;<span class="hljs-title class_">Stack</span>&gt;
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Stack.Protected</span> <span class="hljs-attr">guard</span>=<span class="hljs-string">{isSignedIn}</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Stack.Screen</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;(tabs)&quot;</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">Stack.Protected</span>&gt;</span></span>
+  <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Stack.Protected</span> <span class="hljs-attr">guard</span>=<span class="hljs-string">{!isSignedIn}</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">Stack.Screen</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;sign-in&quot;</span> /&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">Stack.Protected</span>&gt;</span></span>
+&lt;/<span class="hljs-title class_">Stack</span>&gt;</code></pre></figure>
+<p>Module 07 builds the full auth flow around this.</p>
+<h2 id="deep-links"><a class="anchor" href="#deep-links" aria-hidden="true">#</a>Deep links</h2>
+<p>Because you set <code>&quot;scheme&quot;: &quot;fieldnotes&quot;</code> in app config, these all work with no extra code:</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash"><span class="hljs-comment"># iOS Simulator</span>
+xcrun simctl openurl booted <span class="hljs-string">&quot;fieldnotes://note/42&quot;</span>
+<span class="hljs-comment"># Android emulator</span>
+adb shell am start -W -a android.intent.action.VIEW -d <span class="hljs-string">&quot;fieldnotes://note/42&quot;</span>
+<span class="hljs-comment"># Or, with the dev server running, from Expo CLI:</span>
+npx uri-scheme open <span class="hljs-string">&quot;fieldnotes://note/42&quot;</span> --ios</code></pre></figure>
+<p>For <strong>universal links / App Links</strong> (<code>https://fieldnotes.app/note/42</code> opening your app), you add <code>ios.associatedDomains</code> and <code>android.intentFilters</code> to app config and host verification files on your domain. The routes don&#39;t change — the URL path maps to the same files.</p>
+<h2 id="layout-patterns-you39ll-reuse"><a class="anchor" href="#layout-patterns-you39ll-reuse" aria-hidden="true">#</a>Layout patterns you&#39;ll reuse</h2>
+<ul>
+<li><strong>Shared providers</strong>: put context providers (theme, query client, auth) in the root <code>_layout.tsx</code> around the <code>Stack</code>.</li>
+<li><strong>Per-section headers</strong>: a <code>(settings)/_layout.tsx</code> with its own <code>Stack</code> and <code>screenOptions</code>.</li>
+<li><strong>Modal flows</strong>: a directory like <code>new-note/</code> with its own <code>Stack</code>, presented as <code>presentation: &#39;modal&#39;</code> from the root — multi-step forms inside one sheet.</li>
+<li><strong><code>+html.tsx</code></strong>: customise the root HTML document for web.</li>
+</ul>
+<div class="callout callout-exercise"><div class="callout-title">Wire up Field Notes' navigation</div><ol>
+<li>Restructure your app to match the tree at the top of this module: <code>(tabs)</code> with Notes / Map / Settings, <code>note/[id]</code>, and a <code>new-note</code> modal.</li>
+<li>Make the Notes tab a stack (<code>(tabs)/index</code> → <code>note/[id]</code>) and confirm swipe-back works on iOS.</li>
+<li>Use <code>Link asChild</code> around each <code>NoteCard</code>. The detail screen sets its title from the note.</li>
+<li>The &quot;+&quot; button pushes <code>/new-note</code>; the modal has a &quot;Cancel&quot; button calling <code>router.dismiss()</code>.</li>
+<li>Open <code>fieldnotes://note/3</code> from the terminal while the app is closed. Then add <code>unstable_settings = { anchor: &#39;index&#39; }</code> where needed so pressing back returns to the list.</li>
+<li>Turn on typed routes and break an <code>href</code> on purpose to see the TypeScript error.</li>
+</ol>
+</div><section class="quiz" id="quiz-3" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">You create <code>src/app/(auth)/sign-in.tsx</code>. What URL does it have?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1"><code>/sign-in</code></button><button type="button" class="quiz-opt" data-correct="0"><code>/(auth)/sign-in</code></button><button type="button" class="quiz-opt" data-correct="0"><code>/auth/sign-in</code></button><button type="button" class="quiz-opt" data-correct="0">It isn&#39;t a route until you register it in a layout</button></div>
+<div class="quiz-explain" hidden>Parenthesised directories are groups. They organise files and layouts but are not part of the URL.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">In SDK 58, how should you navigate to <code>feed/42</code> inside the <code>(tabs)</code> group from a component?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0"><code>navigation.navigate(&#39;(tabs)&#39;, { screen: &#39;feed&#39;, params: { id: &#39;42&#39; } })</code></button><button type="button" class="quiz-opt" data-correct="1"><code>router.push({ pathname: &#39;/(tabs)/feed/[id]&#39;, params: { id: &#39;42&#39; } })</code> using <code>useRouter()</code></button><button type="button" class="quiz-opt" data-correct="0"><code>Linking.openURL(&#39;feed/42&#39;)</code></button><button type="button" class="quiz-opt" data-correct="0"><code>router.push(&#39;feed&#39;, 42)</code></button></div>
+<div class="quiz-explain" hidden>Nested-state navigation params were removed. Navigate with complete hrefs via <code>useRouter()</code>.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">What type is <code>id</code> from <code>useLocalSearchParams()</code> on <code>/note/42</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0"><code>number</code></button><button type="button" class="quiz-opt" data-correct="1"><code>string</code></button><button type="button" class="quiz-opt" data-correct="0"><code>unknown</code> — it must be parsed from the URL manually</button><button type="button" class="quiz-opt" data-correct="0"><code>{ value: 42 }</code></button></div>
+<div class="quiz-explain" hidden>Route params are strings (or string arrays). Convert them yourself.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">A user deep links straight to <code>/note/42</code>. Pressing back exits the app instead of showing the list. What fixes it in SDK 58?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Set <code>initialRouteName=&quot;index&quot;</code> on the Stack</button><button type="button" class="quiz-opt" data-correct="1">Export <code>unstable_settings = { anchor: &#39;index&#39; }</code> from that stack&#39;s layout</button><button type="button" class="quiz-opt" data-correct="0">Call <code>router.push(&#39;/&#39;)</code> in a <code>useEffect</code></button><button type="button" class="quiz-opt" data-correct="0">Nothing; it&#39;s expected behaviour</button></div>
+<div class="quiz-explain" hidden><code>initialRouteName</code> was removed in SDK 58. The anchor setting inserts a back destination when deep linking.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="expo-router">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="react-native-essentials.html"><small>Previous</small>React Native essentials for React developers</a>
+      <a class="next" href="data-and-state.html"><small>Next</small>Data, state &amp; offline-first storage</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#the-big-idea-every-screen-has-a-url">The big idea: every screen has a URL</a></li><li><a href="#layouts-and-the-stack">Layouts and the Stack</a></li><li><a href="#native-tabs">Native tabs</a></li><li><a href="#navigating">Navigating</a></li><li><a href="#reading-params">Reading params</a></li><li><a href="#redirects-and-protected-routes">Redirects and protected routes</a></li><li><a href="#deep-links">Deep links</a></li><li><a href="#layout-patterns-you39ll-reuse">Layout patterns you&#39;ll reuse</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

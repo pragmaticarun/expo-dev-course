@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data, state &amp; offline-first storage · Expo Dev Course</title>
+<meta name="description" content="Fetch and cache server data with TanStack Query, store structured data locally with SQLite, keep secrets in the keychain, and design for flaky networks.">
+<meta property="og:title" content="Data, state &amp; offline-first storage · Expo Dev Course">
+<meta property="og:description" content="Fetch and cache server data with TanStack Query, store structured data locally with SQLite, keep secrets in the keychain, and design for flaky networks.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state" aria-current="page"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="data-and-state">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 2 · Building the app · Module 04 · 75 min</div>
+    <h1>Data, state &amp; offline-first storage</h1>
+    <p class="lede">Fetch and cache server data with TanStack Query, store structured data locally with SQLite, keep secrets in the keychain, and design for flaky networks.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Configure environment variables safely</li><li>Fetch, cache and mutate server data with TanStack Query</li><li>Persist structured data with expo-sqlite and migrations</li><li>Choose the right storage for each kind of data</li></ul></div>
+    <div class="prose"><h2 id="three-kinds-of-state"><a class="anchor" href="#three-kinds-of-state" aria-hidden="true">#</a>Three kinds of state</h2>
+<p>Before picking libraries, sort your state into buckets. Most &quot;state management&quot; pain comes from forcing all three into one tool.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Examples</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>UI state</strong></td>
+<td>Is the sheet open? Current text in an input</td>
+<td><code>useState</code>, <code>useReducer</code>, maybe Zustand for cross-screen UI state</td>
+</tr>
+<tr>
+<td><strong>Server state</strong></td>
+<td>The user&#39;s profile, a list from your API</td>
+<td><strong>TanStack Query</strong> (cache, refetch, retry, dedupe)</td>
+</tr>
+<tr>
+<td><strong>Persistent local data</strong></td>
+<td>Notes created offline, drafts, settings, tokens</td>
+<td><strong>SQLite</strong>, key-value store, <strong>SecureStore</strong></td>
+</tr>
+</tbody></table>
+<p>URL state (route params) is a fourth bucket you already met in module 03 — use it for anything that should survive a deep link.</p>
+<h2 id="environment-variables"><a class="anchor" href="#environment-variables" aria-hidden="true">#</a>Environment variables</h2>
+<p>Create <code>.env</code> files at the project root. Variables prefixed with <code>EXPO_PUBLIC_</code> are <strong>inlined into your JavaScript bundle</strong> at build time:</p>
+<figure class="code"><figcaption><span>.env</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">EXPO_PUBLIC_API_URL=https://api.fieldnotes.dev</code></pre></figure>
+<figure class="code"><figcaption><span>src/lib/config.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">API_URL</span> = process.<span class="hljs-property">env</span>.<span class="hljs-property">EXPO_PUBLIC_API_URL</span>!;</code></pre></figure>
+<p>Two rules:</p>
+<ol>
+<li>Access them as <code>process.env.EXPO_PUBLIC_X</code> literally — no destructuring, no dynamic keys — because Metro replaces the exact expression.</li>
+<li><strong>Anything in the bundle is public.</strong> Someone can unzip your app and read it. Never put API secrets, database credentials or private keys in <code>EXPO_PUBLIC_</code> variables. Secrets belong on your server (or an API route — module 13).</li>
+</ol>
+<p>Expo CLI loads <code>.env</code>, <code>.env.local</code>, and environment-specific files like <code>.env.development</code> / <code>.env.production</code>. For cloud builds and updates, you&#39;ll store variables in Expo&#39;s environment-variable service per environment (<code>development</code>, <code>preview</code>, <code>production</code>) and select one with <code>--environment</code> (modules 11–12).</p>
+<div class="callout callout-sdk"><div class="callout-title">NODE_ENV in SDK 58</div><p>Expo CLI now sets <code>NODE_ENV</code> itself based on the command (<code>development</code> for <code>expo start</code>, <code>production</code> for exports and builds). So <code>NODE_ENV=test npx expo start</code> still loads <code>.env.development</code>. Don&#39;t rely on overriding <code>NODE_ENV</code> to pick env files.</p>
+</div><h2 id="fetching-data"><a class="anchor" href="#fetching-data" aria-hidden="true">#</a>Fetching data</h2>
+<p><code>fetch</code> works as you&#39;d expect. Since SDK 56, Expo replaces the global <code>fetch</code> with <strong><code>expo/fetch</code></strong>, a WinterCG-compliant implementation that supports streaming response bodies (handy for LLM-style token streams) and behaves consistently across platforms.</p>
+<figure class="code"><figcaption><span>src/lib/api.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-variable constant_">API_URL</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./config&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">RemoteNote</span> = { <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">body</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">updatedAt</span>: <span class="hljs-built_in">string</span> };
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> request&lt;T&gt;(<span class="hljs-attr">path</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">init</span>?: <span class="hljs-title class_">RequestInit</span>): <span class="hljs-title class_">Promise</span>&lt;T&gt; {
+  <span class="hljs-keyword">const</span> res = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`<span class="hljs-subst">${API_URL}</span><span class="hljs-subst">${path}</span>`</span>, {
+    ...init,
+    <span class="hljs-attr">headers</span>: { <span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json&#x27;</span>, ...init?.<span class="hljs-property">headers</span> },
+  });
+  <span class="hljs-keyword">if</span> (!res.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">`<span class="hljs-subst">${res.status}</span> <span class="hljs-subst">${<span class="hljs-keyword">await</span> res.text()}</span>`</span>);
+  <span class="hljs-keyword">return</span> res.<span class="hljs-title function_">json</span>() <span class="hljs-keyword">as</span> <span class="hljs-title class_">Promise</span>&lt;T&gt;;
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> api = {
+  <span class="hljs-attr">listNotes</span>: <span class="hljs-function">() =&gt;</span> request&lt;<span class="hljs-title class_">RemoteNote</span>[]&gt;(<span class="hljs-string">&#x27;/notes&#x27;</span>),
+  <span class="hljs-attr">createNote</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">n</span>: <span class="hljs-title class_">Pick</span>&lt;<span class="hljs-title class_">RemoteNote</span>, <span class="hljs-string">&#x27;title&#x27;</span> | <span class="hljs-string">&#x27;body&#x27;</span>&gt;</span>) =&gt;</span>
+    request&lt;<span class="hljs-title class_">RemoteNote</span>&gt;(<span class="hljs-string">&#x27;/notes&#x27;</span>, { <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>, <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(n) }),
+};</code></pre></figure>
+<div class="callout callout-warn"><div class="callout-title">Android and plain HTTP</div><p>Android blocks cleartext <code>http://</code> traffic in release builds. Use HTTPS everywhere. In development, <code>localhost</code> on a device is <em>the phone</em>, not your laptop: use your machine&#39;s LAN IP, or <code>10.0.2.2</code> from the Android emulator.</p>
+</div><h2 id="server-state-with-tanstack-query"><a class="anchor" href="#server-state-with-tanstack-query" aria-hidden="true">#</a>Server state with TanStack Query</h2>
+<p>Don&#39;t hand-roll <code>useEffect</code> + <code>useState</code> loading logic. TanStack Query gives you caching, deduplication, background refetch, retries and optimistic updates.</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install @tanstack/react-query expo-network</code></pre></figure>
+<p>Mobile apps need two small adapters: refetch when the app <strong>returns to the foreground</strong>, and pause/resume when <strong>connectivity</strong> changes.</p>
+<figure class="code"><figcaption><span>src/lib/query.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">AppState</span>, <span class="hljs-title class_">Platform</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Network</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-network&#x27;</span>;
+<span class="hljs-keyword">import</span> { focusManager, onlineManager, <span class="hljs-title class_">QueryClient</span>, <span class="hljs-title class_">QueryClientProvider</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-query&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">PropsWithChildren</span>, useEffect } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>;
+
+onlineManager.<span class="hljs-title function_">setEventListener</span>(<span class="hljs-function">(<span class="hljs-params">setOnline</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> sub = <span class="hljs-title class_">Network</span>.<span class="hljs-title function_">addNetworkStateListener</span>(<span class="hljs-function">(<span class="hljs-params">s</span>) =&gt;</span> <span class="hljs-title function_">setOnline</span>(!!s.<span class="hljs-property">isConnected</span>));
+  <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> sub.<span class="hljs-title function_">remove</span>();
+});
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> queryClient = <span class="hljs-keyword">new</span> <span class="hljs-title class_">QueryClient</span>({
+  <span class="hljs-attr">defaultOptions</span>: { <span class="hljs-attr">queries</span>: { <span class="hljs-attr">staleTime</span>: <span class="hljs-number">30_000</span>, <span class="hljs-attr">retry</span>: <span class="hljs-number">2</span> } },
+});
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">QueryProvider</span>(<span class="hljs-params">{ children }: <span class="hljs-title class_">PropsWithChildren</span></span>) {
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">const</span> sub = <span class="hljs-title class_">AppState</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;change&#x27;</span>, <span class="hljs-function">(<span class="hljs-params">status</span>) =&gt;</span> {
+      <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Platform</span>.<span class="hljs-property">OS</span> !== <span class="hljs-string">&#x27;web&#x27;</span>) focusManager.<span class="hljs-title function_">setFocused</span>(status === <span class="hljs-string">&#x27;active&#x27;</span>);
+    });
+    <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> sub.<span class="hljs-title function_">remove</span>();
+  }, []);
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">QueryClientProvider</span> <span class="hljs-attr">client</span>=<span class="hljs-string">{queryClient}</span>&gt;</span>{children}<span class="hljs-tag">&lt;/<span class="hljs-name">QueryClientProvider</span>&gt;</span></span>;
+}</code></pre></figure>
+<p>Wrap the root layout&#39;s <code>Stack</code> with <code>&lt;QueryProvider&gt;</code>, then:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { useMutation, useQuery, useQueryClient } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@tanstack/react-query&#x27;</span>;
+<span class="hljs-keyword">import</span> { api } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@/lib/api&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">useRemoteNotes</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">useQuery</span>({ <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;notes&#x27;</span>], <span class="hljs-attr">queryFn</span>: api.<span class="hljs-property">listNotes</span> });
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">useCreateNote</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> qc = <span class="hljs-title function_">useQueryClient</span>();
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">useMutation</span>({
+    <span class="hljs-attr">mutationFn</span>: api.<span class="hljs-property">createNote</span>,
+    <span class="hljs-attr">onSuccess</span>: <span class="hljs-function">() =&gt;</span> qc.<span class="hljs-title function_">invalidateQueries</span>({ <span class="hljs-attr">queryKey</span>: [<span class="hljs-string">&#x27;notes&#x27;</span>] }),
+  });
+}</code></pre></figure>
+<p>Pair <code>useQuery</code>&#39;s <code>refetch</code> and <code>isRefetching</code> with <code>FlatList</code>&#39;s <code>onRefresh</code> / <code>refreshing</code> props and you get pull-to-refresh in two lines.</p>
+<h2 id="local-data-with-sqlite"><a class="anchor" href="#local-data-with-sqlite" aria-hidden="true">#</a>Local data with SQLite</h2>
+<p>For anything structured that must work offline — like notes — use <strong><code>expo-sqlite</code></strong>. It&#39;s a real SQLite database on the device, fast enough for tens of thousands of rows.</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install expo-sqlite</code></pre></figure>
+<p>Provide one database to the whole app and run <strong>migrations</strong> on startup using SQLite&#39;s <code>user_version</code> pragma:</p>
+<figure class="code"><figcaption><span>src/lib/db.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">SQLiteDatabase</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-sqlite&#x27;</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">LATEST</span> = <span class="hljs-number">2</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">migrate</span>(<span class="hljs-params"><span class="hljs-attr">db</span>: <span class="hljs-title class_">SQLiteDatabase</span></span>) {
+  <span class="hljs-keyword">const</span> row = <span class="hljs-keyword">await</span> db.<span class="hljs-property">getFirstAsync</span>&lt;{ <span class="hljs-attr">user_version</span>: <span class="hljs-built_in">number</span> }&gt;(<span class="hljs-string">&#x27;PRAGMA user_version&#x27;</span>);
+  <span class="hljs-keyword">let</span> version = row?.<span class="hljs-property">user_version</span> ?? <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">if</span> (version &gt;= <span class="hljs-variable constant_">LATEST</span>) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-keyword">if</span> (version === <span class="hljs-number">0</span>) {
+    <span class="hljs-keyword">await</span> db.<span class="hljs-title function_">execAsync</span>(<span class="hljs-string">`
+      PRAGMA journal_mode = WAL;
+      CREATE TABLE notes (
+        id TEXT PRIMARY KEY NOT NULL,
+        title TEXT NOT NULL,
+        body TEXT NOT NULL DEFAULT &#x27;&#x27;,
+        updated_at INTEGER NOT NULL,
+        synced INTEGER NOT NULL DEFAULT 0
+      );
+    `</span>);
+    version = <span class="hljs-number">1</span>;
+  }
+  <span class="hljs-keyword">if</span> (version === <span class="hljs-number">1</span>) {
+    <span class="hljs-keyword">await</span> db.<span class="hljs-title function_">execAsync</span>(<span class="hljs-string">`ALTER TABLE notes ADD COLUMN photo_uri TEXT;
+                        ALTER TABLE notes ADD COLUMN lat REAL;
+                        ALTER TABLE notes ADD COLUMN lng REAL;`</span>);
+    version = <span class="hljs-number">2</span>;
+  }
+  <span class="hljs-keyword">await</span> db.<span class="hljs-title function_">execAsync</span>(<span class="hljs-string">`PRAGMA user_version = <span class="hljs-subst">${version}</span>`</span>);
+}</code></pre></figure>
+<figure class="code"><figcaption><span>src/app/_layout.tsx (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">SQLiteProvider</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-sqlite&#x27;</span>;
+<span class="hljs-keyword">import</span> { migrate } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@/lib/db&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">RootLayout</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">SQLiteProvider</span> <span class="hljs-attr">databaseName</span>=<span class="hljs-string">&quot;field-notes.db&quot;</span> <span class="hljs-attr">onInit</span>=<span class="hljs-string">{migrate}</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">QueryProvider</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Stack</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">QueryProvider</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">SQLiteProvider</span>&gt;</span></span>
+  );
+}</code></pre></figure>
+<p>Then query from any component with <code>useSQLiteContext()</code>. Always use <strong>parameter binding</strong> (<code>?</code>), never string interpolation, for values:</p>
+<figure class="code"><figcaption><span>src/lib/notes.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { useSQLiteContext } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-sqlite&#x27;</span>;
+<span class="hljs-keyword">import</span> { randomUUID } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-crypto&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">Note</span> = { <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">body</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">updated_at</span>: <span class="hljs-built_in">number</span>; <span class="hljs-attr">photo_uri</span>: <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span> };
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">useNotesRepo</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> db = <span class="hljs-title function_">useSQLiteContext</span>();
+  <span class="hljs-keyword">return</span> {
+    <span class="hljs-attr">all</span>: <span class="hljs-function">() =&gt;</span> db.<span class="hljs-property">getAllAsync</span>&lt;<span class="hljs-title class_">Note</span>&gt;(<span class="hljs-string">&#x27;SELECT * FROM notes ORDER BY updated_at DESC&#x27;</span>),
+    <span class="hljs-attr">get</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span></span>) =&gt;</span> db.<span class="hljs-property">getFirstAsync</span>&lt;<span class="hljs-title class_">Note</span>&gt;(<span class="hljs-string">&#x27;SELECT * FROM notes WHERE id = ?&#x27;</span>, id),
+    <span class="hljs-attr">create</span>: <span class="hljs-title function_">async</span> (<span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">body</span>: <span class="hljs-built_in">string</span>) =&gt; {
+      <span class="hljs-keyword">const</span> id = <span class="hljs-title function_">randomUUID</span>();
+      <span class="hljs-keyword">await</span> db.<span class="hljs-title function_">runAsync</span>(
+        <span class="hljs-string">&#x27;INSERT INTO notes (id, title, body, updated_at) VALUES (?, ?, ?, ?)&#x27;</span>,
+        id, title, body, <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>()
+      );
+      <span class="hljs-keyword">return</span> id;
+    },
+    <span class="hljs-attr">remove</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span></span>) =&gt;</span> db.<span class="hljs-title function_">runAsync</span>(<span class="hljs-string">&#x27;DELETE FROM notes WHERE id = ?&#x27;</span>, id),
+  };
+}</code></pre></figure>
+<p>A neat trick: TanStack Query works for <strong>local</strong> async data too. Wrap <code>repo.all()</code> in <code>useQuery({ queryKey: [&#39;local-notes&#39;], queryFn })</code> and invalidate after writes — you get the same loading/caching ergonomics everywhere.</p>
+<div class="callout callout-tip"><div class="callout-title">Prefer an ORM?</div><p><strong>Drizzle ORM</strong> has first-class <code>expo-sqlite</code> support, generates typed queries and migration files from a TypeScript schema, and offers a <code>useLiveQuery</code> hook that re-renders when tables change. Great once your schema grows past a handful of tables.</p>
+</div><h2 id="small-values-key-value-storage"><a class="anchor" href="#small-values-key-value-storage" aria-hidden="true">#</a>Small values: key-value storage</h2>
+<p>For settings and feature flags, a full table is overkill. <code>expo-sqlite</code> ships a drop-in <code>AsyncStorage</code>-compatible store backed by SQLite, with sync variants:</p>
+<figure class="code"><figcaption><span>ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> <span class="hljs-title class_">Storage</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-sqlite/kv-store&#x27;</span>;
+
+<span class="hljs-keyword">await</span> <span class="hljs-title class_">Storage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&#x27;sortOrder&#x27;</span>, <span class="hljs-string">&#x27;newest&#x27;</span>);
+<span class="hljs-keyword">const</span> order = <span class="hljs-title class_">Storage</span>.<span class="hljs-title function_">getItemSync</span>(<span class="hljs-string">&#x27;sortOrder&#x27;</span>); <span class="hljs-comment">// sync read on startup is fine for tiny values</span></code></pre></figure>
+<p>(<code>@react-native-async-storage/async-storage</code> and <code>react-native-mmkv</code> are popular alternatives.)</p>
+<h2 id="secrets-securestore"><a class="anchor" href="#secrets-securestore" aria-hidden="true">#</a>Secrets: SecureStore</h2>
+<p>Auth tokens and anything sensitive go in <strong><code>expo-secure-store</code></strong>, which uses the iOS Keychain and Android Keystore-backed encrypted storage:</p>
+<figure class="code"><figcaption><span>ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">SecureStore</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-secure-store&#x27;</span>;
+
+<span class="hljs-keyword">await</span> <span class="hljs-title class_">SecureStore</span>.<span class="hljs-title function_">setItemAsync</span>(<span class="hljs-string">&#x27;session&#x27;</span>, token);
+<span class="hljs-keyword">const</span> token = <span class="hljs-keyword">await</span> <span class="hljs-title class_">SecureStore</span>.<span class="hljs-title function_">getItemAsync</span>(<span class="hljs-string">&#x27;session&#x27;</span>);
+<span class="hljs-keyword">await</span> <span class="hljs-title class_">SecureStore</span>.<span class="hljs-title function_">deleteItemAsync</span>(<span class="hljs-string">&#x27;session&#x27;</span>);</code></pre></figure>
+<p>Values are small (keep them under ~2 KB). SecureStore isn&#39;t available on web — guard with <code>Platform.OS</code> (module 07 shows the pattern).</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Store</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Notes, records, anything queryable</td>
+<td><code>expo-sqlite</code></td>
+</tr>
+<tr>
+<td>Settings, flags, small JSON</td>
+<td><code>expo-sqlite/kv-store</code></td>
+</tr>
+<tr>
+<td>Tokens, credentials</td>
+<td><code>expo-secure-store</code></td>
+</tr>
+<tr>
+<td>Photos, audio, large blobs</td>
+<td>the file system (module 05), with the path in SQLite</td>
+</tr>
+<tr>
+<td>Server data</td>
+<td>TanStack Query cache (optionally persisted)</td>
+</tr>
+</tbody></table>
+<h2 id="designing-offline-first"><a class="anchor" href="#designing-offline-first" aria-hidden="true">#</a>Designing offline-first</h2>
+<p>Field Notes is <strong>local-first</strong>: the SQLite database is the source of truth for the UI, and sync to a server happens in the background.</p>
+<ol>
+<li><strong>Write locally first.</strong> Creating a note inserts into SQLite with <code>synced = 0</code> and the UI updates instantly.</li>
+<li><strong>Sync opportunistically.</strong> When online (and on app foreground), push unsynced rows, then pull remote changes since the last sync timestamp.</li>
+<li><strong>Resolve conflicts deliberately.</strong> &quot;Last write wins by <code>updated_at</code>&quot; is fine for personal notes; collaborative data needs more (CRDTs, server-side merge).</li>
+<li><strong>Make sync state visible</strong> — a subtle &quot;Saved on this device&quot; vs &quot;Synced&quot; indicator builds trust.</li>
+</ol>
+<p>If you&#39;d rather not build sync yourself, libraries and services like PowerSync, ElectricSQL, Turso, Supabase and Convex offer offline-capable sync for React Native.</p>
+<div class="callout callout-exercise"><div class="callout-title">Persist Field Notes</div><ol>
+<li>Add <code>expo-sqlite</code> with the migration function above, and wrap your root layout in <code>SQLiteProvider</code>.</li>
+<li>Build <code>useNotesRepo()</code> and replace the hard-coded notes with <code>useQuery({ queryKey: [&#39;local-notes&#39;], queryFn: repo.all })</code>.</li>
+<li>Make the <code>new-note</code> modal save a title and body, invalidate the query, and dismiss.</li>
+<li>Add swipe-free delete: a long-press on a card shows an <code>Alert.alert</code> confirmation and deletes.</li>
+<li>Store the user&#39;s preferred sort order in <code>expo-sqlite/kv-store</code> and apply it in the SQL query (careful: whitelist the <code>ORDER BY</code> value rather than interpolating user input).</li>
+<li>Kill and relaunch the app — your notes should still be there.</li>
+</ol>
+</div><section class="quiz" id="quiz-4" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">Which value is safe to put in <code>EXPO_PUBLIC_API_URL</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1">The public base URL of your API</button><button type="button" class="quiz-opt" data-correct="0">Your Stripe secret key, if the repo is private</button><button type="button" class="quiz-opt" data-correct="0">A database password, as long as you use HTTPS</button><button type="button" class="quiz-opt" data-correct="0">Any value, because the bundle is encrypted</button></div>
+<div class="quiz-explain" hidden><code>EXPO_PUBLIC_</code> variables are inlined into the JS bundle, which anyone can extract from the app binary.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">Where should a user&#39;s refresh token be stored?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0"><code>expo-sqlite/kv-store</code></button><button type="button" class="quiz-opt" data-correct="0">A module-level JavaScript variable</button><button type="button" class="quiz-opt" data-correct="1"><code>expo-secure-store</code></button><button type="button" class="quiz-opt" data-correct="0">An <code>EXPO_PUBLIC_</code> environment variable</button></div>
+<div class="quiz-explain" hidden>SecureStore uses the Keychain / Keystore, which is designed for credentials.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">Why does the migration code read <code>PRAGMA user_version</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">To check which SQLite library version is installed</button><button type="button" class="quiz-opt" data-correct="1">To know which schema migrations have already run on this device</button><button type="button" class="quiz-opt" data-correct="0">To decide between WAL and journal mode</button><button type="button" class="quiz-opt" data-correct="0">It&#39;s required before every query</button></div>
+<div class="quiz-explain" hidden><code>user_version</code> is a free integer stored in the database file; using it as a schema version lets migrations run exactly once per device.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">Why configure TanStack Query&#39;s <code>focusManager</code> with <code>AppState</code> on native?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Native apps don&#39;t support <code>useQuery</code> without it</button><button type="button" class="quiz-opt" data-correct="1">So queries can refetch when the app returns to the foreground, mirroring window focus on the web</button><button type="button" class="quiz-opt" data-correct="0">To stop queries from running in the background forever</button><button type="button" class="quiz-opt" data-correct="0">It enables offline mode</button></div>
+<div class="quiz-explain" hidden>Browsers fire focus events; mobile apps have AppState changes instead.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="data-and-state">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="expo-router.html"><small>Previous</small>Navigation with Expo Router</a>
+      <a class="next" href="device-apis.html"><small>Next</small>Device APIs — camera, location, files &amp; notifications</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#three-kinds-of-state">Three kinds of state</a></li><li><a href="#environment-variables">Environment variables</a></li><li><a href="#fetching-data">Fetching data</a></li><li><a href="#server-state-with-tanstack-query">Server state with TanStack Query</a></li><li><a href="#local-data-with-sqlite">Local data with SQLite</a></li><li><a href="#small-values-key-value-storage">Small values: key-value storage</a></li><li><a href="#secrets-securestore">Secrets: SecureStore</a></li><li><a href="#designing-offline-first">Designing offline-first</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

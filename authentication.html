@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication &amp; protected routes · Expo Dev Course</title>
+<meta name="description" content="Model a session, keep the splash screen up while it loads, gate routes with Stack.Protected, and sign users in with OAuth, Apple and biometrics.">
+<meta property="og:title" content="Authentication &amp; protected routes · Expo Dev Course">
+<meta property="og:description" content="Model a session, keep the splash screen up while it loads, gate routes with Stack.Protected, and sign users in with OAuth, Apple and biometrics.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication" aria-current="page"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="authentication">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 2 · Building the app · Module 07 · 60 min</div>
+    <h1>Authentication &amp; protected routes</h1>
+    <p class="lede">Model a session, keep the splash screen up while it loads, gate routes with Stack.Protected, and sign users in with OAuth, Apple and biometrics.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Build a session provider backed by SecureStore</li><li>Gate screens with protected routes and an anchor</li><li>Implement OAuth 2.0 + PKCE with expo-auth-session</li><li>Add Sign in with Apple and a biometric lock</li></ul></div>
+    <div class="prose"><h2 id="how-auth-works-in-a-mobile-app"><a class="anchor" href="#how-auth-works-in-a-mobile-app" aria-hidden="true">#</a>How auth works in a mobile app</h2>
+<p>The shape is almost always the same:</p>
+<ol>
+<li>The user proves who they are — password, magic link, OAuth provider, passkey.</li>
+<li>Your backend issues a <strong>short-lived access token</strong> and a <strong>long-lived refresh token</strong>.</li>
+<li>The app stores tokens in <strong>SecureStore</strong>, sends the access token with each API request, and refreshes it when it expires.</li>
+<li>The UI switches between a signed-out area and a signed-in area based on whether a session exists.</li>
+</ol>
+<p>The app is a <strong>public client</strong>: it can&#39;t keep a secret (anyone can decompile it). So never embed OAuth client secrets, and always use <strong>PKCE</strong> for OAuth flows.</p>
+<div class="callout callout-tip"><div class="callout-title">Use a provider unless auth is your product</div><p>Clerk, Supabase Auth, Firebase Auth, Auth0, Better Auth, Cognito and others all have Expo SDKs or guides. They give you email codes, social login, passkeys, MFA and account recovery that would take months to build well. The patterns in this module — session context, protected routes, SecureStore — are the same regardless.</p>
+</div><h2 id="a-session-provider"><a class="anchor" href="#a-session-provider" aria-hidden="true">#</a>A session provider</h2>
+<p>Start with a context that exposes the session and loading state. Persist with SecureStore on native and <code>localStorage</code> on web:</p>
+<figure class="code"><figcaption><span>src/lib/secure-storage.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">SecureStore</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-secure-store&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Platform</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getItem</span>(<span class="hljs-params"><span class="hljs-attr">key</span>: <span class="hljs-built_in">string</span></span>) {
+  <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Platform</span>.<span class="hljs-property">OS</span> === <span class="hljs-string">&#x27;web&#x27;</span>) <span class="hljs-keyword">return</span> globalThis.<span class="hljs-property">localStorage</span>?.<span class="hljs-title function_">getItem</span>(key) ?? <span class="hljs-literal">null</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">SecureStore</span>.<span class="hljs-title function_">getItemAsync</span>(key);
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">setItem</span>(<span class="hljs-params"><span class="hljs-attr">key</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">value</span>: <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span></span>) {
+  <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Platform</span>.<span class="hljs-property">OS</span> === <span class="hljs-string">&#x27;web&#x27;</span>) {
+    value === <span class="hljs-literal">null</span> ? <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">removeItem</span>(key) : <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(key, value);
+    <span class="hljs-keyword">return</span>;
+  }
+  <span class="hljs-keyword">if</span> (value === <span class="hljs-literal">null</span>) <span class="hljs-keyword">await</span> <span class="hljs-title class_">SecureStore</span>.<span class="hljs-title function_">deleteItemAsync</span>(key);
+  <span class="hljs-keyword">else</span> <span class="hljs-keyword">await</span> <span class="hljs-title class_">SecureStore</span>.<span class="hljs-title function_">setItemAsync</span>(key, value);
+}</code></pre></figure>
+<figure class="code"><figcaption><span>src/lib/session.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { createContext, use, useCallback, useEffect, useState, <span class="hljs-keyword">type</span> <span class="hljs-title class_">PropsWithChildren</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>;
+<span class="hljs-keyword">import</span> { getItem, setItem } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./secure-storage&#x27;</span>;
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Session</span> = { <span class="hljs-attr">accessToken</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">refreshToken</span>?: <span class="hljs-built_in">string</span> };
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Ctx</span> = {
+  <span class="hljs-attr">session</span>: <span class="hljs-title class_">Session</span> | <span class="hljs-literal">null</span>;
+  <span class="hljs-attr">isLoading</span>: <span class="hljs-built_in">boolean</span>;
+  <span class="hljs-attr">signIn</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">s</span>: <span class="hljs-title class_">Session</span></span>) =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;;
+  <span class="hljs-attr">signOut</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt;;
+};
+
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">SessionContext</span> = createContext&lt;<span class="hljs-title class_">Ctx</span> | <span class="hljs-literal">null</span>&gt;(<span class="hljs-literal">null</span>);
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">useSession</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> ctx = <span class="hljs-title function_">use</span>(<span class="hljs-title class_">SessionContext</span>);
+  <span class="hljs-keyword">if</span> (!ctx) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&#x27;useSession must be used inside &lt;SessionProvider&gt;&#x27;</span>);
+  <span class="hljs-keyword">return</span> ctx;
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">SessionProvider</span>(<span class="hljs-params">{ children }: <span class="hljs-title class_">PropsWithChildren</span></span>) {
+  <span class="hljs-keyword">const</span> [session, setSession] = useState&lt;<span class="hljs-title class_">Session</span> | <span class="hljs-literal">null</span>&gt;(<span class="hljs-literal">null</span>);
+  <span class="hljs-keyword">const</span> [isLoading, setLoading] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">true</span>);
+
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">getItem</span>(<span class="hljs-string">&#x27;session&#x27;</span>)
+      .<span class="hljs-title function_">then</span>(<span class="hljs-function">(<span class="hljs-params">raw</span>) =&gt;</span> <span class="hljs-title function_">setSession</span>(raw ? <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(raw) : <span class="hljs-literal">null</span>))
+      .<span class="hljs-title function_">finally</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">setLoading</span>(<span class="hljs-literal">false</span>));
+  }, []);
+
+  <span class="hljs-keyword">const</span> signIn = <span class="hljs-title function_">useCallback</span>(<span class="hljs-title function_">async</span> (<span class="hljs-attr">s</span>: <span class="hljs-title class_">Session</span>) =&gt; {
+    <span class="hljs-keyword">await</span> <span class="hljs-title function_">setItem</span>(<span class="hljs-string">&#x27;session&#x27;</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(s));
+    <span class="hljs-title function_">setSession</span>(s);
+  }, []);
+
+  <span class="hljs-keyword">const</span> signOut = <span class="hljs-title function_">useCallback</span>(<span class="hljs-title function_">async</span> () =&gt; {
+    <span class="hljs-keyword">await</span> <span class="hljs-title function_">setItem</span>(<span class="hljs-string">&#x27;session&#x27;</span>, <span class="hljs-literal">null</span>);
+    <span class="hljs-title function_">setSession</span>(<span class="hljs-literal">null</span>);
+  }, []);
+
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">SessionContext</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">session</span>, <span class="hljs-attr">isLoading</span>, <span class="hljs-attr">signIn</span>, <span class="hljs-attr">signOut</span> }}&gt;</span>{children}<span class="hljs-tag">&lt;/<span class="hljs-name">SessionContext</span>&gt;</span></span>;
+}</code></pre></figure>
+<p>(<code>use(Context)</code> and <code>&lt;Context value&gt;</code> are React 19 APIs; <code>useContext</code> and <code>&lt;Context.Provider&gt;</code> still work.)</p>
+<h2 id="keep-the-splash-screen-up-while-loading"><a class="anchor" href="#keep-the-splash-screen-up-while-loading" aria-hidden="true">#</a>Keep the splash screen up while loading</h2>
+<p>Reading SecureStore is async. Without care, users see a flash of the sign-in screen before the session loads. Hold the native splash screen until you know:</p>
+<figure class="code"><figcaption><span>src/components/splash-controller.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">SplashScreen</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-router&#x27;</span>;
+<span class="hljs-keyword">import</span> { useSession } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@/lib/session&#x27;</span>;
+
+<span class="hljs-title class_">SplashScreen</span>.<span class="hljs-title function_">preventAutoHideAsync</span>();
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">SplashController</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { isLoading } = <span class="hljs-title function_">useSession</span>();
+  <span class="hljs-keyword">if</span> (!isLoading) <span class="hljs-title class_">SplashScreen</span>.<span class="hljs-title function_">hide</span>();
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+}</code></pre></figure>
+<h2 id="protecting-routes"><a class="anchor" href="#protecting-routes" aria-hidden="true">#</a>Protecting routes</h2>
+<p>Structure the app as a public area and a protected area:</p>
+<figure class="code"><figcaption><span>text</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-text">src/app/
+├── _layout.tsx        → providers + guarded Stack
+├── sign-in.tsx        → only when signed out
+└── (app)/             → only when signed in
+    ├── _layout.tsx
+    └── (tabs)/…</code></pre></figure>
+<figure class="code"><figcaption><span>src/app/_layout.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Stack</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-router&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">SessionProvider</span>, useSession } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@/lib/session&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">SplashController</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@/components/splash-controller&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">RootLayout</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">SessionProvider</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">SplashController</span> /&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">RootNavigator</span> /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">SessionProvider</span>&gt;</span></span>
+  );
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">RootNavigator</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { session } = <span class="hljs-title function_">useSession</span>();
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Stack</span> <span class="hljs-attr">screenOptions</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">headerShown:</span> <span class="hljs-attr">false</span> }}&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Stack.Protected</span> <span class="hljs-attr">guard</span>=<span class="hljs-string">{!!session}</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Stack.Screen</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;(app)&quot;</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">Stack.Protected</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Stack.Protected</span> <span class="hljs-attr">guard</span>=<span class="hljs-string">{!session}</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Stack.Screen</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;sign-in&quot;</span> /&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">Stack.Protected</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">Stack</span>&gt;</span></span>
+  );
+}</code></pre></figure>
+<p>When <code>session</code> flips, the guards change and Expo Router moves the user to the first available screen — no manual <code>router.replace</code> needed on sign-out. Deep links into protected screens while signed out land on sign-in instead. You can nest <code>Stack.Protected</code> (e.g. an admin area inside the app) and use it with tabs as well.</p>
+<div class="callout callout-warn"><div class="callout-title">Client-side guards are UX, not security</div><p>Protected routes stop <em>navigation</em>. They don&#39;t protect <em>data</em>. Every API call must be authorised on the server by validating the token. Treat anything in the app bundle as visible to attackers.</p>
+</div><h2 id="oauth-20-with-pkce"><a class="anchor" href="#oauth-20-with-pkce" aria-hidden="true">#</a>OAuth 2.0 with PKCE</h2>
+<p><code>expo-auth-session</code> implements the OAuth/OIDC authorization-code flow with PKCE, opening the provider&#39;s login page in a secure system browser session (<code>expo-web-browser</code>), and receiving the redirect via your app&#39;s scheme.</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install expo-auth-session expo-web-browser expo-crypto</code></pre></figure>
+<figure class="code"><figcaption><span>src/app/sign-in.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">WebBrowser</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-web-browser&#x27;</span>;
+<span class="hljs-keyword">import</span> { exchangeCodeAsync, makeRedirectUri, useAuthRequest, useAutoDiscovery } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-auth-session&#x27;</span>;
+<span class="hljs-keyword">import</span> { useEffect } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Button</span>, <span class="hljs-title class_">View</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+<span class="hljs-keyword">import</span> { useSession } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@/lib/session&#x27;</span>;
+
+<span class="hljs-title class_">WebBrowser</span>.<span class="hljs-title function_">maybeCompleteAuthSession</span>(); <span class="hljs-comment">// needed for web redirects</span>
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">CLIENT_ID</span> = process.<span class="hljs-property">env</span>.<span class="hljs-property">EXPO_PUBLIC_OAUTH_CLIENT_ID</span>!; <span class="hljs-comment">// public by design — no secret</span>
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">ISSUER</span> = <span class="hljs-string">&#x27;https://auth.fieldnotes.dev&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">SignIn</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { signIn } = <span class="hljs-title function_">useSession</span>();
+  <span class="hljs-keyword">const</span> discovery = <span class="hljs-title function_">useAutoDiscovery</span>(<span class="hljs-variable constant_">ISSUER</span>);
+  <span class="hljs-keyword">const</span> redirectUri = <span class="hljs-title function_">makeRedirectUri</span>({ <span class="hljs-attr">scheme</span>: <span class="hljs-string">&#x27;fieldnotes&#x27;</span>, <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;auth&#x27;</span> });
+
+  <span class="hljs-keyword">const</span> [request, response, promptAsync] = <span class="hljs-title function_">useAuthRequest</span>(
+    { <span class="hljs-attr">clientId</span>: <span class="hljs-variable constant_">CLIENT_ID</span>, redirectUri, <span class="hljs-attr">scopes</span>: [<span class="hljs-string">&#x27;openid&#x27;</span>, <span class="hljs-string">&#x27;profile&#x27;</span>, <span class="hljs-string">&#x27;email&#x27;</span>, <span class="hljs-string">&#x27;offline_access&#x27;</span>] },
+    discovery
+  );
+
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">if</span> (response?.<span class="hljs-property">type</span> !== <span class="hljs-string">&#x27;success&#x27;</span> || !discovery || !request?.<span class="hljs-property">codeVerifier</span>) <span class="hljs-keyword">return</span>;
+    <span class="hljs-title function_">exchangeCodeAsync</span>(
+      { <span class="hljs-attr">clientId</span>: <span class="hljs-variable constant_">CLIENT_ID</span>, <span class="hljs-attr">code</span>: response.<span class="hljs-property">params</span>.<span class="hljs-property">code</span>, redirectUri, <span class="hljs-attr">extraParams</span>: { <span class="hljs-attr">code_verifier</span>: request.<span class="hljs-property">codeVerifier</span> } },
+      discovery
+    ).<span class="hljs-title function_">then</span>(<span class="hljs-function">(<span class="hljs-params">t</span>) =&gt;</span> <span class="hljs-title function_">signIn</span>({ <span class="hljs-attr">accessToken</span>: t.<span class="hljs-property">accessToken</span>, <span class="hljs-attr">refreshToken</span>: t.<span class="hljs-property">refreshToken</span> }));
+  }, [response]);
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">View</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">flex:</span> <span class="hljs-attr">1</span>, <span class="hljs-attr">justifyContent:</span> &#x27;<span class="hljs-attr">center</span>&#x27;, <span class="hljs-attr">padding:</span> <span class="hljs-attr">24</span> }}&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Continue&quot;</span> <span class="hljs-attr">disabled</span>=<span class="hljs-string">{!request}</span> <span class="hljs-attr">onPress</span>=<span class="hljs-string">{()</span> =&gt;</span> promptAsync()} /&gt;
+    <span class="hljs-tag">&lt;/<span class="hljs-name">View</span>&gt;</span></span>
+  );
+}</code></pre></figure>
+<p>Register the redirect URI (<code>fieldnotes://auth</code>) with your provider. For production, prefer <strong>universal links / App Links</strong> as redirect URIs where the provider supports it — custom schemes can be claimed by other apps.</p>
+<h2 id="sign-in-with-apple"><a class="anchor" href="#sign-in-with-apple" aria-hidden="true">#</a>Sign in with Apple</h2>
+<p>If your iOS app offers third-party social login, Apple&#39;s App Review guidelines generally require an equivalent privacy-focused option such as <strong>Sign in with Apple</strong>. With <code>expo-apple-authentication</code>, set <code>&quot;ios&quot;: { &quot;usesAppleSignIn&quot;: true }</code> in app config, then:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">AppleAuthentication</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-apple-authentication&#x27;</span>;
+
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">AppleAuthentication.AppleAuthenticationButton</span>
+  <span class="hljs-attr">buttonType</span>=<span class="hljs-string">{AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}</span>
+  <span class="hljs-attr">buttonStyle</span>=<span class="hljs-string">{AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}</span>
+  <span class="hljs-attr">cornerRadius</span>=<span class="hljs-string">{12}</span>
+  <span class="hljs-attr">style</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">height:</span> <span class="hljs-attr">48</span> }}
+  <span class="hljs-attr">onPress</span>=<span class="hljs-string">{async</span> () =&gt;</span> {
+    const cred = await AppleAuthentication.signInAsync({
+      requestedScopes: [
+        AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+        AppleAuthentication.AppleAuthenticationScope.EMAIL,
+      ],
+    });
+    // Send cred.identityToken to your backend to verify and create a session
+  }}
+/&gt;</span></code></pre></figure>
+<p>Apple only returns the user&#39;s name and email <strong>the first time</strong> they authorise your app — store them server-side immediately. This requires a development build with the capability enabled.</p>
+<h2 id="token-refresh"><a class="anchor" href="#token-refresh" aria-hidden="true">#</a>Token refresh</h2>
+<p>Access tokens expire. Centralise refresh logic in your API client so screens never think about it:</p>
+<figure class="code"><figcaption><span>ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">authedFetch</span>(<span class="hljs-params"><span class="hljs-attr">input</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">init</span>: <span class="hljs-title class_">RequestInit</span> = {}, retry = <span class="hljs-literal">true</span></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">Response</span>&gt; {
+  <span class="hljs-keyword">const</span> s = <span class="hljs-keyword">await</span> <span class="hljs-title function_">getSession</span>();
+  <span class="hljs-keyword">const</span> res = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(input, { ...init, <span class="hljs-attr">headers</span>: { ...init.<span class="hljs-property">headers</span>, <span class="hljs-title class_">Authorization</span>: <span class="hljs-string">`Bearer <span class="hljs-subst">${s?.accessToken}</span>`</span> } });
+  <span class="hljs-keyword">if</span> (res.<span class="hljs-property">status</span> === <span class="hljs-number">401</span> &amp;&amp; retry &amp;&amp; s?.<span class="hljs-property">refreshToken</span>) {
+    <span class="hljs-keyword">const</span> fresh = <span class="hljs-keyword">await</span> <span class="hljs-title function_">refreshTokens</span>(s.<span class="hljs-property">refreshToken</span>); <span class="hljs-comment">// single-flight: share one in-progress refresh</span>
+    <span class="hljs-keyword">await</span> <span class="hljs-title function_">saveSession</span>(fresh);
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">authedFetch</span>(input, init, <span class="hljs-literal">false</span>);
+  }
+  <span class="hljs-keyword">return</span> res;
+}</code></pre></figure>
+<p>Make refresh <strong>single-flight</strong> (one refresh promise shared by concurrent requests) or you&#39;ll race and invalidate your own tokens. If refresh fails, sign the user out.</p>
+<h2 id="a-biometric-lock"><a class="anchor" href="#a-biometric-lock" aria-hidden="true">#</a>A biometric lock</h2>
+<p>For apps holding private data — like a journal — offer an optional Face ID / fingerprint lock with <code>expo-local-authentication</code>:</p>
+<figure class="code"><figcaption><span>ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">LocalAuthentication</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-local-authentication&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">unlock</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> available = (<span class="hljs-keyword">await</span> <span class="hljs-title class_">LocalAuthentication</span>.<span class="hljs-title function_">hasHardwareAsync</span>()) &amp;&amp; (<span class="hljs-keyword">await</span> <span class="hljs-title class_">LocalAuthentication</span>.<span class="hljs-title function_">isEnrolledAsync</span>());
+  <span class="hljs-keyword">if</span> (!available) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+  <span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> <span class="hljs-title class_">LocalAuthentication</span>.<span class="hljs-title function_">authenticateAsync</span>({ <span class="hljs-attr">promptMessage</span>: <span class="hljs-string">&#x27;Unlock Field Notes&#x27;</span> });
+  <span class="hljs-keyword">return</span> result.<span class="hljs-property">success</span>;
+}</code></pre></figure>
+<p>Add <code>&quot;NSFaceIDUsageDescription&quot;</code> via the module&#39;s config plugin option (<code>faceIDPermission</code>). Trigger the lock on cold start and when returning from background after a few minutes (use <code>AppState</code>).</p>
+<div class="callout callout-exercise"><div class="callout-title">Add accounts to Field Notes</div><ol>
+<li>Implement <code>SessionProvider</code>, <code>SplashController</code> and the protected root layout. Move your tabs into <code>(app)/</code>.</li>
+<li>For now, make <code>sign-in.tsx</code> a fake sign-in that calls <code>signIn({ accessToken: &#39;dev&#39; })</code>. Verify that sign-out returns to sign-in automatically and that a deep link to <code>/note/1</code> while signed out lands on sign-in.</li>
+<li>Wire a real OAuth provider (any OIDC-compliant one: Auth0, Okta, Keycloak, Clerk…) using <code>expo-auth-session</code>.</li>
+<li>Add a &quot;Require Face ID&quot; setting that locks the app on launch using <code>expo-local-authentication</code>.</li>
+<li>Stretch: implement single-flight token refresh in your API client.</li>
+</ol>
+</div><section class="quiz" id="quiz-7" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">Why must a mobile OAuth flow use PKCE rather than a client secret?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">PKCE is faster</button><button type="button" class="quiz-opt" data-correct="1">A mobile app is a public client; any embedded secret can be extracted</button><button type="button" class="quiz-opt" data-correct="0">Client secrets don&#39;t work over HTTPS</button><button type="button" class="quiz-opt" data-correct="0">PKCE avoids the need for a redirect URI</button></div>
+<div class="quiz-explain" hidden>Binaries can be decompiled. PKCE proves the same client that started the flow is finishing it, without a shared secret.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">A signed-in user&#39;s session becomes <code>null</code>. What happens with <code>Stack.Protected guard={!!session}</code> around <code>(app)</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1">The protected screens become unavailable and the user is moved to an available screen such as sign-in</button><button type="button" class="quiz-opt" data-correct="0">Nothing until the app restarts</button><button type="button" class="quiz-opt" data-correct="0">The app crashes because the current route disappeared</button><button type="button" class="quiz-opt" data-correct="0">The user stays on the screen but API calls fail</button></div>
+<div class="quiz-explain" hidden>Guards are reactive. When a guard turns false, Expo Router navigates away from the now-unavailable screens.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">What&#39;s the main reason to call <code>SplashScreen.preventAutoHideAsync()</code> in an auth flow?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">To speed up app startup</button><button type="button" class="quiz-opt" data-correct="1">To avoid flashing the sign-in screen while the stored session is loading</button><button type="button" class="quiz-opt" data-correct="0">It&#39;s required for SecureStore to work</button><button type="button" class="quiz-opt" data-correct="0">To show an animated logo</button></div>
+<div class="quiz-explain" hidden>Session loading is async; keeping the splash visible prevents a misleading intermediate screen.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">Are protected routes enough to keep a user&#39;s notes private?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Yes, if every screen is inside <code>Stack.Protected</code></button><button type="button" class="quiz-opt" data-correct="1">No — the server must authorise every request; client guards are only UX</button><button type="button" class="quiz-opt" data-correct="0">Yes, on iOS only</button><button type="button" class="quiz-opt" data-correct="0">Only if you also enable a biometric lock</button></div>
+<div class="quiz-explain" hidden>Client-side code can be bypassed. Authorisation belongs on the server.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="authentication">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="ui-theming-animation.html"><small>Previous</small>UI polish — theming, fonts, icons, animation &amp; Expo UI</a>
+      <a class="next" href="dev-builds-cng.html"><small>Next</small>Development builds, prebuild &amp; config plugins</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#how-auth-works-in-a-mobile-app">How auth works in a mobile app</a></li><li><a href="#a-session-provider">A session provider</a></li><li><a href="#keep-the-splash-screen-up-while-loading">Keep the splash screen up while loading</a></li><li><a href="#protecting-routes">Protecting routes</a></li><li><a href="#oauth-20-with-pkce">OAuth 2.0 with PKCE</a></li><li><a href="#sign-in-with-apple">Sign in with Apple</a></li><li><a href="#token-refresh">Token refresh</a></li><li><a href="#a-biometric-lock">A biometric lock</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

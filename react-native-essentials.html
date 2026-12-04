@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Native essentials for React developers · Expo Dev Course</title>
+<meta name="description" content="The core components, how styling and Flexbox differ from the web, lists that scale, images, safe areas and platform-specific code.">
+<meta property="og:title" content="React Native essentials for React developers · Expo Dev Course">
+<meta property="og:description" content="The core components, how styling and Flexbox differ from the web, lists that scale, images, safe areas and platform-specific code.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials" aria-current="page"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="react-native-essentials">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 1 · Foundations · Module 02 · 60 min</div>
+    <h1>React Native essentials for React developers</h1>
+    <p class="lede">The core components, how styling and Flexbox differ from the web, lists that scale, images, safe areas and platform-specific code.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Map web elements to React Native primitives</li><li>Lay out screens with Flexbox and StyleSheet</li><li>Render long lists efficiently with FlatList</li><li>Handle safe areas, keyboards and platform differences</li></ul></div>
+    <div class="prose"><h2 id="there-is-no-dom"><a class="anchor" href="#there-is-no-dom" aria-hidden="true">#</a>There is no DOM</h2>
+<p>If you know React for the web, you already know 80% of React Native. Components, props, state, hooks, context, Suspense — identical. What changes is the <strong>host components</strong>: instead of <code>div</code>, <code>span</code> and <code>img</code>, you render a small set of primitives that map to native views.</p>
+<table>
+<thead>
+<tr>
+<th>Web</th>
+<th>React Native</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;div&gt;</code></td>
+<td><code>&lt;View&gt;</code></td>
+<td>The universal container. Flexbox by default.</td>
+</tr>
+<tr>
+<td><code>&lt;span&gt;</code>, <code>&lt;p&gt;</code></td>
+<td><code>&lt;Text&gt;</code></td>
+<td><strong>All text must be inside <code>&lt;Text&gt;</code>.</strong> A bare string in a <code>View</code> is an error.</td>
+</tr>
+<tr>
+<td><code>&lt;img&gt;</code></td>
+<td><code>&lt;Image&gt;</code> (or <code>expo-image</code>)</td>
+<td>Needs explicit size for remote images.</td>
+</tr>
+<tr>
+<td><code>&lt;button&gt;</code>, <code>onClick</code></td>
+<td><code>&lt;Pressable onPress&gt;</code></td>
+<td>Build your own button styles.</td>
+</tr>
+<tr>
+<td><code>&lt;input&gt;</code></td>
+<td><code>&lt;TextInput&gt;</code></td>
+<td><code>onChangeText</code> gives you the string directly.</td>
+</tr>
+<tr>
+<td>scrolling <code>&lt;div&gt;</code></td>
+<td><code>&lt;ScrollView&gt;</code></td>
+<td>Renders all children. For long lists use <code>FlatList</code>.</td>
+</tr>
+<tr>
+<td><code>&lt;ul&gt;</code> of 1,000 items</td>
+<td><code>&lt;FlatList&gt;</code></td>
+<td>Virtualized: only renders what&#39;s on screen.</td>
+</tr>
+</tbody></table>
+<figure class="code"><figcaption><span>src/components/note-card.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Pressable</span>, <span class="hljs-title class_">StyleSheet</span>, <span class="hljs-title class_">Text</span>, <span class="hljs-title class_">View</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">Props</span> = { <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">body</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">onPress</span>?: <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">void</span> };
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">NoteCard</span>(<span class="hljs-params">{ title, body, onPress }: <span class="hljs-title class_">Props</span></span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Pressable</span>
+      <span class="hljs-attr">onPress</span>=<span class="hljs-string">{onPress}</span>
+      <span class="hljs-attr">style</span>=<span class="hljs-string">{({</span> <span class="hljs-attr">pressed</span> }) =&gt;</span> [styles.card, pressed &amp;&amp; styles.pressed]}
+      accessibilityRole=&quot;button&quot;&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">Text</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{styles.title}</span> <span class="hljs-attr">numberOfLines</span>=<span class="hljs-string">{1}</span>&gt;</span>{title}<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Text</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{styles.body}</span> <span class="hljs-attr">numberOfLines</span>=<span class="hljs-string">{2}</span>&gt;</span>{body}<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">Pressable</span>&gt;</span></span>
+  );
+}
+
+<span class="hljs-keyword">const</span> styles = <span class="hljs-title class_">StyleSheet</span>.<span class="hljs-title function_">create</span>({
+  <span class="hljs-attr">card</span>: { <span class="hljs-attr">padding</span>: <span class="hljs-number">16</span>, <span class="hljs-attr">borderRadius</span>: <span class="hljs-number">14</span>, <span class="hljs-attr">backgroundColor</span>: <span class="hljs-string">&#x27;#fff&#x27;</span>, <span class="hljs-attr">gap</span>: <span class="hljs-number">4</span> },
+  <span class="hljs-attr">pressed</span>: { <span class="hljs-attr">opacity</span>: <span class="hljs-number">0.7</span> },
+  <span class="hljs-attr">title</span>: { <span class="hljs-attr">fontSize</span>: <span class="hljs-number">17</span>, <span class="hljs-attr">fontWeight</span>: <span class="hljs-string">&#x27;600&#x27;</span> },
+  <span class="hljs-attr">body</span>: { <span class="hljs-attr">fontSize</span>: <span class="hljs-number">15</span>, <span class="hljs-attr">color</span>: <span class="hljs-string">&#x27;#555&#x27;</span> },
+});</code></pre></figure>
+<p>Note <code>style</code> on <code>Pressable</code> can be a function of <code>{ pressed }</code> — that&#39;s how you do <code>:active</code> styles. There is no <code>:hover</code> on touch devices, and no CSS cascade: <strong>styles don&#39;t inherit</strong>, except text styles nested inside a parent <code>&lt;Text&gt;</code>.</p>
+<h2 id="styling-and-layout"><a class="anchor" href="#styling-and-layout" aria-hidden="true">#</a>Styling and layout</h2>
+<p>Styles are JavaScript objects with camelCased CSS-like properties. Numbers are <strong>density-independent pixels</strong> (no <code>px</code> suffix). <code>StyleSheet.create</code> gives you type checking and a stable reference.</p>
+<p>Layout is <strong>Flexbox everywhere</strong>, with a few defaults that differ from the web:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Web default</th>
+<th>React Native default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>flexDirection</code></td>
+<td><code>row</code></td>
+<td><strong><code>column</code></strong></td>
+</tr>
+<tr>
+<td><code>alignContent</code></td>
+<td><code>normal</code></td>
+<td><code>flex-start</code></td>
+</tr>
+<tr>
+<td><code>flexShrink</code></td>
+<td><code>1</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>position</code></td>
+<td><code>static</code></td>
+<td><code>relative</code></td>
+</tr>
+<tr>
+<td><code>box-sizing</code></td>
+<td><code>content-box</code></td>
+<td>always border-box</td>
+</tr>
+</tbody></table>
+<p>The workhorses you&#39;ll use constantly:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">const</span> styles = <span class="hljs-title class_">StyleSheet</span>.<span class="hljs-title function_">create</span>({
+  <span class="hljs-attr">screen</span>: { <span class="hljs-attr">flex</span>: <span class="hljs-number">1</span> },                         <span class="hljs-comment">// fill the parent</span>
+  <span class="hljs-attr">row</span>: { <span class="hljs-attr">flexDirection</span>: <span class="hljs-string">&#x27;row&#x27;</span>, <span class="hljs-attr">alignItems</span>: <span class="hljs-string">&#x27;center&#x27;</span>, <span class="hljs-attr">gap</span>: <span class="hljs-number">12</span> },
+  <span class="hljs-attr">spacer</span>: { <span class="hljs-attr">flex</span>: <span class="hljs-number">1</span> },                         <span class="hljs-comment">// push siblings apart</span>
+  <span class="hljs-attr">center</span>: { <span class="hljs-attr">flex</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">alignItems</span>: <span class="hljs-string">&#x27;center&#x27;</span>, <span class="hljs-attr">justifyContent</span>: <span class="hljs-string">&#x27;center&#x27;</span> },
+  <span class="hljs-attr">overlay</span>: { ...<span class="hljs-title class_">StyleSheet</span>.<span class="hljs-property">absoluteFillObject</span>, <span class="hljs-attr">backgroundColor</span>: <span class="hljs-string">&#x27;rgba(0,0,0,.4)&#x27;</span> },
+});</code></pre></figure>
+<p><code>gap</code>, <code>rowGap</code> and <code>columnGap</code> work, so you rarely need margin hacks. Percentages work for width/height. There&#39;s no <code>grid</code> — compose rows and columns, or use <code>flexWrap: &#39;wrap&#39;</code> with fixed widths.</p>
+<div class="callout callout-tip"><div class="callout-title">Want Tailwind?</div><p>Many teams use <strong>NativeWind</strong> (Tailwind classes compiled to RN styles) or <strong>Unistyles</strong>. They&#39;re good choices, but learn <code>StyleSheet</code> first: every styling library compiles down to it, and you&#39;ll need to read it when debugging.</p>
+</div><h2 id="text-and-fonts"><a class="anchor" href="#text-and-fonts" aria-hidden="true">#</a>Text and fonts</h2>
+<p><code>Text</code> is the only component that renders strings, and nested <code>Text</code> inherits styles from its parent <code>Text</code>:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript">&lt;<span class="hljs-title class_">Text</span> style={{ <span class="hljs-attr">fontSize</span>: <span class="hljs-number">16</span> }}&gt;
+  <span class="hljs-title class_">Saved</span> to &lt;<span class="hljs-title class_">Text</span> style={{ <span class="hljs-attr">fontWeight</span>: <span class="hljs-string">&#x27;700&#x27;</span> }}&gt;<span class="hljs-title class_">Field</span> <span class="hljs-title class_">Notes</span>&lt;/<span class="hljs-title class_">Text</span>&gt; just now.
+&lt;/<span class="hljs-title class_">Text</span>&gt;</code></pre></figure>
+<p>Respect the user&#39;s accessibility font size — it&#39;s on by default. If a layout breaks at large sizes, fix the layout (wrap, allow multiple lines) rather than setting <code>allowFontScaling={false}</code>. Custom fonts are covered in module 06.</p>
+<h2 id="lists-that-scale"><a class="anchor" href="#lists-that-scale" aria-hidden="true">#</a>Lists that scale</h2>
+<p><code>ScrollView</code> renders every child immediately. That&#39;s fine for a settings screen, but a list of 2,000 notes will stutter and eat memory. <code>FlatList</code> virtualizes:</p>
+<figure class="code"><figcaption><span>src/components/note-list.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">FlatList</span>, <span class="hljs-title class_">Text</span>, <span class="hljs-title class_">View</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NoteCard</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./note-card&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">Note</span> = { <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>; <span class="hljs-attr">body</span>: <span class="hljs-built_in">string</span> };
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">NoteList</span>(<span class="hljs-params">{ notes, onOpen }: { notes: Note[]; onOpen: (id: <span class="hljs-built_in">string</span>) =&gt; <span class="hljs-built_in">void</span> }</span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FlatList</span>
+      <span class="hljs-attr">data</span>=<span class="hljs-string">{notes}</span>
+      <span class="hljs-attr">keyExtractor</span>=<span class="hljs-string">{(n)</span> =&gt;</span> n.id}
+      renderItem={({ item }) =&gt; (
+        <span class="hljs-tag">&lt;<span class="hljs-name">NoteCard</span> <span class="hljs-attr">title</span>=<span class="hljs-string">{item.title}</span> <span class="hljs-attr">body</span>=<span class="hljs-string">{item.body}</span> <span class="hljs-attr">onPress</span>=<span class="hljs-string">{()</span> =&gt;</span> onOpen(item.id)} /&gt;
+      )}
+      contentContainerStyle={{ padding: 16, gap: 12 }}
+      ListEmptyComponent={<span class="hljs-tag">&lt;<span class="hljs-name">Text</span>&gt;</span>No notes yet — tap + to add one.<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span>}
+      contentInsetAdjustmentBehavior=&quot;automatic&quot;
+    /&gt;</span>
+  );
+}</code></pre></figure>
+<p>Rules for smooth lists:</p>
+<ol>
+<li>Always give a stable <code>keyExtractor</code> (never the index).</li>
+<li>Keep <code>renderItem</code> cheap; wrap row components in <code>React.memo</code> if their props are stable. (If you use the React Compiler, which Expo supports, much of this memoization is automatic.)</li>
+<li>Don&#39;t nest a <code>FlatList</code> inside a <code>ScrollView</code> scrolling the same direction.</li>
+<li>For very large or complex feeds, <strong>FlashList</strong> (<code>@shopify/flash-list</code>) recycles native cells and is a near drop-in replacement. Expo UI also offers native recycling lists (module 09).</li>
+</ol>
+<p><code>SectionList</code> handles grouped data with headers (e.g. notes grouped by day).</p>
+<h2 id="images"><a class="anchor" href="#images" aria-hidden="true">#</a>Images</h2>
+<p>Use <strong><code>expo-image</code></strong> rather than the core <code>Image</code>: it caches to disk, supports modern formats (WebP, AVIF, animated), placeholders and smooth transitions.</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Image</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-image&#x27;</span>;
+
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Image</span>
+  <span class="hljs-attr">source</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">uri:</span> <span class="hljs-attr">note.photoUri</span> }}
+  <span class="hljs-attr">style</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">width:</span> &#x27;<span class="hljs-attr">100</span>%&#x27;, <span class="hljs-attr">aspectRatio:</span> <span class="hljs-attr">4</span> / <span class="hljs-attr">3</span>, <span class="hljs-attr">borderRadius:</span> <span class="hljs-attr">12</span> }}
+  <span class="hljs-attr">contentFit</span>=<span class="hljs-string">&quot;cover&quot;</span>
+  <span class="hljs-attr">transition</span>=<span class="hljs-string">{200}</span>
+  <span class="hljs-attr">placeholder</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">blurhash:</span> &#x27;<span class="hljs-attr">L6PZfSi_.AyE_3t7t7R</span>**<span class="hljs-attr">0o</span>#<span class="hljs-attr">DgR4</span>&#x27; }}
+/&gt;</span></span></code></pre></figure>
+<p>Remote images need a size (width + height, or width + <code>aspectRatio</code>) because the layout happens before the image downloads. Local images use <code>require(&#39;@/assets/images/empty.png&#39;)</code> and Metro bundles them, picking <code>@2x</code>/<code>@3x</code> variants automatically.</p>
+<h2 id="safe-areas-notches-and-the-keyboard"><a class="anchor" href="#safe-areas-notches-and-the-keyboard" aria-hidden="true">#</a>Safe areas, notches and the keyboard</h2>
+<p>Phones have notches, dynamic islands, rounded corners, home indicators and camera cut-outs. <strong>Safe area insets</strong> tell you how much space to avoid.</p>
+<ul>
+<li>Screens inside an Expo Router <code>Stack</code> or tabs mostly get this handled for you by the native header and tab bar.</li>
+<li>For scrollable content under a transparent header, use <code>contentInsetAdjustmentBehavior=&quot;automatic&quot;</code> on <code>ScrollView</code>/<code>FlatList</code> (iOS adjusts insets natively).</li>
+<li>For custom full-screen layouts, read the insets directly:</li>
+</ul>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { useSafeAreaInsets } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native-safe-area-context&#x27;</span>;
+
+<span class="hljs-keyword">const</span> insets = <span class="hljs-title function_">useSafeAreaInsets</span>();
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">View</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">flex:</span> <span class="hljs-attr">1</span>, <span class="hljs-attr">paddingTop:</span> <span class="hljs-attr">insets.top</span>, <span class="hljs-attr">paddingBottom:</span> <span class="hljs-attr">insets.bottom</span> }} /&gt;</span></span></code></pre></figure>
+<p>The on-screen keyboard is the other classic problem: it covers your input. Wrap forms in <code>KeyboardAvoidingView</code> (with <code>behavior={Platform.OS === &#39;ios&#39; ? &#39;padding&#39; : &#39;height&#39;}</code>), or use <code>react-native-keyboard-controller</code> for finer control. Always test forms on a small phone with the keyboard open.</p>
+<h2 id="platform-specific-code"><a class="anchor" href="#platform-specific-code" aria-hidden="true">#</a>Platform-specific code</h2>
+<p>Most code is shared, but sometimes iOS and Android need different behaviour:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Platform</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+
+<span class="hljs-keyword">const</span> shadow = <span class="hljs-title class_">Platform</span>.<span class="hljs-title function_">select</span>({
+  <span class="hljs-attr">ios</span>: { <span class="hljs-attr">shadowColor</span>: <span class="hljs-string">&#x27;#000&#x27;</span>, <span class="hljs-attr">shadowOpacity</span>: <span class="hljs-number">0.1</span>, <span class="hljs-attr">shadowRadius</span>: <span class="hljs-number">8</span>, <span class="hljs-attr">shadowOffset</span>: { <span class="hljs-attr">width</span>: <span class="hljs-number">0</span>, <span class="hljs-attr">height</span>: <span class="hljs-number">4</span> } },
+  <span class="hljs-attr">android</span>: { <span class="hljs-attr">elevation</span>: <span class="hljs-number">3</span> },
+  <span class="hljs-attr">default</span>: { <span class="hljs-attr">boxShadow</span>: <span class="hljs-string">&#x27;0 4px 8px rgba(0,0,0,.1)&#x27;</span> },
+});</code></pre></figure>
+<p>(Modern React Native also supports the <code>boxShadow</code> and <code>filter</code> style props on all platforms with the New Architecture — try <code>boxShadow</code> first.)</p>
+<p>For bigger differences, use <strong>platform file extensions</strong>: <code>date-picker.ios.tsx</code>, <code>date-picker.android.tsx</code> and <code>date-picker.tsx</code> (fallback/web). Import <code>./date-picker</code> and Metro picks the right one at bundle time — the other platform&#39;s code isn&#39;t even shipped.</p>
+<h2 id="thinking-natively"><a class="anchor" href="#thinking-natively" aria-hidden="true">#</a>Thinking natively</h2>
+<p>A few habits that separate good mobile apps from web pages in a wrapper:</p>
+<ul>
+<li><strong>Touch targets</strong> at least 44×44 pt. Use <code>hitSlop</code> on small icons.</li>
+<li><strong>Feedback on every tap</strong>: a pressed state, haptics for meaningful actions (module 05).</li>
+<li><strong>Offline is normal</strong>, not an error state (module 04).</li>
+<li><strong>Accessibility props</strong>: <code>accessibilityLabel</code>, <code>accessibilityRole</code>, <code>accessibilityHint</code>. Turn on VoiceOver/TalkBack and try your app once a week.</li>
+<li><strong>Respect system settings</strong>: dark mode, font size, reduced motion.</li>
+</ul>
+<div class="callout callout-exercise"><div class="callout-title">Build the notes list UI</div><p>In your <code>field-notes</code> app:</p>
+<ol>
+<li>Create <code>src/components/note-card.tsx</code> and <code>note-list.tsx</code> from this module.</li>
+<li>Replace the home screen content with a <code>NoteList</code> fed by a hard-coded array of 50 fake notes (generate them with <code>Array.from</code>).</li>
+<li>Add an empty state, and a floating &quot;+&quot; <code>Pressable</code> positioned absolutely in the bottom-right corner, respecting the bottom safe-area inset.</li>
+<li>Make the card show a pressed state and a 2-line preview of the body.</li>
+<li>Bonus: show a thumbnail with <code>expo-image</code> for notes that have a <code>photoUri</code>.</li>
+</ol>
+</div><section class="quiz" id="quiz-2" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">Which of these will throw an error in React Native?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0"><code>&lt;Text&gt;Hello &lt;Text&gt;world&lt;/Text&gt;&lt;/Text&gt;</code></button><button type="button" class="quiz-opt" data-correct="1"><code>&lt;View&gt;Hello world&lt;/View&gt;</code></button><button type="button" class="quiz-opt" data-correct="0"><code>&lt;View&gt;&lt;Text&gt;Hello world&lt;/Text&gt;&lt;/View&gt;</code></button><button type="button" class="quiz-opt" data-correct="0"><code>&lt;Pressable&gt;&lt;Text&gt;Tap&lt;/Text&gt;&lt;/Pressable&gt;</code></button></div>
+<div class="quiz-explain" hidden>Raw strings must be rendered inside a <code>&lt;Text&gt;</code> component. Nested <code>Text</code> is allowed and inherits styles.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">What is the default <code>flexDirection</code> in React Native?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1"><code>column</code></button><button type="button" class="quiz-opt" data-correct="0"><code>row</code></button><button type="button" class="quiz-opt" data-correct="0"><code>row-reverse</code></button><button type="button" class="quiz-opt" data-correct="0">It has no default; you must always set it</button></div>
+<div class="quiz-explain" hidden>React Native defaults to <code>column</code>, which suits vertically-stacked mobile screens.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">You need to render a feed of 5,000 notes. What&#39;s the right starting point?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0"><code>ScrollView</code> with <code>.map()</code></button><button type="button" class="quiz-opt" data-correct="1"><code>FlatList</code> (or FlashList) with a stable <code>keyExtractor</code></button><button type="button" class="quiz-opt" data-correct="0">A <code>View</code> with <code>overflow: &#39;scroll&#39;</code></button><button type="button" class="quiz-opt" data-correct="0">Render the first 50 and add a &quot;Load more&quot; button that appends to a <code>ScrollView</code></button></div>
+<div class="quiz-explain" hidden>Virtualized lists only mount rows near the viewport. <code>ScrollView</code> mounts everything.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">You have <code>picker.ios.tsx</code>, <code>picker.android.tsx</code> and <code>picker.tsx</code>. What happens when you <code>import { Picker } from &#39;./picker&#39;</code> and bundle for Android?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Metro bundles all three and picks one at runtime</button><button type="button" class="quiz-opt" data-correct="1">Metro resolves <code>picker.android.tsx</code> and the iOS file isn&#39;t included in the Android bundle</button><button type="button" class="quiz-opt" data-correct="0">It&#39;s an error: ambiguous import</button><button type="button" class="quiz-opt" data-correct="0"><code>picker.tsx</code> always wins</button></div>
+<div class="quiz-explain" hidden>Platform extensions are resolved at bundle time; the generic file is the fallback (e.g. for web).</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="react-native-essentials">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="getting-started.html"><small>Previous</small>Expo, the mental model &amp; your first app</a>
+      <a class="next" href="expo-router.html"><small>Next</small>Navigation with Expo Router</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#there-is-no-dom">There is no DOM</a></li><li><a href="#styling-and-layout">Styling and layout</a></li><li><a href="#text-and-fonts">Text and fonts</a></li><li><a href="#lists-that-scale">Lists that scale</a></li><li><a href="#images">Images</a></li><li><a href="#safe-areas-notches-and-the-keyboard">Safe areas, notches and the keyboard</a></li><li><a href="#platform-specific-code">Platform-specific code</a></li><li><a href="#thinking-natively">Thinking natively</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

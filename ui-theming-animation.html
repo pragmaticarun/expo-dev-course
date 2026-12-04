@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI polish — theming, fonts, icons, animation &amp; Expo UI · Expo Dev Course</title>
+<meta name="description" content="Make the app feel native and alive — dark mode, design tokens, custom fonts, icons, Reanimated animations, and real SwiftUI / Jetpack Compose components via Expo UI.">
+<meta property="og:title" content="UI polish — theming, fonts, icons, animation &amp; Expo UI · Expo Dev Course">
+<meta property="og:description" content="Make the app feel native and alive — dark mode, design tokens, custom fonts, icons, Reanimated animations, and real SwiftUI / Jetpack Compose components via Expo UI.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation" aria-current="page"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="ui-theming-animation">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 2 · Building the app · Module 06 · 70 min</div>
+    <h1>UI polish — theming, fonts, icons, animation &amp; Expo UI</h1>
+    <p class="lede">Make the app feel native and alive — dark mode, design tokens, custom fonts, icons, Reanimated animations, and real SwiftUI / Jetpack Compose components via Expo UI.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Implement light/dark theming with design tokens</li><li>Load custom fonts and icons the efficient way</li><li>Animate with Reanimated on the UI thread and respect reduced motion</li><li>Decide when to reach for Expo UI&#39;s native components</li></ul></div>
+    <div class="prose"><h2 id="design-tokens-and-dark-mode"><a class="anchor" href="#design-tokens-and-dark-mode" aria-hidden="true">#</a>Design tokens and dark mode</h2>
+<p>Set <code>&quot;userInterfaceStyle&quot;: &quot;automatic&quot;</code> in app config (the default template does), then read the scheme with <code>useColorScheme()</code>. Centralise colours as <strong>tokens</strong> rather than sprinkling hex codes:</p>
+<figure class="code"><figcaption><span>src/constants/theme.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> palette = {
+  <span class="hljs-attr">light</span>: { <span class="hljs-attr">bg</span>: <span class="hljs-string">&#x27;#F6F3EE&#x27;</span>, <span class="hljs-attr">card</span>: <span class="hljs-string">&#x27;#FFFFFF&#x27;</span>, <span class="hljs-attr">text</span>: <span class="hljs-string">&#x27;#17161A&#x27;</span>, <span class="hljs-attr">muted</span>: <span class="hljs-string">&#x27;#6B6772&#x27;</span>, <span class="hljs-attr">accent</span>: <span class="hljs-string">&#x27;#FF5A1F&#x27;</span>, <span class="hljs-attr">border</span>: <span class="hljs-string">&#x27;#E1DBD1&#x27;</span> },
+  <span class="hljs-attr">dark</span>:  { <span class="hljs-attr">bg</span>: <span class="hljs-string">&#x27;#0E0F13&#x27;</span>, <span class="hljs-attr">card</span>: <span class="hljs-string">&#x27;#171920&#x27;</span>, <span class="hljs-attr">text</span>: <span class="hljs-string">&#x27;#ECEBE8&#x27;</span>, <span class="hljs-attr">muted</span>: <span class="hljs-string">&#x27;#A09CA8&#x27;</span>, <span class="hljs-attr">accent</span>: <span class="hljs-string">&#x27;#FF7A45&#x27;</span>, <span class="hljs-attr">border</span>: <span class="hljs-string">&#x27;#2A2C35&#x27;</span> },
+} <span class="hljs-keyword">as</span> <span class="hljs-keyword">const</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> space = { <span class="hljs-attr">xs</span>: <span class="hljs-number">4</span>, <span class="hljs-attr">sm</span>: <span class="hljs-number">8</span>, <span class="hljs-attr">md</span>: <span class="hljs-number">16</span>, <span class="hljs-attr">lg</span>: <span class="hljs-number">24</span>, <span class="hljs-attr">xl</span>: <span class="hljs-number">32</span> } <span class="hljs-keyword">as</span> <span class="hljs-keyword">const</span>;
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> radius = { <span class="hljs-attr">sm</span>: <span class="hljs-number">8</span>, <span class="hljs-attr">md</span>: <span class="hljs-number">14</span>, <span class="hljs-attr">lg</span>: <span class="hljs-number">22</span> } <span class="hljs-keyword">as</span> <span class="hljs-keyword">const</span>;
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">type</span> <span class="hljs-title class_">Theme</span> = (<span class="hljs-keyword">typeof</span> palette)[<span class="hljs-string">&#x27;light&#x27;</span>];</code></pre></figure>
+<figure class="code"><figcaption><span>src/hooks/use-theme.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { useColorScheme } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+<span class="hljs-keyword">import</span> { palette } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@/constants/theme&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">useTheme</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> palette[<span class="hljs-title function_">useColorScheme</span>() === <span class="hljs-string">&#x27;dark&#x27;</span> ? <span class="hljs-string">&#x27;dark&#x27;</span> : <span class="hljs-string">&#x27;light&#x27;</span>];
+}</code></pre></figure>
+<p>Native navigators should match. Expo Router&#39;s <code>ThemeProvider</code> takes a navigation theme (the default template wires <code>DarkTheme</code> / <code>DefaultTheme</code> for you) — set its colours from your tokens so headers and tab bars agree with your screens.</p>
+<div class="callout callout-tip"><div class="callout-title">Use platform colours when you can</div><p>iOS has semantic system colours (<code>PlatformColor(&#39;systemBackground&#39;)</code>, <code>&#39;label&#39;</code>, <code>&#39;secondaryLabel&#39;</code>) and Android has Material dynamic colours. They adapt automatically to dark mode, increased contrast and (on Android) the user&#39;s wallpaper. For a native-feeling app, mix platform colours for surfaces and text with <em>your</em> accent colour for brand.</p>
+</div><h2 id="custom-fonts"><a class="anchor" href="#custom-fonts" aria-hidden="true">#</a>Custom fonts</h2>
+<p>The most efficient way is to <strong>embed fonts at build time</strong> with the <code>expo-font</code> config plugin — no loading state, no flash of system font:</p>
+<figure class="code"><figcaption><span>app.json (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">[</span><span class="hljs-string">&quot;expo-font&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;fonts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-string">&quot;./assets/fonts/BricolageGrotesque-Bold.ttf&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;./assets/fonts/IBMPlexSans-Regular.ttf&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-string">&quot;./assets/fonts/IBMPlexSans-SemiBold.ttf&quot;</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span></code></pre></figure>
+<p>Then use the font&#39;s PostScript name in styles: <code>fontFamily: &#39;IBMPlexSans-Regular&#39;</code>. In Expo Go (which can&#39;t embed your fonts), or for fonts loaded on demand, use the runtime hook and keep the splash screen visible until they load:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { useFonts } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-font&#x27;</span>;
+<span class="hljs-keyword">const</span> [loaded] = <span class="hljs-title function_">useFonts</span>({ <span class="hljs-string">&#x27;IBMPlexSans-Regular&#x27;</span>: <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;@/assets/fonts/IBMPlexSans-Regular.ttf&#x27;</span>) });</code></pre></figure>
+<p>The <code>@expo-google-fonts/*</code> packages bundle every Google Font as importable assets.</p>
+<h2 id="icons"><a class="anchor" href="#icons" aria-hidden="true">#</a>Icons</h2>
+<ul>
+<li><strong>SF Symbols on iOS</strong>: <code>expo-symbols</code> renders Apple&#39;s 6,000+ symbols natively, with weights, multicolour rendering and animations (<code>&lt;SymbolView name=&quot;square.and.pencil&quot; /&gt;</code>).</li>
+<li><strong>Material Symbols on Android</strong>: used by native tabs&#39; <code>md</code> prop and Expo UI&#39;s <code>Icon</code>.</li>
+<li><strong>Cross-platform icon fonts</strong>: the <code>@react-native-vector-icons/*</code> scoped packages (Ionicons, Material Design Icons, Lucide-style sets and more).</li>
+</ul>
+<div class="callout callout-sdk"><div class="callout-title">@expo/vector-icons is being replaced</div><p>Since SDK 56, <code>@expo/vector-icons</code> is deprecated in favour of the scoped <code>@react-native-vector-icons/*</code> packages, and the <code>expo</code> package no longer depends on it. Migrate with <code>npx @react-native-vector-icons/codemod</code>.</p>
+</div><h2 id="animation-with-reanimated"><a class="anchor" href="#animation-with-reanimated" aria-hidden="true">#</a>Animation with Reanimated</h2>
+<p>Animating via React state re-renders on the JS thread — fine for a fade, janky for anything driven by a gesture or scroll. <strong>Reanimated</strong> runs animation logic on the UI thread. It&#39;s preinstalled in the default template and Babel is configured by <code>babel-preset-expo</code>.</p>
+<h3 id="layout-animations-the-80-case"><a class="anchor" href="#layout-animations-the-80-case" aria-hidden="true">#</a>Layout animations: the 80% case</h3>
+<p>Mount/unmount and reorder animations with one prop each:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> <span class="hljs-title class_">Animated</span>, { <span class="hljs-title class_">FadeInDown</span>, <span class="hljs-title class_">FadeOut</span>, <span class="hljs-title class_">LinearTransition</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native-reanimated&#x27;</span>;
+
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Animated.View</span>
+  <span class="hljs-attr">entering</span>=<span class="hljs-string">{FadeInDown.springify().damping(18)}</span>
+  <span class="hljs-attr">exiting</span>=<span class="hljs-string">{FadeOut.duration(150)}</span>
+  <span class="hljs-attr">layout</span>=<span class="hljs-string">{LinearTransition}</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">NoteCard</span> {<span class="hljs-attr">...note</span>} /&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">Animated.View</span>&gt;</span></span></code></pre></figure>
+<p>Use <code>Animated.FlatList</code> with <code>itemLayoutAnimation={LinearTransition}</code> to animate items sliding into place when one is deleted.</p>
+<h3 id="shared-values-interactive-animation"><a class="anchor" href="#shared-values-interactive-animation" aria-hidden="true">#</a>Shared values: interactive animation</h3>
+<figure class="code"><figcaption><span>src/components/save-button.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Pressable</span>, <span class="hljs-title class_">Text</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">Animated</span>, { useAnimatedStyle, useSharedValue, withSpring, withSequence, withTiming } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native-reanimated&#x27;</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">AnimatedPressable</span> = <span class="hljs-title class_">Animated</span>.<span class="hljs-title function_">createAnimatedComponent</span>(<span class="hljs-title class_">Pressable</span>);
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">SaveButton</span>(<span class="hljs-params">{ onPress }: { onPress: () =&gt; <span class="hljs-built_in">void</span> }</span>) {
+  <span class="hljs-keyword">const</span> scale = <span class="hljs-title function_">useSharedValue</span>(<span class="hljs-number">1</span>);
+  <span class="hljs-keyword">const</span> style = <span class="hljs-title function_">useAnimatedStyle</span>(<span class="hljs-function">() =&gt;</span> ({ <span class="hljs-attr">transform</span>: [{ <span class="hljs-attr">scale</span>: scale.<span class="hljs-property">value</span> }] }));
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">AnimatedPressable</span>
+      <span class="hljs-attr">onPressIn</span>=<span class="hljs-string">{()</span> =&gt;</span> { scale.value = withSpring(0.94); }}
+      onPressOut={() =&gt; { scale.value = withSpring(1); }}
+      onPress={() =&gt; {
+        scale.value = withSequence(withTiming(1.06, { duration: 90 }), withSpring(1));
+        onPress();
+      }}
+      style={[{ backgroundColor: &#x27;#FF5A1F&#x27;, padding: 14, borderRadius: 14, alignItems: &#x27;center&#x27; }, style]}&gt;
+      <span class="hljs-tag">&lt;<span class="hljs-name">Text</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">color:</span> &#x27;#<span class="hljs-attr">fff</span>&#x27;, <span class="hljs-attr">fontWeight:</span> &#x27;<span class="hljs-attr">600</span>&#x27; }}&gt;</span>Save note<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">AnimatedPressable</span>&gt;</span></span>
+  );
+}</code></pre></figure>
+<p><code>useSharedValue</code> holds a value readable on both threads; <code>useAnimatedStyle</code> is a <strong>worklet</strong> that re-runs on the UI thread whenever the values it reads change; <code>withSpring</code>/<code>withTiming</code> drive values over time. No React re-render happens during the animation.</p>
+<h3 id="css-style-animations-reanimated-4"><a class="anchor" href="#css-style-animations-reanimated-4" aria-hidden="true">#</a>CSS-style animations (Reanimated 4)</h3>
+<p>Reanimated 4 also supports declarative CSS <strong>transitions</strong> and <strong>keyframe animations</strong> on <code>Animated</code> components — often the simplest option for state-driven effects:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript">&lt;<span class="hljs-title class_">Animated</span>.<span class="hljs-property">View</span>
+  style={{
+    <span class="hljs-attr">width</span>: expanded ? <span class="hljs-number">280</span> : <span class="hljs-number">120</span>,
+    <span class="hljs-attr">transitionProperty</span>: <span class="hljs-string">&#x27;width&#x27;</span>,
+    <span class="hljs-attr">transitionDuration</span>: <span class="hljs-number">250</span>,
+  }}
+/&gt;</code></pre></figure>
+<p>Combine Reanimated with <strong><code>react-native-gesture-handler</code></strong> for drag, swipe and pinch gestures that track the finger on the UI thread (swipe-to-delete rows, draggable sheets), and with scroll handlers (<code>useAnimatedScrollHandler</code>) for collapsing headers.</p>
+<div class="callout callout-warn"><div class="callout-title">Respect reduced motion</div><p>Some users get motion sickness from animation. Reanimated&#39;s layout animations respect the system&#39;s Reduce Motion setting by default; for custom animations, check <code>useReducedMotion()</code> and skip or shorten them.</p>
+</div><div class="callout callout-sdk"><div class="callout-title">Hermes V1 and worklets memory</div><p>SDK 56 made Hermes V1 the default engine and had a known memory regression with <code>react-native-worklets</code> / Reanimated; it was fixed in SDK 57. On SDK 58 you&#39;re unaffected, but if you maintain an SDK 56 app with heavy animation, upgrade.</p>
+</div><h2 id="expo-ui-real-swiftui-and-jetpack-compose"><a class="anchor" href="#expo-ui-real-swiftui-and-jetpack-compose" aria-hidden="true">#</a>Expo UI: real SwiftUI and Jetpack Compose</h2>
+<p>React Native&#39;s core components are <em>React-flavoured</em> native views. Sometimes you want the <strong>exact</strong> platform control — an iOS context menu, a native date picker, a SwiftUI <code>Form</code>, a Material 3 bottom sheet — with all its behaviour and accessibility. That&#39;s <strong>Expo UI</strong> (<code>@expo/ui</code>), stable since SDK 56 and included in the default template and Expo Go.</p>
+<p>It has three layers:</p>
+<table>
+<thead>
+<tr>
+<th>Import</th>
+<th>What it is</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@expo/ui</code></td>
+<td><strong>Universal</strong> components (<code>Button</code>, <code>Switch</code>, <code>Picker</code>, <code>List</code>, <code>BottomSheet</code>, <code>TextInput</code>…) that delegate to SwiftUI on iOS, Compose on Android, and JS on web</td>
+<td>You want native controls with one component tree</td>
+</tr>
+<tr>
+<td><code>@expo/ui/swift-ui</code></td>
+<td>Direct SwiftUI views and modifiers</td>
+<td>iOS-specific UI (menus, forms, <code>NavigationStack</code>, Liquid Glass effects)</td>
+</tr>
+<tr>
+<td><code>@expo/ui/jetpack-compose</code></td>
+<td>Direct Compose components</td>
+<td>Android-specific Material 3 UI</td>
+</tr>
+</tbody></table>
+<p>All Expo UI content must live inside a <code>Host</code>, which bridges between React Native layout and the native UI toolkit:</p>
+<figure class="code"><figcaption><span>src/app/(tabs)/settings.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Host</span>, <span class="hljs-title class_">Column</span>, <span class="hljs-title class_">Row</span>, <span class="hljs-title class_">Switch</span>, <span class="hljs-title class_">Picker</span>, <span class="hljs-title class_">Spacer</span>, <span class="hljs-title class_">Text</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@expo/ui&#x27;</span>;
+<span class="hljs-keyword">import</span> { useState } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">SORTS</span> = [
+  { <span class="hljs-attr">label</span>: <span class="hljs-string">&#x27;Newest first&#x27;</span>, <span class="hljs-attr">value</span>: <span class="hljs-string">&#x27;newest&#x27;</span> },
+  { <span class="hljs-attr">label</span>: <span class="hljs-string">&#x27;Oldest first&#x27;</span>, <span class="hljs-attr">value</span>: <span class="hljs-string">&#x27;oldest&#x27;</span> },
+  { <span class="hljs-attr">label</span>: <span class="hljs-string">&#x27;Title&#x27;</span>, <span class="hljs-attr">value</span>: <span class="hljs-string">&#x27;title&#x27;</span> },
+];
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">Settings</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> [reminder, setReminder] = <span class="hljs-title function_">useState</span>(<span class="hljs-literal">true</span>);
+  <span class="hljs-keyword">const</span> [sort, setSort] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;newest&#x27;</span>);
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Host</span> <span class="hljs-attr">matchContents</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">vertical:</span> <span class="hljs-attr">true</span> }} <span class="hljs-attr">style</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">width:</span> &#x27;<span class="hljs-attr">100</span>%&#x27; }}&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Column</span> <span class="hljs-attr">spacing</span>=<span class="hljs-string">{16}</span> <span class="hljs-attr">style</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">padding:</span> <span class="hljs-attr">16</span> }}&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Switch</span> <span class="hljs-attr">label</span>=<span class="hljs-string">&quot;Daily reminder at 6 pm&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{reminder}</span> <span class="hljs-attr">onValueChange</span>=<span class="hljs-string">{setReminder}</span> /&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">Row</span> <span class="hljs-attr">alignment</span>=<span class="hljs-string">&quot;center&quot;</span> <span class="hljs-attr">spacing</span>=<span class="hljs-string">{12}</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">Text</span>&gt;</span>Sort notes by<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">Spacer</span> <span class="hljs-attr">flexible</span> /&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">Picker</span> <span class="hljs-attr">selectedValue</span>=<span class="hljs-string">{sort}</span> <span class="hljs-attr">onValueChange</span>=<span class="hljs-string">{setSort}</span>&gt;</span>
+            {SORTS.map((s) =&gt; <span class="hljs-tag">&lt;<span class="hljs-name">Picker.Item</span> <span class="hljs-attr">key</span>=<span class="hljs-string">{s.value}</span> <span class="hljs-attr">label</span>=<span class="hljs-string">{s.label}</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{s.value}</span> /&gt;</span>)}
+          <span class="hljs-tag">&lt;/<span class="hljs-name">Picker</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">Row</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">Column</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">Host</span>&gt;</span></span>
+  );
+}</code></pre></figure>
+<div class="callout callout-warn"><div class="callout-title">Check the component props in the docs</div><p>Expo UI is evolving quickly — SDK 58 renamed several modifiers and added recycling lists and iOS navigation primitives. The snippet above matches the SDK 58 universal API; confirm props for your SDK on the <a href="https://docs.expo.dev/versions/latest/sdk/ui/" target="_blank" rel="noopener">Expo UI reference</a>. Expo UI also ships <strong>drop-in replacements</strong> for popular community components (bottom sheet, slider, date-time picker…) under <code>@expo/ui/community</code>.</p>
+</div><p>When to use what: keep using React Native components for custom-branded UI and layouts you fully control; reach for Expo UI for <strong>standard platform controls</strong> where matching the OS exactly matters (settings screens, pickers, menus, sheets, forms).</p>
+<div class="callout callout-exercise"><div class="callout-title">Polish pass</div><ol>
+<li>Introduce <code>theme.ts</code> tokens and <code>useTheme()</code>. Replace every hard-coded colour in your components. Verify dark mode by toggling the simulator&#39;s appearance (iOS: ⌘⇧A in Simulator; Android: quick settings).</li>
+<li>Embed one display font and one text font with the <code>expo-font</code> plugin and rebuild.</li>
+<li>Animate notes in and out of the list with layout animations; animate deletes with <code>LinearTransition</code>.</li>
+<li>Build the <code>SaveButton</code> with a spring press effect and a success haptic.</li>
+<li>Rebuild the Settings tab with Expo UI universal components (reminder switch, sort picker) and wire them to your kv-store values from module 04.</li>
+</ol>
+</div><section class="quiz" id="quiz-6" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">Why does Reanimated feel smoother than animating with <code>useState</code> and <code>setInterval</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">It uses CSS hardware acceleration in a web view</button><button type="button" class="quiz-opt" data-correct="1">Animation logic runs on the UI thread, so it doesn&#39;t wait for JS or React re-renders</button><button type="button" class="quiz-opt" data-correct="0">It lowers the frame rate to save work</button><button type="button" class="quiz-opt" data-correct="0">It only works on iOS</button></div>
+<div class="quiz-explain" hidden>Worklets run on the UI thread; shared values update without re-rendering React components.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">What&#39;s the most efficient way to ship a custom font in a production build?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1">Embed it with the <code>expo-font</code> config plugin at build time</button><button type="button" class="quiz-opt" data-correct="0">Download it from Google Fonts on every launch</button><button type="button" class="quiz-opt" data-correct="0">Base64-encode it into a JS constant</button><button type="button" class="quiz-opt" data-correct="0">Load it with <code>useFonts</code> in every screen</button></div>
+<div class="quiz-explain" hidden>Embedding avoids a loading state and network dependency. <code>useFonts</code> is for Expo Go or on-demand fonts.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">What must wrap Expo UI components?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">A <code>SafeAreaView</code></button><button type="button" class="quiz-opt" data-correct="0">A <code>ScrollView</code></button><button type="button" class="quiz-opt" data-correct="1">A <code>Host</code></button><button type="button" class="quiz-opt" data-correct="0">A <code>ThemeProvider</code></button></div>
+<div class="quiz-explain" hidden><code>Host</code> bridges React Native layout and the SwiftUI / Compose view hierarchy.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">A user has Reduce Motion enabled. What should your custom bouncing animation do?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Run anyway; it&#39;s part of the brand</button><button type="button" class="quiz-opt" data-correct="1">Check <code>useReducedMotion()</code> and skip or simplify it</button><button type="button" class="quiz-opt" data-correct="0">Run twice as fast</button><button type="button" class="quiz-opt" data-correct="0">Show an alert asking them to disable Reduce Motion</button></div>
+<div class="quiz-explain" hidden>Respect accessibility settings; Reanimated exposes the system preference.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="ui-theming-animation">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="device-apis.html"><small>Previous</small>Device APIs — camera, location, files &amp; notifications</a>
+      <a class="next" href="authentication.html"><small>Next</small>Authentication &amp; protected routes</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#design-tokens-and-dark-mode">Design tokens and dark mode</a></li><li><a href="#custom-fonts">Custom fonts</a></li><li><a href="#icons">Icons</a></li><li><a href="#animation-with-reanimated">Animation with Reanimated</a></li><li><a href="#expo-ui-real-swiftui-and-jetpack-compose">Expo UI: real SwiftUI and Jetpack Compose</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

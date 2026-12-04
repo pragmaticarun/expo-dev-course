@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device APIs — camera, location, files &amp; notifications · Expo Dev Course</title>
+<meta name="description" content="Use the phone's hardware and OS services through the Expo SDK, handle permissions the way users and app reviewers expect, and send local and push notifications.">
+<meta property="og:title" content="Device APIs — camera, location, files &amp; notifications · Expo Dev Course">
+<meta property="og:description" content="Use the phone's hardware and OS services through the Expo SDK, handle permissions the way users and app reviewers expect, and send local and push notifications.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis" aria-current="page"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="device-apis">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 2 · Building the app · Module 05 · 80 min</div>
+    <h1>Device APIs — camera, location, files &amp; notifications</h1>
+    <p class="lede">Use the phone&#39;s hardware and OS services through the Expo SDK, handle permissions the way users and app reviewers expect, and send local and push notifications.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Request permissions at the right moment with clear explanations</li><li>Capture and store photos with the image picker, camera and file system</li><li>Read the user&#39;s location</li><li>Schedule local notifications and receive push notifications</li></ul></div>
+    <div class="prose"><h2 id="the-expo-sdk-in-one-paragraph"><a class="anchor" href="#the-expo-sdk-in-one-paragraph" aria-hidden="true">#</a>The Expo SDK in one paragraph</h2>
+<p>The Expo SDK is a set of ~100 native modules with consistent, promise-based TypeScript APIs, versioned together and tested against each SDK release. Most ship with a <strong>config plugin</strong> that writes the right native settings (Info.plist keys, Android manifest permissions) for you. You install them with <code>npx expo install</code> and import them like any package. Many work in Expo Go; a few (push on Android, some background modes) need a development build.</p>
+<h2 id="permissions-done-properly"><a class="anchor" href="#permissions-done-properly" aria-hidden="true">#</a>Permissions done properly</h2>
+<p>Mobile OSes guard sensitive capabilities behind runtime permissions. Users can deny, grant once, grant approximate location, or limit photo access. Your job:</p>
+<ol>
+<li><strong>Ask in context.</strong> Request camera access when the user taps &quot;Take photo&quot;, not on first launch.</li>
+<li><strong>Explain why.</strong> iOS shows your <em>usage description</em> string in the system prompt. App Review rejects vague ones like &quot;This app needs the camera&quot;.</li>
+<li><strong>Handle &quot;no&quot; gracefully.</strong> Offer an alternative or a path to Settings (<code>Linking.openSettings()</code>).</li>
+<li><strong>Re-check every time.</strong> Users can revoke permissions in Settings while your app is backgrounded.</li>
+</ol>
+<p>Usage descriptions are set through each module&#39;s config plugin in <code>app.json</code>:</p>
+<figure class="code"><figcaption><span>app.json (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;expo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;plugins&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-string">&quot;expo-router&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;expo-image-picker&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;photosPermission&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Field Notes attaches photos you choose to your notes.&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;cameraPermission&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Field Notes uses the camera so you can photograph what you&#x27;re writing about.&quot;</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;expo-location&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;locationWhenInUsePermission&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Field Notes tags each note with where you wrote it.&quot;</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<p>Plugin options change native files, so they take effect in your next <strong>build</strong> (development build or production), not on reload. In Expo Go, the generic Expo Go strings are shown.</p>
+<p>Most modules expose a permissions hook:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { useCameraPermissions } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-image-picker&#x27;</span>;
+
+<span class="hljs-keyword">const</span> [status, requestPermission] = <span class="hljs-title function_">useCameraPermissions</span>();
+<span class="hljs-comment">// status?.granted, status?.canAskAgain</span></code></pre></figure>
+<h2 id="photos-picker-camera-and-the-file-system"><a class="anchor" href="#photos-picker-camera-and-the-file-system" aria-hidden="true">#</a>Photos: picker, camera and the file system</h2>
+<p>For &quot;pick or take a photo&quot;, <strong><code>expo-image-picker</code></strong> is the quickest path — it uses the system photo picker (no photo-library permission needed on modern iOS/Android for picking) and the system camera UI.</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install expo-image-picker expo-file-system</code></pre></figure>
+<figure class="code"><figcaption><span>src/lib/photos.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">ImagePicker</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-image-picker&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Directory</span>, <span class="hljs-title class_">File</span>, <span class="hljs-title class_">Paths</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-file-system&#x27;</span>;
+
+<span class="hljs-keyword">const</span> photosDir = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Directory</span>(<span class="hljs-title class_">Paths</span>.<span class="hljs-property">document</span>, <span class="hljs-string">&#x27;photos&#x27;</span>);
+
+<span class="hljs-comment">/** Copies a temporary picker/camera file into permanent app storage. */</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">persist</span>(<span class="hljs-params"><span class="hljs-attr">tempUri</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">noteId</span>: <span class="hljs-built_in">string</span></span>) {
+  <span class="hljs-keyword">if</span> (!photosDir.<span class="hljs-property">exists</span>) photosDir.<span class="hljs-title function_">create</span>();
+  <span class="hljs-keyword">const</span> dest = <span class="hljs-keyword">new</span> <span class="hljs-title class_">File</span>(photosDir, <span class="hljs-string">`<span class="hljs-subst">${noteId}</span>.jpg`</span>);
+  <span class="hljs-keyword">if</span> (dest.<span class="hljs-property">exists</span>) dest.<span class="hljs-title function_">delete</span>();
+  <span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">File</span>(tempUri).<span class="hljs-title function_">copy</span>(dest);
+  <span class="hljs-keyword">return</span> dest.<span class="hljs-property">uri</span>;
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">pickPhoto</span>(<span class="hljs-params"><span class="hljs-attr">noteId</span>: <span class="hljs-built_in">string</span></span>) {
+  <span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> <span class="hljs-title class_">ImagePicker</span>.<span class="hljs-title function_">launchImageLibraryAsync</span>({
+    <span class="hljs-attr">mediaTypes</span>: [<span class="hljs-string">&#x27;images&#x27;</span>],
+    <span class="hljs-attr">allowsEditing</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">quality</span>: <span class="hljs-number">0.8</span>,
+  });
+  <span class="hljs-keyword">if</span> (result.<span class="hljs-property">canceled</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">persist</span>(result.<span class="hljs-property">assets</span>[<span class="hljs-number">0</span>].<span class="hljs-property">uri</span>, noteId);
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">takePhoto</span>(<span class="hljs-params"><span class="hljs-attr">noteId</span>: <span class="hljs-built_in">string</span></span>) {
+  <span class="hljs-keyword">const</span> perm = <span class="hljs-keyword">await</span> <span class="hljs-title class_">ImagePicker</span>.<span class="hljs-title function_">requestCameraPermissionsAsync</span>();
+  <span class="hljs-keyword">if</span> (!perm.<span class="hljs-property">granted</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+  <span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> <span class="hljs-title class_">ImagePicker</span>.<span class="hljs-title function_">launchCameraAsync</span>({ <span class="hljs-attr">quality</span>: <span class="hljs-number">0.8</span> });
+  <span class="hljs-keyword">if</span> (result.<span class="hljs-property">canceled</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">persist</span>(result.<span class="hljs-property">assets</span>[<span class="hljs-number">0</span>].<span class="hljs-property">uri</span>, noteId);
+}</code></pre></figure>
+<p>Why copy? Picker and camera results live in a <strong>cache directory</strong> the OS can wipe. Anything you want to keep goes into <code>Paths.document</code>. Store the resulting URI (or better, just the file name) in SQLite.</p>
+<div class="callout callout-warn"><div class="callout-title">Store relative paths</div><p>On iOS, the absolute path of your app&#39;s container can change between app updates and restores. Store <code>photos/&lt;id&gt;.jpg</code> in the database and rebuild the full path with <code>new File(Paths.document, relativePath)</code> when you read it.</p>
+</div><h3 id="the-file-system-api"><a class="anchor" href="#the-file-system-api" aria-hidden="true">#</a>The file-system API</h3>
+<p><code>expo-file-system</code>&#39;s object-oriented API (the default since SDK 54) models files and directories as classes:</p>
+<figure class="code"><figcaption><span>ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">File</span>, <span class="hljs-title class_">Directory</span>, <span class="hljs-title class_">Paths</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-file-system&#x27;</span>;
+
+<span class="hljs-keyword">const</span> f = <span class="hljs-keyword">new</span> <span class="hljs-title class_">File</span>(<span class="hljs-title class_">Paths</span>.<span class="hljs-property">cache</span>, <span class="hljs-string">&#x27;export.json&#x27;</span>);
+<span class="hljs-keyword">await</span> f.<span class="hljs-title function_">write</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(notes));      <span class="hljs-comment">// async in SDK 58 — use writeSync() for sync</span>
+<span class="hljs-keyword">const</span> text = <span class="hljs-keyword">await</span> f.<span class="hljs-title function_">text</span>();
+<span class="hljs-keyword">const</span> info = { <span class="hljs-attr">exists</span>: f.<span class="hljs-property">exists</span>, <span class="hljs-attr">size</span>: f.<span class="hljs-property">size</span> };
+
+<span class="hljs-keyword">const</span> downloaded = <span class="hljs-keyword">await</span> <span class="hljs-title class_">File</span>.<span class="hljs-title function_">downloadFileAsync</span>(<span class="hljs-string">&#x27;https://example.com/a.pdf&#x27;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">Directory</span>(<span class="hljs-title class_">Paths</span>.<span class="hljs-property">cache</span>));</code></pre></figure>
+<div class="callout callout-sdk"><div class="callout-title">File-system changes in recent SDKs</div><p>SDK 56 made <code>copy()</code> and <code>move()</code> async (use <code>copySync()</code> / <code>moveSync()</code> for the old behaviour) and added download progress, <code>AbortSignal</code> support and upload APIs. SDK 58 makes <code>File.write()</code> async (use <code>writeSync()</code>), and deprecates <code>File.md5</code> in favour of <code>File.digest()</code>.</p>
+</div><h3 id="a-full-camera-ui"><a class="anchor" href="#a-full-camera-ui" aria-hidden="true">#</a>A full camera UI</h3>
+<p>When you need a custom camera screen — scanning barcodes, an in-app viewfinder, overlays — use <strong><code>expo-camera</code></strong>&#39;s <code>CameraView</code>:</p>
+<figure class="code"><figcaption><span>tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">CameraView</span>, useCameraPermissions } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-camera&#x27;</span>;
+
+<span class="hljs-keyword">const</span> [permission, requestPermission] = <span class="hljs-title function_">useCameraPermissions</span>();
+<span class="hljs-keyword">if</span> (!permission?.<span class="hljs-property">granted</span>) <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Button</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Allow camera&quot;</span> <span class="hljs-attr">onPress</span>=<span class="hljs-string">{requestPermission}</span> /&gt;</span></span>;
+
+<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">CameraView</span>
+  <span class="hljs-attr">style</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">flex:</span> <span class="hljs-attr">1</span> }}
+  <span class="hljs-attr">facing</span>=<span class="hljs-string">&quot;back&quot;</span>
+  <span class="hljs-attr">barcodeScannerSettings</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">barcodeTypes:</span> [&#x27;<span class="hljs-attr">qr</span>&#x27;] }}
+  <span class="hljs-attr">onBarcodeScanned</span>=<span class="hljs-string">{({</span> <span class="hljs-attr">data</span> }) =&gt;</span> router.push(data)}
+/&gt;</span></code></pre></figure>
+<h2 id="location"><a class="anchor" href="#location" aria-hidden="true">#</a>Location</h2>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install expo-location</code></pre></figure>
+<figure class="code"><figcaption><span>src/lib/location.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Location</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-location&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">currentPlace</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> { status } = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Location</span>.<span class="hljs-title function_">requestForegroundPermissionsAsync</span>();
+  <span class="hljs-keyword">if</span> (status !== <span class="hljs-string">&#x27;granted&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+
+  <span class="hljs-keyword">const</span> pos = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Location</span>.<span class="hljs-title function_">getCurrentPositionAsync</span>({ <span class="hljs-attr">accuracy</span>: <span class="hljs-title class_">Location</span>.<span class="hljs-property">Accuracy</span>.<span class="hljs-property">Balanced</span> });
+  <span class="hljs-keyword">const</span> [place] = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Location</span>.<span class="hljs-title function_">reverseGeocodeAsync</span>(pos.<span class="hljs-property">coords</span>);
+  <span class="hljs-keyword">return</span> {
+    <span class="hljs-attr">lat</span>: pos.<span class="hljs-property">coords</span>.<span class="hljs-property">latitude</span>,
+    <span class="hljs-attr">lng</span>: pos.<span class="hljs-property">coords</span>.<span class="hljs-property">longitude</span>,
+    <span class="hljs-attr">label</span>: [place?.<span class="hljs-property">name</span>, place?.<span class="hljs-property">city</span>].<span class="hljs-title function_">filter</span>(<span class="hljs-title class_">Boolean</span>).<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;, &#x27;</span>),
+  };
+}</code></pre></figure>
+<p>Match accuracy to the job: <code>Balanced</code> (~100 m) is fast and battery-friendly; <code>High</code> uses GPS and can take seconds outdoors and much longer indoors. <code>getLastKnownPositionAsync()</code> returns instantly if a recent fix exists — show that first, then refine.</p>
+<p><strong>Background location</strong> (tracking while the app isn&#39;t open) needs <code>requestBackgroundPermissionsAsync</code>, <code>expo-task-manager</code>, extra config-plugin options, a development build, and a very good justification for App Review. Avoid it unless it&#39;s core to your app.</p>
+<p>To display locations, <code>expo-maps</code> renders Apple Maps on iOS and Google Maps on Android; <code>react-native-maps</code> is the long-standing community alternative.</p>
+<h2 id="notifications"><a class="anchor" href="#notifications" aria-hidden="true">#</a>Notifications</h2>
+<p><code>expo-notifications</code> covers both <strong>local</strong> notifications (scheduled by the app itself) and <strong>push</strong> notifications (sent from a server).</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install expo-notifications expo-device</code></pre></figure>
+<h3 id="foreground-behaviour-and-android-channels"><a class="anchor" href="#foreground-behaviour-and-android-channels" aria-hidden="true">#</a>Foreground behaviour and Android channels</h3>
+<figure class="code"><figcaption><span>src/lib/notifications.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Notifications</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-notifications&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Platform</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+
+<span class="hljs-title class_">Notifications</span>.<span class="hljs-title function_">setNotificationHandler</span>({
+  <span class="hljs-attr">handleNotification</span>: <span class="hljs-title function_">async</span> () =&gt; ({
+    <span class="hljs-attr">shouldShowBanner</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">shouldShowList</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">shouldPlaySound</span>: <span class="hljs-literal">false</span>,
+    <span class="hljs-attr">shouldSetBadge</span>: <span class="hljs-literal">false</span>,
+  }),
+});
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">setupNotifications</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (<span class="hljs-title class_">Platform</span>.<span class="hljs-property">OS</span> === <span class="hljs-string">&#x27;android&#x27;</span>) {
+    <span class="hljs-keyword">await</span> <span class="hljs-title class_">Notifications</span>.<span class="hljs-title function_">setNotificationChannelAsync</span>(<span class="hljs-string">&#x27;default&#x27;</span>, {
+      <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Reminders&#x27;</span>,
+      <span class="hljs-attr">importance</span>: <span class="hljs-title class_">Notifications</span>.<span class="hljs-property">AndroidImportance</span>.<span class="hljs-property">DEFAULT</span>,
+    });
+  }
+  <span class="hljs-keyword">const</span> { granted } = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Notifications</span>.<span class="hljs-title function_">requestPermissionsAsync</span>();
+  <span class="hljs-keyword">return</span> granted;
+}</code></pre></figure>
+<div class="callout callout-sdk"><div class="callout-title">Foreground notifications in SDK 58</div><p>Notifications received while the app is open now <strong>show by default</strong> unless your handler says otherwise. If you relied on the old &quot;silent in foreground&quot; behaviour, return <code>shouldShowBanner: false</code> from <code>handleNotification</code>.</p>
+</div><h3 id="local-a-daily-reminder"><a class="anchor" href="#local-a-daily-reminder" aria-hidden="true">#</a>Local: a daily reminder</h3>
+<figure class="code"><figcaption><span>ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">await</span> <span class="hljs-title class_">Notifications</span>.<span class="hljs-title function_">scheduleNotificationAsync</span>({
+  <span class="hljs-attr">content</span>: { <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Field Notes&#x27;</span>, <span class="hljs-attr">body</span>: <span class="hljs-string">&#x27;Anything worth writing down today?&#x27;</span>, <span class="hljs-attr">data</span>: { <span class="hljs-attr">url</span>: <span class="hljs-string">&#x27;/new-note&#x27;</span> } },
+  <span class="hljs-attr">trigger</span>: { <span class="hljs-attr">type</span>: <span class="hljs-title class_">Notifications</span>.<span class="hljs-property">SchedulableTriggerInputTypes</span>.<span class="hljs-property">DAILY</span>, <span class="hljs-attr">hour</span>: <span class="hljs-number">18</span>, <span class="hljs-attr">minute</span>: <span class="hljs-number">0</span> },
+});</code></pre></figure>
+<h3 id="push-tokens-and-the-expo-push-service"><a class="anchor" href="#push-tokens-and-the-expo-push-service" aria-hidden="true">#</a>Push: tokens and the Expo push service</h3>
+<p>Push needs a <strong>physical device</strong>, a <strong>development build</strong> (Expo Go on Android doesn&#39;t support remote push), an Expo project ID, and — for iOS — a paid Apple Developer account. Cloud builds configure the APNs and FCM credentials for you.</p>
+<figure class="code"><figcaption><span>ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> <span class="hljs-title class_">Constants</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-constants&#x27;</span>;
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Device</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-device&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">registerForPush</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (!<span class="hljs-title class_">Device</span>.<span class="hljs-property">isDevice</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+  <span class="hljs-keyword">const</span> projectId = <span class="hljs-title class_">Constants</span>.<span class="hljs-property">expoConfig</span>?.<span class="hljs-property">extra</span>?.<span class="hljs-property">eas</span>?.<span class="hljs-property">projectId</span>;
+  <span class="hljs-keyword">const</span> { <span class="hljs-attr">data</span>: token } = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Notifications</span>.<span class="hljs-title function_">getExpoPushTokenAsync</span>({ projectId });
+  <span class="hljs-keyword">return</span> token; <span class="hljs-comment">// &quot;ExponentPushToken[xxxxxxxx]&quot; — send it to your server</span>
+}</code></pre></figure>
+<p>Your server then sends messages through Expo&#39;s push API, which forwards to APNs/FCM:</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">curl -X POST https://exp.host/--/api/v2/push/send \
+  -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  -d <span class="hljs-string">&#x27;{ &quot;to&quot;: &quot;ExponentPushToken[xxxxxxxx]&quot;, &quot;title&quot;: &quot;Synced&quot;, &quot;body&quot;: &quot;3 notes uploaded&quot;, &quot;data&quot;: { &quot;url&quot;: &quot;/note/42&quot; } }&#x27;</span></code></pre></figure>
+<p>Use the official <code>expo-server-sdk</code> (Node) for batching, receipts and error handling in production. You can also use FCM/APNs tokens directly via <code>getDevicePushTokenAsync()</code> if you already run your own push stack.</p>
+<h3 id="deep-linking-from-a-notification-tap"><a class="anchor" href="#deep-linking-from-a-notification-tap" aria-hidden="true">#</a>Deep linking from a notification tap</h3>
+<p>Put a route in <code>data.url</code> and navigate when the user taps:</p>
+<figure class="code"><figcaption><span>src/app/_layout.tsx (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Notifications</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-notifications&#x27;</span>;
+<span class="hljs-keyword">import</span> { router } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-router&#x27;</span>;
+<span class="hljs-keyword">import</span> { useEffect } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">useNotificationRouting</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> response = <span class="hljs-title class_">Notifications</span>.<span class="hljs-title function_">useLastNotificationResponse</span>();
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">const</span> url = response?.<span class="hljs-property">notification</span>.<span class="hljs-property">request</span>.<span class="hljs-property">content</span>.<span class="hljs-property">data</span>?.<span class="hljs-property">url</span>;
+    <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> url === <span class="hljs-string">&#x27;string&#x27;</span>) router.<span class="hljs-title function_">push</span>(url);
+  }, [response]);
+}</code></pre></figure>
+<h2 id="small-apis-with-a-big-ux-payoff"><a class="anchor" href="#small-apis-with-a-big-ux-payoff" aria-hidden="true">#</a>Small APIs with a big UX payoff</h2>
+<figure class="code"><figcaption><span>ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Haptics</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-haptics&#x27;</span>;
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Sharing</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-sharing&#x27;</span>;
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Clipboard</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-clipboard&#x27;</span>;
+
+<span class="hljs-title class_">Haptics</span>.<span class="hljs-title function_">impactAsync</span>(<span class="hljs-title class_">Haptics</span>.<span class="hljs-property">ImpactFeedbackStyle</span>.<span class="hljs-property">Light</span>);         <span class="hljs-comment">// on save</span>
+<span class="hljs-title class_">Haptics</span>.<span class="hljs-title function_">notificationAsync</span>(<span class="hljs-title class_">Haptics</span>.<span class="hljs-property">NotificationFeedbackType</span>.<span class="hljs-property">Success</span>);
+<span class="hljs-keyword">await</span> <span class="hljs-title class_">Sharing</span>.<span class="hljs-title function_">shareAsync</span>(file.<span class="hljs-property">uri</span>);                              <span class="hljs-comment">// system share sheet</span>
+<span class="hljs-keyword">await</span> <span class="hljs-title class_">Clipboard</span>.<span class="hljs-title function_">setStringAsync</span>(note.<span class="hljs-property">body</span>);</code></pre></figure>
+<p>Others worth knowing: <code>expo-local-authentication</code> (Face ID / fingerprint), <code>expo-audio</code> and <code>expo-video</code>, <code>expo-contacts</code>, <code>expo-calendar</code>, <code>expo-sensors</code>, <code>expo-battery</code>, <code>expo-background-task</code>, <code>expo-speech</code>. Browse the full list in the <a href="https://docs.expo.dev/versions/latest/" target="_blank" rel="noopener">SDK reference</a>.</p>
+<div class="callout callout-exercise"><div class="callout-title">Photos, places and reminders</div><ol>
+<li>Add &quot;Photo&quot; and &quot;Camera&quot; buttons to the new-note modal using <code>pickPhoto</code> / <code>takePhoto</code>. Save the relative path in a <code>photo_uri</code> column and render it with <code>expo-image</code> on the card and detail screen.</li>
+<li>When saving a note, capture <code>currentPlace()</code> and store <code>lat</code>, <code>lng</code> and the label. If permission is denied, save without location — don&#39;t block.</li>
+<li>Add a Settings toggle &quot;Daily reminder at 6 pm&quot; that schedules or cancels (<code>cancelAllScheduledNotificationsAsync</code>) a local notification. Tapping it opens <code>/new-note</code>.</li>
+<li>Add a light haptic when a note is saved.</li>
+<li>Write meaningful permission strings in <code>app.json</code>. Read them aloud: would <em>you</em> tap &quot;Allow&quot;?</li>
+</ol>
+</div><section class="quiz" id="quiz-5" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">When is the best moment to request camera permission?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">On first app launch, so it&#39;s out of the way</button><button type="button" class="quiz-opt" data-correct="1">When the user taps an action that needs the camera, with context on screen</button><button type="button" class="quiz-opt" data-correct="0">During onboarding, together with every other permission</button><button type="button" class="quiz-opt" data-correct="0">Never — use the photo picker instead in all cases</button></div>
+<div class="quiz-explain" hidden>Contextual requests get far higher acceptance and match platform guidelines.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">Your <code>app.json</code> permission text changed, but the iOS prompt still shows the old text. Why?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">iOS caches prompts forever</button><button type="button" class="quiz-opt" data-correct="1">Config-plugin options modify native files, so you need a new build</button><button type="button" class="quiz-opt" data-correct="0">You must restart Metro with <code>--clear</code></button><button type="button" class="quiz-opt" data-correct="0">Permission strings can only be set in Xcode</button></div>
+<div class="quiz-explain" hidden>Usage descriptions live in Info.plist, which is generated at build time.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">Why copy an image-picker result into <code>Paths.document</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1">Picker results are written to a cache location the OS may delete</button><button type="button" class="quiz-opt" data-correct="0">The picker returns base64, which must be converted</button><button type="button" class="quiz-opt" data-correct="0"><code>expo-image</code> can only display files from the document directory</button><button type="button" class="quiz-opt" data-correct="0">To reduce the file size</button></div>
+<div class="quiz-explain" hidden>Cache directories are purgeable. Persist files you need into the document directory.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">Which setup can receive remote push notifications on Android?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Expo Go on an Android emulator</button><button type="button" class="quiz-opt" data-correct="0">Expo Go on a physical Android phone</button><button type="button" class="quiz-opt" data-correct="1">A development or production build on a physical device</button><button type="button" class="quiz-opt" data-correct="0">Any web browser running your Expo web build</button></div>
+<div class="quiz-explain" hidden>Remote push requires your own build (with FCM credentials) on a real device.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="device-apis">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="data-and-state.html"><small>Previous</small>Data, state &amp; offline-first storage</a>
+      <a class="next" href="ui-theming-animation.html"><small>Next</small>UI polish — theming, fonts, icons, animation &amp; Expo UI</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#the-expo-sdk-in-one-paragraph">The Expo SDK in one paragraph</a></li><li><a href="#permissions-done-properly">Permissions done properly</a></li><li><a href="#photos-picker-camera-and-the-file-system">Photos: picker, camera and the file system</a></li><li><a href="#location">Location</a></li><li><a href="#notifications">Notifications</a></li><li><a href="#small-apis-with-a-big-ux-payoff">Small APIs with a big UX payoff</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

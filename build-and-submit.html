@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building, signing &amp; submitting to the stores · Expo Dev Course</title>
+<meta name="description" content="Configure build profiles, manage versions and signing credentials, share test builds with your team, and get through App Store and Google Play review.">
+<meta property="og:title" content="Building, signing &amp; submitting to the stores · Expo Dev Course">
+<meta property="og:description" content="Configure build profiles, manage versions and signing credentials, share test builds with your team, and get through App Store and Google Play review.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit" aria-current="page"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="build-and-submit">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 4 · Shipping · Module 11 · 70 min</div>
+    <h1>Building, signing &amp; submitting to the stores</h1>
+    <p class="lede">Configure build profiles, manage versions and signing credentials, share test builds with your team, and get through App Store and Google Play review.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Write an eas.json with development, preview and production profiles</li><li>Manage app versions, environment variables and app variants</li><li>Distribute internal test builds</li><li>Submit to TestFlight / App Store and Google Play</li></ul></div>
+    <div class="prose"><h2 id="build-profiles"><a class="anchor" href="#build-profiles" aria-hidden="true">#</a>Build profiles</h2>
+<p>Expo&#39;s cloud build service (Expo Build, the <code>eas build</code> command) runs prebuild and the native toolchains on managed macOS/Linux machines. You describe <em>how</em> to build in <code>eas.json</code> with <strong>profiles</strong>:</p>
+<figure class="code"><figcaption><span>eas.json</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;cli&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;appVersionSource&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;remote&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;build&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;development&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;developmentClient&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;distribution&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;internal&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;environment&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;development&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;env&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;APP_VARIANT&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;development&quot;</span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;development-simulator&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;extends&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;development&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;ios&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;simulator&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;preview&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;distribution&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;internal&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;channel&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;preview&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;environment&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;preview&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;env&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;APP_VARIANT&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;preview&quot;</span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;production&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;autoIncrement&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;channel&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;production&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;environment&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;production&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;submit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;production&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Who uses it</th>
+<th>Contains</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>development</code></td>
+<td>Developers</td>
+<td><code>expo-dev-client</code>, loads JS from Metro</td>
+</tr>
+<tr>
+<td><code>preview</code></td>
+<td>QA, designers, stakeholders</td>
+<td>Release-mode build with embedded JS, installable without the stores</td>
+</tr>
+<tr>
+<td><code>production</code></td>
+<td>Store users</td>
+<td>Store-signed release build</td>
+</tr>
+</tbody></table>
+<p><code>channel</code> connects a build to over-the-air updates (module 12). <code>environment</code> selects which <strong>Expo environment variables</strong> are available during the build.</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">eas build --profile preview --platform all
+eas build --profile production --platform ios</code></pre></figure>
+<div class="callout callout-tip"><div class="callout-title">Building locally</div><p>Prefer your own hardware or CI? <code>eas build --local</code> runs the same build steps on your machine, and plain <code>npx expo run:ios --configuration Release</code> / Gradle work too. You&#39;ll manage signing yourself in that case. Cloud builds are simply the lowest-friction path, especially for iOS from a non-Mac.</p>
+</div><h2 id="app-variants-install-dev-preview-and-prod-side-by-side"><a class="anchor" href="#app-variants-install-dev-preview-and-prod-side-by-side" aria-hidden="true">#</a>App variants: install dev, preview and prod side by side</h2>
+<p>Testers want the production app <em>and</em> the preview build on one phone. That requires different bundle identifiers. Use <code>app.config.ts</code> with the <code>APP_VARIANT</code> env var set in each profile:</p>
+<figure class="code"><figcaption><span>app.config.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> <span class="hljs-keyword">type</span> { <span class="hljs-title class_">ConfigContext</span>, <span class="hljs-title class_">ExpoConfig</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo/config&#x27;</span>;
+
+<span class="hljs-keyword">const</span> variant = process.<span class="hljs-property">env</span>.<span class="hljs-property">APP_VARIANT</span>;
+<span class="hljs-keyword">const</span> suffix = variant === <span class="hljs-string">&#x27;development&#x27;</span> ? <span class="hljs-string">&#x27;.dev&#x27;</span> : variant === <span class="hljs-string">&#x27;preview&#x27;</span> ? <span class="hljs-string">&#x27;.preview&#x27;</span> : <span class="hljs-string">&#x27;&#x27;</span>;
+<span class="hljs-keyword">const</span> label = variant === <span class="hljs-string">&#x27;development&#x27;</span> ? <span class="hljs-string">&#x27; (Dev)&#x27;</span> : variant === <span class="hljs-string">&#x27;preview&#x27;</span> ? <span class="hljs-string">&#x27; (Preview)&#x27;</span> : <span class="hljs-string">&#x27;&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-title function_">default</span> ({ config }: <span class="hljs-title class_">ConfigContext</span>): <span class="hljs-function"><span class="hljs-params">ExpoConfig</span> =&gt;</span> ({
+  ...config,
+  <span class="hljs-attr">name</span>: <span class="hljs-string">`Field Notes<span class="hljs-subst">${label}</span>`</span>,
+  <span class="hljs-attr">slug</span>: <span class="hljs-string">&#x27;field-notes&#x27;</span>,
+  <span class="hljs-attr">ios</span>: { ...config.<span class="hljs-property">ios</span>, <span class="hljs-attr">bundleIdentifier</span>: <span class="hljs-string">`dev.yourname.fieldnotes<span class="hljs-subst">${suffix}</span>`</span> },
+  <span class="hljs-attr">android</span>: { ...config.<span class="hljs-property">android</span>, <span class="hljs-attr">package</span>: <span class="hljs-string">`dev.yourname.fieldnotes<span class="hljs-subst">${suffix}</span>`</span> },
+});</code></pre></figure>
+<p>Give each variant a distinct icon too — it saves a lot of &quot;which app am I testing?&quot; confusion.</p>
+<h2 id="versions"><a class="anchor" href="#versions" aria-hidden="true">#</a>Versions</h2>
+<p>There are two numbers per platform:</p>
+<ul>
+<li><strong><code>version</code></strong> (e.g. <code>1.4.0</code>) — the user-facing marketing version. You bump it deliberately in app config.</li>
+<li><strong>Build number</strong> — iOS <code>buildNumber</code> / Android <code>versionCode</code>. Must increase with every store upload.</li>
+</ul>
+<p>With <code>&quot;appVersionSource&quot;: &quot;remote&quot;</code> and <code>&quot;autoIncrement&quot;: true</code>, Expo stores the build numbers server-side and increments them on each production build, so you never fight merge conflicts over them. <code>eas build:version:set</code> adjusts them if you need to.</p>
+<h2 id="environment-variables-and-secrets"><a class="anchor" href="#environment-variables-and-secrets" aria-hidden="true">#</a>Environment variables and secrets</h2>
+<p>Variables used <em>during builds and updates</em> (API URLs per environment, a Sentry auth token for uploading source maps) live in Expo&#39;s environment-variable service, scoped to <code>development</code>, <code>preview</code> and <code>production</code>:</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">eas <span class="hljs-built_in">env</span>:create --environment production --name EXPO_PUBLIC_API_URL --value https://api.fieldnotes.dev --visibility plaintext
+eas <span class="hljs-built_in">env</span>:create --environment production --name SENTRY_AUTH_TOKEN --value sntrys_xxx --visibility secret
+eas <span class="hljs-built_in">env</span>:pull --environment development     <span class="hljs-comment"># writes a local .env file for development</span></code></pre></figure>
+<p>The same rule from module 04 applies: <code>EXPO_PUBLIC_*</code> values end up in the app bundle. <code>secret</code> visibility only protects values used <em>by the build process</em> (tokens for uploading, private registries), not values your app reads at runtime.</p>
+<h2 id="signing-credentials"><a class="anchor" href="#signing-credentials" aria-hidden="true">#</a>Signing credentials</h2>
+<ul>
+<li><strong>iOS</strong> needs an Apple Developer Program membership (paid), a distribution certificate and provisioning profiles. On your first <code>eas build</code> for iOS, the CLI can sign in to your Apple account and create and store all of these for you.</li>
+<li><strong>Android</strong> needs an upload keystore. Expo generates one on the first build and stores it. <strong>Back it up</strong> (<code>eas credentials</code>) — although Play App Signing lets you reset an upload key, it&#39;s a hassle.</li>
+</ul>
+<p><code>eas credentials</code> lets you inspect, download, or bring your own credentials.</p>
+<h2 id="internal-distribution-getting-builds-to-testers"><a class="anchor" href="#internal-distribution-getting-builds-to-testers" aria-hidden="true">#</a>Internal distribution: getting builds to testers</h2>
+<p>Profiles with <code>&quot;distribution&quot;: &quot;internal&quot;</code> produce installable builds you share with a link:</p>
+<ul>
+<li><strong>Android</strong>: an APK anyone with the link can install.</li>
+<li><strong>iOS</strong>: an ad hoc build that installs only on <strong>registered devices</strong>. Register testers&#39; devices with <code>eas device:create</code> (it generates a link/QR code they open on their iPhone), then build. Simulator builds need no registration.</li>
+</ul>
+<p>For larger iOS audiences, use <strong>TestFlight</strong> instead (below) — no device registration and up to 10,000 external testers.</p>
+<h2 id="app-icon-and-splash-screen"><a class="anchor" href="#app-icon-and-splash-screen" aria-hidden="true">#</a>App icon and splash screen</h2>
+<figure class="code"><figcaption><span>app.json (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;expo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;icon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;./assets/images/icon.png&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;plugins&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+      <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;expo-splash-screen&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;image&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;./assets/images/splash-icon.png&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;imageWidth&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">180</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;backgroundColor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;#F6F3EE&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;dark&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;image&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;./assets/images/splash-icon-dark.png&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;backgroundColor&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;#0E0F13&quot;</span> <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">}</span><span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<p>Provide a 1024×1024 icon without transparency for iOS, and an adaptive icon foreground for Android. iOS 18+ also supports dark and tinted icon variants. Splash screens are a logo on a solid colour — keep them simple, and hide them as soon as your first screen is ready (module 07).</p>
+<h2 id="submitting"><a class="anchor" href="#submitting" aria-hidden="true">#</a>Submitting</h2>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">eas submit --platform ios --latest        <span class="hljs-comment"># upload the latest iOS build to App Store Connect</span>
+eas submit --platform android --latest    <span class="hljs-comment"># upload to Google Play</span>
+eas build --profile production --platform all --auto-submit   <span class="hljs-comment"># build + submit in one go</span></code></pre></figure>
+<p><strong>iOS:</strong> set up an <strong>App Store Connect API key</strong> once (<code>eas credentials</code>) so submissions don&#39;t need your Apple password. Submitted builds appear in <strong>TestFlight</strong> after processing; promote one to App Store review from App Store Connect.</p>
+<p><strong>Android:</strong> create the app in the Play Console and complete its setup questionnaires. Google requires the <strong>very first</strong> upload to be done manually in the Play Console; after that, give Expo a Google service account key and <code>eas submit</code> uploads to the track you configure (internal → closed → production). New personal developer accounts must run a closed test with a minimum number of testers for a period before getting production access — plan for it.</p>
+<h2 id="passing-review"><a class="anchor" href="#passing-review" aria-hidden="true">#</a>Passing review</h2>
+<p>Most rejections are avoidable:</p>
+<ul>
+<li><strong>Permission strings</strong> that explain the user benefit (module 05). Request only what you use; remove stray permissions with <code>android.blockedPermissions</code>.</li>
+<li><strong>Privacy disclosures.</strong> Fill in App Store privacy &quot;nutrition labels&quot; and Google Play&#39;s Data safety form accurately. iOS also requires <strong>privacy manifests</strong> declaring &quot;required reason&quot; API usage; Expo packages ship theirs, and you add your own via <code>ios.privacyManifests</code> in app config.</li>
+<li><strong>Account deletion.</strong> If users can create an account, they must be able to delete it from within the app.</li>
+<li><strong>Sign in with Apple</strong> if you offer other social logins on iOS (module 07).</li>
+<li><strong>Demo credentials</strong> for reviewers if the app requires login.</li>
+<li><strong>No placeholder content</strong>, broken links or &quot;beta&quot; labels. The app must be complete and useful.</li>
+<li><strong>Export compliance</strong>: set <code>ios.config.usesNonExemptEncryption: false</code> if you only use standard HTTPS, so you skip the encryption question on every build.</li>
+</ul>
+<p><code>eas metadata</code> can store your App Store listing (descriptions, keywords, screenshots config) as a JSON file in your repo and push it with the CLI.</p>
+<div class="callout callout-exercise"><div class="callout-title">Ship a preview and a production build</div><ol>
+<li>Run <code>eas init</code> (links the project) and <code>eas build:configure</code>, then shape <code>eas.json</code> like the one above.</li>
+<li>Convert to <code>app.config.ts</code> with app variants. Build a <code>preview</code> for Android (and iOS if you have a developer account), install it next to your dev build, and confirm both icons/names differ.</li>
+<li>Add <code>EXPO_PUBLIC_API_URL</code> for each environment with <code>eas env:create</code>.</li>
+<li>Configure the splash screen with light and dark variants.</li>
+<li>If you have store accounts: build <code>production</code>, submit to TestFlight / Play internal testing with <code>eas submit</code>, and install via TestFlight / Play.</li>
+<li>Write a pre-submission checklist for your app based on the &quot;Passing review&quot; list.</li>
+</ol>
+</div><section class="quiz" id="quiz-11" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">What does <code>&quot;distribution&quot;: &quot;internal&quot;</code> produce for iOS?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">A build anyone can install from a link</button><button type="button" class="quiz-opt" data-correct="1">An ad hoc build installable on devices registered to your account (or a simulator build)</button><button type="button" class="quiz-opt" data-correct="0">A TestFlight build</button><button type="button" class="quiz-opt" data-correct="0">An App Store release</button></div>
+<div class="quiz-explain" hidden>Ad hoc iOS builds only install on registered devices. Use TestFlight for broad testing.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">Why use different bundle identifiers for preview and production variants?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1">So both apps can be installed on the same device at once</button><button type="button" class="quiz-opt" data-correct="0">App Store Connect requires it</button><button type="button" class="quiz-opt" data-correct="0">Updates won&#39;t work otherwise</button><button type="button" class="quiz-opt" data-correct="0">It makes the build faster</button></div>
+<div class="quiz-explain" hidden>The OS identifies apps by bundle ID / package name; identical IDs overwrite each other.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">A value is stored with <code>secret</code> visibility and also named <code>EXPO_PUBLIC_STRIPE_KEY</code>. Is it secret in the shipped app?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Yes, secret visibility encrypts it in the bundle</button><button type="button" class="quiz-opt" data-correct="1">No — <code>EXPO_PUBLIC_</code> values are inlined into the JavaScript bundle regardless of visibility</button><button type="button" class="quiz-opt" data-correct="0">Only on iOS</button><button type="button" class="quiz-opt" data-correct="0">Only if the app uses Hermes</button></div>
+<div class="quiz-explain" hidden>Visibility protects values used by the build process. Anything inlined into the app is extractable.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">With <code>appVersionSource: &quot;remote&quot;</code> and <code>autoIncrement: true</code>, what happens to build numbers?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">You must bump them manually in app.json</button><button type="button" class="quiz-opt" data-correct="1">Expo stores and increments them server-side on each production build</button><button type="button" class="quiz-opt" data-correct="0">They&#39;re derived from the git commit count</button><button type="button" class="quiz-opt" data-correct="0">They aren&#39;t needed for store uploads</button></div>
+<div class="quiz-explain" hidden>Remote versioning avoids conflicts and forgotten bumps.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="build-and-submit">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="testing-debugging.html"><small>Previous</small>Testing &amp; debugging</a>
+      <a class="next" href="updates-and-cicd.html"><small>Next</small>Over-the-air updates &amp; CI/CD</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#build-profiles">Build profiles</a></li><li><a href="#app-variants-install-dev-preview-and-prod-side-by-side">App variants: install dev, preview and prod side by side</a></li><li><a href="#versions">Versions</a></li><li><a href="#environment-variables-and-secrets">Environment variables and secrets</a></li><li><a href="#signing-credentials">Signing credentials</a></li><li><a href="#internal-distribution-getting-builds-to-testers">Internal distribution: getting builds to testers</a></li><li><a href="#app-icon-and-splash-screen">App icon and splash screen</a></li><li><a href="#submitting">Submitting</a></li><li><a href="#passing-review">Passing review</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

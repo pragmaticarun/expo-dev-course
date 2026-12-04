@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing native code with the Expo Modules API · Expo Dev Course</title>
+<meta name="description" content="When the SDK and npm don't have what you need, write it yourself — a Swift + Kotlin module with functions, events and a typed JS API, plus SDK 56+'s inline modules.">
+<meta property="og:title" content="Writing native code with the Expo Modules API · Expo Dev Course">
+<meta property="og:description" content="When the SDK and npm don't have what you need, write it yourself — a Swift + Kotlin module with functions, events and a typed JS API, plus SDK 56+'s inline modules.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules" aria-current="page"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="native-modules">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 3 · Going native · Module 09 · 75 min</div>
+    <h1>Writing native code with the Expo Modules API</h1>
+    <p class="lede">When the SDK and npm don&#39;t have what you need, write it yourself — a Swift + Kotlin module with functions, events and a typed JS API, plus SDK 56+&#39;s inline modules.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Decide when custom native code is worth it</li><li>Scaffold a local Expo module and implement it in Swift and Kotlin</li><li>Send native events to JavaScript and consume them with hooks</li><li>Know where inline modules, native views and App Intents fit</li></ul></div>
+    <div class="prose"><h2 id="do-you-actually-need-native-code"><a class="anchor" href="#do-you-actually-need-native-code" aria-hidden="true">#</a>Do you actually need native code?</h2>
+<p>Check in this order before writing Swift or Kotlin:</p>
+<ol>
+<li><strong>The Expo SDK</strong> — ~100 modules, maintained per SDK.</li>
+<li><strong><a href="https://reactnative.directory" target="_blank" rel="noopener">reactnative.directory</a></strong> — filter by &quot;Expo Go&quot;, &quot;New Architecture&quot; and recent maintenance.</li>
+<li><strong>A web/JS solution</strong> — many &quot;native&quot; needs (parsing, crypto, formatting) are fine in JS.</li>
+<li><strong>Expo UI</strong> — for native <em>UI</em> controls, SwiftUI and Compose are already bridged (module 06).</li>
+</ol>
+<p>Write a module when you need a platform API nobody wraps well, a vendor&#39;s native SDK, or performance-critical code. The good news: with the <strong>Expo Modules API</strong> it&#39;s a small, pleasant amount of code, and it works with the New Architecture automatically.</p>
+<h2 id="anatomy-of-an-expo-module"><a class="anchor" href="#anatomy-of-an-expo-module" aria-hidden="true">#</a>Anatomy of an Expo module</h2>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx create-expo-module@latest --<span class="hljs-built_in">local</span>
+<span class="hljs-comment"># name: power-mode</span></code></pre></figure>
+<p><code>--local</code> creates the module inside your app under <code>modules/</code>, autolinked like any package — no publishing needed:</p>
+<figure class="code"><figcaption><span>text</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-text">modules/power-mode/
+├── expo-module.config.json   ← which native classes to register per platform
+├── index.ts                  ← your typed JS API
+├── src/PowerModeModule.ts
+├── ios/PowerModeModule.swift
+└── android/src/main/java/expo/modules/powermode/PowerModeModule.kt</code></pre></figure>
+<p>Our goal for Field Notes: detect <strong>Low Power Mode / Battery Saver</strong> so the app can pause background sync. (<code>expo-battery</code> already exposes the iOS value — we&#39;re writing it ourselves to learn the API, and adding Android&#39;s power-save mode plus a change event.)</p>
+<h2 id="the-swift-side"><a class="anchor" href="#the-swift-side" aria-hidden="true">#</a>The Swift side</h2>
+<p>A module is a class with a declarative <code>definition()</code> — a small DSL:</p>
+<figure class="code"><figcaption><span>modules/power-mode/ios/PowerModeModule.swift</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">import</span> ExpoModulesCore
+
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">PowerModeModule</span>: <span class="hljs-title class_ inherited__">Module</span> {
+  <span class="hljs-keyword">public</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">definition</span>() -&gt; <span class="hljs-type">ModuleDefinition</span> {
+    <span class="hljs-type">Name</span>(<span class="hljs-string">&quot;PowerMode&quot;</span>)
+
+    <span class="hljs-type">Events</span>(<span class="hljs-string">&quot;onChange&quot;</span>)
+
+    <span class="hljs-type">Function</span>(<span class="hljs-string">&quot;isLowPowerMode&quot;</span>) {
+      <span class="hljs-type">ProcessInfo</span>.processInfo.isLowPowerModeEnabled
+    }
+
+    <span class="hljs-type">OnStartObserving</span> {
+      <span class="hljs-type">NotificationCenter</span>.default.addObserver(
+        <span class="hljs-keyword">self</span>,
+        selector: <span class="hljs-keyword">#selector</span>(<span class="hljs-keyword">self</span>.powerStateChanged),
+        name: .<span class="hljs-type">NSProcessInfoPowerStateDidChange</span>,
+        object: <span class="hljs-literal">nil</span>
+      )
+    }
+
+    <span class="hljs-type">OnStopObserving</span> {
+      <span class="hljs-type">NotificationCenter</span>.default.removeObserver(<span class="hljs-keyword">self</span>, name: .<span class="hljs-type">NSProcessInfoPowerStateDidChange</span>, object: <span class="hljs-literal">nil</span>)
+    }
+  }
+
+  <span class="hljs-keyword">@objc</span>
+  <span class="hljs-keyword">private</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">powerStateChanged</span>() {
+    sendEvent(<span class="hljs-string">&quot;onChange&quot;</span>, [<span class="hljs-string">&quot;lowPower&quot;</span>: <span class="hljs-type">ProcessInfo</span>.processInfo.isLowPowerModeEnabled])
+  }
+}</code></pre></figure>
+<h2 id="the-kotlin-side"><a class="anchor" href="#the-kotlin-side" aria-hidden="true">#</a>The Kotlin side</h2>
+<p>Same shape, same names — that&#39;s the point of the API:</p>
+<figure class="code"><figcaption><span>modules/power-mode/android/src/main/java/expo/modules/powermode/PowerModeModule.kt</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-kotlin"><span class="hljs-keyword">package</span> expo.modules.powermode
+
+<span class="hljs-keyword">import</span> android.content.BroadcastReceiver
+<span class="hljs-keyword">import</span> android.content.Context
+<span class="hljs-keyword">import</span> android.content.Intent
+<span class="hljs-keyword">import</span> android.content.IntentFilter
+<span class="hljs-keyword">import</span> android.os.PowerManager
+<span class="hljs-keyword">import</span> expo.modules.kotlin.modules.Module
+<span class="hljs-keyword">import</span> expo.modules.kotlin.modules.ModuleDefinition
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">PowerModeModule</span> : <span class="hljs-type">Module</span>() {
+  <span class="hljs-keyword">private</span> <span class="hljs-keyword">val</span> context: Context
+    <span class="hljs-keyword">get</span>() = requireNotNull(appContext.reactContext)
+  <span class="hljs-keyword">private</span> <span class="hljs-keyword">val</span> powerManager: PowerManager
+    <span class="hljs-keyword">get</span>() = context.getSystemService(Context.POWER_SERVICE) <span class="hljs-keyword">as</span> PowerManager
+  <span class="hljs-keyword">private</span> <span class="hljs-keyword">var</span> receiver: BroadcastReceiver? = <span class="hljs-literal">null</span>
+
+  <span class="hljs-keyword">override</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">definition</span><span class="hljs-params">()</span></span> = ModuleDefinition {
+    Name(<span class="hljs-string">&quot;PowerMode&quot;</span>)
+
+    Events(<span class="hljs-string">&quot;onChange&quot;</span>)
+
+    Function(<span class="hljs-string">&quot;isLowPowerMode&quot;</span>) {
+      powerManager.isPowerSaveMode
+    }
+
+    OnStartObserving {
+      receiver = <span class="hljs-keyword">object</span> : BroadcastReceiver() {
+        <span class="hljs-keyword">override</span> <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">onReceive</span><span class="hljs-params">(c: <span class="hljs-type">Context</span>?, intent: <span class="hljs-type">Intent</span>?)</span></span> {
+          sendEvent(<span class="hljs-string">&quot;onChange&quot;</span>, mapOf(<span class="hljs-string">&quot;lowPower&quot;</span> to powerManager.isPowerSaveMode))
+        }
+      }
+      context.registerReceiver(receiver, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED))
+    }
+
+    OnStopObserving {
+      receiver?.let { context.unregisterReceiver(it) }
+      receiver = <span class="hljs-literal">null</span>
+    }
+  }
+}</code></pre></figure>
+<figure class="code"><figcaption><span>modules/power-mode/expo-module.config.json</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;platforms&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;apple&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;android&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;apple&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;modules&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;PowerModeModule&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;android&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;modules&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;expo.modules.powermode.PowerModeModule&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<h2 id="the-dsl-cheat-sheet"><a class="anchor" href="#the-dsl-cheat-sheet" aria-hidden="true">#</a>The DSL cheat sheet</h2>
+<table>
+<thead>
+<tr>
+<th>Definition</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Name(&quot;X&quot;)</code></td>
+<td>The name JS uses in <code>requireNativeModule(&#39;X&#39;)</code></td>
+</tr>
+<tr>
+<td><code>Constant(&quot;k&quot;) { … }</code></td>
+<td>A value read once (version strings, capabilities)</td>
+</tr>
+<tr>
+<td><code>Function(&quot;f&quot;) { args in … }</code></td>
+<td>Synchronous call — runs on the JS thread, keep it fast</td>
+</tr>
+<tr>
+<td><code>AsyncFunction(&quot;f&quot;) { args in … }</code></td>
+<td>Returns a Promise; use for I/O or anything slow. Throwing rejects the promise</td>
+</tr>
+<tr>
+<td><code>Events(&quot;a&quot;, &quot;b&quot;)</code> + <code>sendEvent</code></td>
+<td>Push data from native to JS listeners</td>
+</tr>
+<tr>
+<td><code>OnStartObserving</code> / <code>OnStopObserving</code></td>
+<td>Subscribe to OS notifications only while JS is listening</td>
+</tr>
+<tr>
+<td><code>OnCreate</code> / <code>OnDestroy</code></td>
+<td>Module lifecycle</td>
+</tr>
+<tr>
+<td><code>View(MyView.self) { Prop(&quot;x&quot;) { … } }</code></td>
+<td>A native UI component with props and events</td>
+</tr>
+<tr>
+<td><code>Class(&quot;X&quot;) { … }</code></td>
+<td>Expose a native class with methods (shared objects)</td>
+</tr>
+</tbody></table>
+<p>Arguments and return values are converted automatically: numbers, strings, booleans, arrays, dictionaries/maps, and <strong>Records</strong> — typed structs you define natively that map to JS objects. Swift <code>Data</code>/Kotlin <code>ByteArray</code> map to typed arrays.</p>
+<h2 id="the-javascript-api"><a class="anchor" href="#the-javascript-api" aria-hidden="true">#</a>The JavaScript API</h2>
+<p>Expose a typed, idiomatic API — this is what the rest of your app imports:</p>
+<figure class="code"><figcaption><span>modules/power-mode/index.ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">NativeModule</span>, requireNativeModule, useEvent } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo&#x27;</span>;
+<span class="hljs-keyword">import</span> { useState } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react&#x27;</span>;
+
+<span class="hljs-keyword">type</span> <span class="hljs-title class_">PowerModeEvents</span> = { <span class="hljs-attr">onChange</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">event</span>: { lowPower: <span class="hljs-built_in">boolean</span> }</span>) =&gt;</span> <span class="hljs-built_in">void</span> };
+
+<span class="hljs-keyword">declare</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">PowerModeNativeModule</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">NativeModule</span>&lt;<span class="hljs-title class_">PowerModeEvents</span>&gt; {
+  <span class="hljs-title function_">isLowPowerMode</span>(): <span class="hljs-built_in">boolean</span>;
+}
+
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">PowerMode</span> = requireNativeModule&lt;<span class="hljs-title class_">PowerModeNativeModule</span>&gt;(<span class="hljs-string">&#x27;PowerMode&#x27;</span>);
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">isLowPowerMode</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">PowerMode</span>.<span class="hljs-title function_">isLowPowerMode</span>();
+}
+
+<span class="hljs-comment">/** Re-renders when the user toggles Low Power Mode / Battery Saver. */</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">useLowPowerMode</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> [initial] = <span class="hljs-title function_">useState</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">PowerMode</span>.<span class="hljs-title function_">isLowPowerMode</span>());
+  <span class="hljs-keyword">const</span> event = <span class="hljs-title function_">useEvent</span>(<span class="hljs-title class_">PowerMode</span>, <span class="hljs-string">&#x27;onChange&#x27;</span>);
+  <span class="hljs-keyword">return</span> event?.<span class="hljs-property">lowPower</span> ?? initial;
+}</code></pre></figure>
+<p>Add a path alias so app code can import it cleanly — in <code>tsconfig.json</code> under <code>compilerOptions.paths</code>, add <code>&quot;@modules/*&quot;: [&quot;./modules/*&quot;]</code> next to the existing <code>&quot;@/*&quot;</code> entry (Expo&#39;s Metro config reads these aliases):</p>
+<figure class="code"><figcaption><span>src/components/sync-status.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Text</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+<span class="hljs-keyword">import</span> { useLowPowerMode } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@modules/power-mode&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">SyncStatus</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> lowPower = <span class="hljs-title function_">useLowPowerMode</span>();
+  <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Text</span>&gt;</span>{lowPower ? &#x27;Sync paused to save battery&#x27; : &#x27;Sync on&#x27;}<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span></span>;
+}</code></pre></figure>
+<p>Rebuild the development build (<code>npx expo run:ios</code> / <code>run:android</code>) — this is native code, so Metro alone won&#39;t pick it up. After that, edits to the Swift/Kotlin files need a rebuild; edits to <code>index.ts</code> hot-reload.</p>
+<div class="callout callout-tip"><div class="callout-title">Iterate on native code in the IDE</div><p>Open <code>ios/</code> with <code>xed ios</code> and <code>android/</code> in Android Studio after prebuild. Your module&#39;s sources appear in the project (as a Pod / Gradle module), so you get autocomplete, breakpoints and the native debugger. Edits there change the files in <code>modules/</code> directly — they&#39;re not lost on prebuild.</p>
+</div><h2 id="native-views"><a class="anchor" href="#native-views" aria-hidden="true">#</a>Native views</h2>
+<p>Modules can also render UI. A <code>View</code> definition maps a native view class to a React component with props and events — perfect for wrapping a vendor&#39;s map, chart or video SDK. On the JS side you use <code>requireNativeView(&#39;PowerMode&#39;)</code> (or the view&#39;s name) and render it like any component, with <code>style</code>, props and event callbacks.</p>
+<p>With Expo UI&#39;s SwiftUI integration, iOS views can also be written in <strong>SwiftUI</strong> and composed inside <code>Host</code> alongside the built-in Expo UI components.</p>
+<h2 id="inline-modules-experimental"><a class="anchor" href="#inline-modules-experimental" aria-hidden="true">#</a>Inline modules (experimental)</h2>
+<p>SDK 56 introduced <strong>inline modules</strong>: drop <code>.swift</code> and <code>.kt</code> files <em>next to your app code</em> and Expo discovers and autolinks them — no <code>modules/</code> package, no <code>expo-module.config.json</code>.</p>
+<figure class="code"><figcaption><span>app.json (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;expo&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;experiments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;inlineModules&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;watchedDirectories&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;src/native&quot;</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span></code></pre></figure>
+<figure class="code"><figcaption><span>src/native/ClipboardStats.swift</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-swift"><span class="hljs-keyword">internal</span> <span class="hljs-keyword">import</span> ExpoModulesCore
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ClipboardStats</span>: <span class="hljs-title class_ inherited__">Module</span> {
+  <span class="hljs-keyword">public</span> <span class="hljs-keyword">func</span> <span class="hljs-title function_">definition</span>() -&gt; <span class="hljs-type">ModuleDefinition</span> {
+    <span class="hljs-type">Function</span>(<span class="hljs-string">&quot;hasStrings&quot;</span>) { <span class="hljs-type">UIPasteboard</span>.general.hasStrings }
+  }
+}</code></pre></figure>
+<figure class="code"><figcaption><span>ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { requireNativeModule } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo&#x27;</span>;
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">ClipboardStats</span> = <span class="hljs-title function_">requireNativeModule</span>(<span class="hljs-string">&#x27;ClipboardStats&#x27;</span>);</code></pre></figure>
+<p>The class name becomes the module name. Run <code>npx expo prebuild</code> after enabling the setting, then build. Inline modules are great for small, app-specific glue; they&#39;re <strong>experimental</strong>, so expect API changes, and use a local module when you need a reusable package or a clean boundary. SDK 56 also added <code>expo-type-information</code>, which generates TypeScript interfaces from Swift module definitions so you don&#39;t hand-write <code>declare class</code> types.</p>
+<h2 id="exposing-your-app-to-the-os-app-intents"><a class="anchor" href="#exposing-your-app-to-the-os-app-intents" aria-hidden="true">#</a>Exposing your app to the OS: App Intents</h2>
+<p>SDK 58 adds <code>expo-app-intents</code> (alpha) for exposing actions and content to <strong>Siri, Shortcuts, Spotlight and Apple Intelligence</strong> — for example, &quot;Create a note in Field Notes&quot;. You declare intents in Swift inline modules in an <code>app-intents</code> directory (set up with <code>npx expo-app-intents init</code>), and they can run your JavaScript without opening the app. Similar OS-integration work — home-screen widgets, Live Activities, share extensions — typically combines native targets with config plugins; look at Expo&#39;s widgets support and community packages before building from scratch.</p>
+<div class="callout callout-pro"><div class="callout-title">Testing and publishing modules</div><p>A module is just a package. Add unit tests on each side (XCTest, JUnit) for non-trivial native logic, mock the JS API in Jest (<code>jest.mock(&#39;@modules/power-mode&#39;)</code>), and when it&#39;s stable across apps, move it to its own repo and publish it with <code>create-expo-module</code> (without <code>--local</code>), which scaffolds an example app and CI-friendly structure.</p>
+</div><div class="callout callout-exercise"><div class="callout-title">Build the power-mode module</div><ol>
+<li>Scaffold <code>modules/power-mode</code> with <code>create-expo-module --local</code> and replace the generated code with the Swift, Kotlin and TypeScript above.</li>
+<li>Rebuild your development build and show <code>useLowPowerMode()</code> on the Settings screen.</li>
+<li>Toggle Low Power Mode (iOS Settings → Battery; Android quick settings → Battery Saver) and watch the UI update without restarting.</li>
+<li>Add an <code>AsyncFunction(&quot;thermalState&quot;)</code> on iOS using <code>ProcessInfo.processInfo.thermalState</code> (return a string), with a sensible Android fallback.</li>
+<li>Stretch: enable inline modules and move a tiny helper into a <code>.swift</code> file next to your screens.</li>
+</ol>
+</div><section class="quiz" id="quiz-9" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">Which DSL definition should wrap a slow disk or network operation?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0"><code>Function</code></button><button type="button" class="quiz-opt" data-correct="1"><code>AsyncFunction</code></button><button type="button" class="quiz-opt" data-correct="0"><code>Constant</code></button><button type="button" class="quiz-opt" data-correct="0"><code>OnCreate</code></button></div>
+<div class="quiz-explain" hidden><code>AsyncFunction</code> returns a promise and doesn&#39;t block JS. <code>Function</code> is synchronous.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">Why register for OS notifications in <code>OnStartObserving</code> instead of <code>OnCreate</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="1">So the module only listens while at least one JS listener is subscribed, saving resources</button><button type="button" class="quiz-opt" data-correct="0">Because <code>OnCreate</code> doesn&#39;t exist</button><button type="button" class="quiz-opt" data-correct="0">Events can&#39;t be sent from <code>OnCreate</code></button><button type="button" class="quiz-opt" data-correct="0">It is required for the New Architecture</button></div>
+<div class="quiz-explain" hidden>Start/stop observing hooks tie native subscriptions to whether JS is actually listening.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">You edited your module&#39;s Swift file. How do you see the change?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Save; Fast Refresh applies it</button><button type="button" class="quiz-opt" data-correct="0">Run <code>npx expo start --clear</code></button><button type="button" class="quiz-opt" data-correct="1">Rebuild the app (for example <code>npx expo run:ios</code>)</button><button type="button" class="quiz-opt" data-correct="0">Publish an over-the-air update</button></div>
+<div class="quiz-explain" hidden>Native code is compiled into the binary; only JS hot-reloads.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">What makes inline modules different from local modules?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">They are written in JavaScript</button><button type="button" class="quiz-opt" data-correct="1">Swift/Kotlin files live alongside app code and are discovered automatically without a separate module package or config file</button><button type="button" class="quiz-opt" data-correct="0">They run in Expo Go</button><button type="button" class="quiz-opt" data-correct="0">They can only render views</button></div>
+<div class="quiz-explain" hidden>Inline modules (experimental, SDK 56+) remove the package scaffolding for small app-specific native code.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="native-modules">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="dev-builds-cng.html"><small>Previous</small>Development builds, prebuild &amp; config plugins</a>
+      <a class="next" href="testing-debugging.html"><small>Next</small>Testing &amp; debugging</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#do-you-actually-need-native-code">Do you actually need native code?</a></li><li><a href="#anatomy-of-an-expo-module">Anatomy of an Expo module</a></li><li><a href="#the-swift-side">The Swift side</a></li><li><a href="#the-kotlin-side">The Kotlin side</a></li><li><a href="#the-dsl-cheat-sheet">The DSL cheat sheet</a></li><li><a href="#the-javascript-api">The JavaScript API</a></li><li><a href="#native-views">Native views</a></li><li><a href="#inline-modules-experimental">Inline modules (experimental)</a></li><li><a href="#exposing-your-app-to-the-os-app-intents">Exposing your app to the OS: App Intents</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

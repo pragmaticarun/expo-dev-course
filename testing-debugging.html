@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing &amp; debugging · Expo Dev Course</title>
+<meta name="description" content="A practical testing pyramid for Expo apps — Jest and Testing Library for logic and components, Expo Router integration tests, Maestro for end-to-end flows — plus the debugging tools you'll reach for daily.">
+<meta property="og:title" content="Testing &amp; debugging · Expo Dev Course">
+<meta property="og:description" content="A practical testing pyramid for Expo apps — Jest and Testing Library for logic and components, Expo Router integration tests, Maestro for end-to-end flows — plus the debugging tools you'll reach for daily.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open course menu" aria-expanded="false">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Expo Dev Course</a>
+  <span class="pill">SDK 58 · React Native 0.88</span>
+  <div class="topbar-right">
+    <span class="progress-text" aria-live="polite"></span>
+    <button class="theme-btn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="gh" href="https://github.com/pragmaticarun/expo-dev-course" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<div class="shell">
+<nav class="sidebar" aria-label="Course modules">
+  <div class="progress-bar" aria-hidden="true"><span></span></div>
+  <div class="nav-part">Part 1 · Foundations</div><ol class="nav-list"><li><a href="getting-started.html" data-lesson="getting-started"><span class="nav-num">01</span><span class="nav-title">Expo, the mental model &amp; your first app</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="react-native-essentials.html" data-lesson="react-native-essentials"><span class="nav-num">02</span><span class="nav-title">React Native essentials for React developers</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="expo-router.html" data-lesson="expo-router"><span class="nav-num">03</span><span class="nav-title">Navigation with Expo Router</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 2 · Building the app</div><ol class="nav-list"><li><a href="data-and-state.html" data-lesson="data-and-state"><span class="nav-num">04</span><span class="nav-title">Data, state &amp; offline-first storage</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="device-apis.html" data-lesson="device-apis"><span class="nav-num">05</span><span class="nav-title">Device APIs — camera, location, files &amp; notifications</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="ui-theming-animation.html" data-lesson="ui-theming-animation"><span class="nav-num">06</span><span class="nav-title">UI polish — theming, fonts, icons, animation &amp; Expo UI</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="authentication.html" data-lesson="authentication"><span class="nav-num">07</span><span class="nav-title">Authentication &amp; protected routes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 3 · Going native</div><ol class="nav-list"><li><a href="dev-builds-cng.html" data-lesson="dev-builds-cng"><span class="nav-num">08</span><span class="nav-title">Development builds, prebuild &amp; config plugins</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="native-modules.html" data-lesson="native-modules"><span class="nav-num">09</span><span class="nav-title">Writing native code with the Expo Modules API</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 4 · Shipping</div><ol class="nav-list"><li><a href="testing-debugging.html" data-lesson="testing-debugging" aria-current="page"><span class="nav-num">10</span><span class="nav-title">Testing &amp; debugging</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="build-and-submit.html" data-lesson="build-and-submit"><span class="nav-num">11</span><span class="nav-title">Building, signing &amp; submitting to the stores</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="updates-and-cicd.html" data-lesson="updates-and-cicd"><span class="nav-num">12</span><span class="nav-title">Over-the-air updates &amp; CI/CD</span><span class="nav-check" aria-hidden="true"></span></a></li><li><a href="production.html" data-lesson="production"><span class="nav-num">13</span><span class="nav-title">Running in production — performance, observability, web &amp; upgrades</span><span class="nav-check" aria-hidden="true"></span></a></li></ol><div class="nav-part">Part 5 · Capstone</div><ol class="nav-list"><li><a href="capstone.html" data-lesson="capstone"><span class="nav-num">14</span><span class="nav-title">Capstone: ship Field Notes</span><span class="nav-check" aria-hidden="true"></span></a></li></ol>
+  <p class="sidebar-foot">Independent course. Not affiliated with Expo / 650 Industries.</p>
+</nav>
+<main id="main">
+
+<article class="lesson-wrap" data-slug="testing-debugging">
+  <div class="lesson-main">
+    <div class="eyebrow">Part 4 · Shipping · Module 10 · 65 min</div>
+    <h1>Testing &amp; debugging</h1>
+    <p class="lede">A practical testing pyramid for Expo apps — Jest and Testing Library for logic and components, Expo Router integration tests, Maestro for end-to-end flows — plus the debugging tools you&#39;ll reach for daily.</p>
+    <div class="objectives-box"><div class="objectives-title">You'll be able to</div><ul class="objectives"><li>Set up jest-expo and React Native Testing Library for SDK 58</li><li>Test components, hooks and navigation flows</li><li>Write Maestro end-to-end flows</li><li>Debug JS, network, performance and native crashes</li></ul></div>
+    <div class="prose"><h2 id="what-to-test-and-with-what"><a class="anchor" href="#what-to-test-and-with-what" aria-hidden="true">#</a>What to test, and with what</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+<th>Good for</th>
+<th>Speed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pure logic</td>
+<td><strong>Jest</strong></td>
+<td>Sync logic, reducers, formatting, migrations</td>
+<td>ms</td>
+</tr>
+<tr>
+<td>Components &amp; hooks</td>
+<td><strong>Jest + React Native Testing Library</strong></td>
+<td>&quot;When I tap Save with an empty title, I see an error&quot;</td>
+<td>ms–s</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td><strong><code>expo-router/testing-library</code></strong></td>
+<td>Redirects, protected routes, deep links</td>
+<td>s</td>
+</tr>
+<tr>
+<td>Whole app on a device</td>
+<td><strong>Maestro</strong></td>
+<td>Critical journeys: sign in, create note, attach photo</td>
+<td>tens of s</td>
+</tr>
+</tbody></table>
+<p>Most bugs in mobile apps are in <strong>state transitions and edge cases</strong> (offline, permission denied, empty data), so put most of your effort into component tests that exercise those, plus a handful of E2E flows for the journeys that make you money.</p>
+<h2 id="jest-with-jest-expo"><a class="anchor" href="#jest-with-jest-expo" aria-hidden="true">#</a>Jest with jest-expo</h2>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo install jest-expo jest @types/jest @testing-library/react-native --dev</code></pre></figure>
+<figure class="code"><figcaption><span>package.json (excerpt)</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;scripts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;test&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;jest --watchAll&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;jest&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;preset&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;jest-expo&quot;</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></figure>
+<p>Add <code>&quot;jest&quot;</code> to <code>compilerOptions.types</code> in <code>tsconfig.json</code>. The <code>jest-expo</code> preset mocks the native side of Expo SDK modules, configures transforms for React Native packages, and recognises <code>*-test.tsx</code> files as tests. Keep tests <strong>outside <code>src/app</code></strong> — every file there is treated as a route.</p>
+<div class="callout callout-sdk"><div class="callout-title">Testing changes in SDK 58</div><p><code>jest-expo</code> now requires <strong>Jest 30</strong>, and <code>expo-router/testing-library</code> requires <strong>React Native Testing Library 14+</strong>, where <code>render</code> (and <code>renderRouter</code>) are <strong>async</strong> — always <code>await</code> them. <code>react-test-renderer</code> is deprecated (it doesn&#39;t support React 19); remove it.</p>
+</div><h2 id="testing-components"><a class="anchor" href="#testing-components" aria-hidden="true">#</a>Testing components</h2>
+<p>Query like a user: by text, role and label — not by implementation details.</p>
+<figure class="code"><figcaption><span>__tests__/new-note-form-test.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { render, screen, userEvent } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@testing-library/react-native&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">NewNoteForm</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@/components/new-note-form&#x27;</span>;
+
+<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;requires a title before saving&#x27;</span>, <span class="hljs-title function_">async</span> () =&gt; {
+  <span class="hljs-keyword">const</span> onSave = jest.<span class="hljs-title function_">fn</span>();
+  <span class="hljs-keyword">const</span> user = userEvent.<span class="hljs-title function_">setup</span>();
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">render</span>(<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">NewNoteForm</span> <span class="hljs-attr">onSave</span>=<span class="hljs-string">{onSave}</span> /&gt;</span></span>);
+
+  <span class="hljs-keyword">await</span> user.<span class="hljs-title function_">press</span>(screen.<span class="hljs-title function_">getByRole</span>(<span class="hljs-string">&#x27;button&#x27;</span>, { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Save note&#x27;</span> }));
+
+  <span class="hljs-title function_">expect</span>(screen.<span class="hljs-title function_">getByText</span>(<span class="hljs-string">&#x27;Give your note a title&#x27;</span>)).<span class="hljs-title function_">toBeOnTheScreen</span>();
+  <span class="hljs-title function_">expect</span>(onSave).<span class="hljs-property">not</span>.<span class="hljs-title function_">toHaveBeenCalled</span>();
+});
+
+<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;saves trimmed values&#x27;</span>, <span class="hljs-title function_">async</span> () =&gt; {
+  <span class="hljs-keyword">const</span> onSave = jest.<span class="hljs-title function_">fn</span>();
+  <span class="hljs-keyword">const</span> user = userEvent.<span class="hljs-title function_">setup</span>();
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">render</span>(<span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">NewNoteForm</span> <span class="hljs-attr">onSave</span>=<span class="hljs-string">{onSave}</span> /&gt;</span></span>);
+
+  <span class="hljs-keyword">await</span> user.<span class="hljs-title function_">type</span>(screen.<span class="hljs-title function_">getByLabelText</span>(<span class="hljs-string">&#x27;Title&#x27;</span>), <span class="hljs-string">&#x27;  Heron at the lake  &#x27;</span>);
+  <span class="hljs-keyword">await</span> user.<span class="hljs-title function_">press</span>(screen.<span class="hljs-title function_">getByRole</span>(<span class="hljs-string">&#x27;button&#x27;</span>, { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Save note&#x27;</span> }));
+
+  <span class="hljs-title function_">expect</span>(onSave).<span class="hljs-title function_">toHaveBeenCalledWith</span>({ <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Heron at the lake&#x27;</span>, <span class="hljs-attr">body</span>: <span class="hljs-string">&#x27;&#x27;</span> });
+});</code></pre></figure>
+<p><code>getByLabelText</code> and <code>getByRole</code> only work if your components set <code>accessibilityLabel</code> / <code>accessibilityRole</code> — testing this way <em>forces</em> good accessibility.</p>
+<h3 id="mocking-native-and-data-dependencies"><a class="anchor" href="#mocking-native-and-data-dependencies" aria-hidden="true">#</a>Mocking native and data dependencies</h3>
+<p>Wrap native modules and storage behind your own small modules (like <code>photos.ts</code>, <code>location.ts</code>, <code>useNotesRepo</code>) and mock <strong>those</strong> in tests. Your tests then describe behaviour, not SDK internals:</p>
+<figure class="code"><figcaption><span>ts</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript">jest.<span class="hljs-title function_">mock</span>(<span class="hljs-string">&#x27;@/lib/location&#x27;</span>, <span class="hljs-function">() =&gt;</span> ({ <span class="hljs-attr">currentPlace</span>: jest.<span class="hljs-title function_">fn</span>().<span class="hljs-title function_">mockResolvedValue</span>(<span class="hljs-literal">null</span>) })); <span class="hljs-comment">// permission denied path</span>
+jest.<span class="hljs-title function_">mock</span>(<span class="hljs-string">&#x27;@modules/power-mode&#x27;</span>, <span class="hljs-function">() =&gt;</span> ({ <span class="hljs-attr">useLowPowerMode</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-literal">true</span> }));</code></pre></figure>
+<p>For components using TanStack Query, render them inside a fresh <code>QueryClientProvider</code> per test with <code>retry: false</code>.</p>
+<h2 id="testing-navigation"><a class="anchor" href="#testing-navigation" aria-hidden="true">#</a>Testing navigation</h2>
+<p><code>expo-router/testing-library</code> builds an in-memory router from a mock file tree:</p>
+<figure class="code"><figcaption><span>__tests__/routing-test.tsx</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> { renderRouter, screen, testRouter } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-router/testing-library&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">Text</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;react-native&#x27;</span>;
+
+<span class="hljs-title function_">it</span>(<span class="hljs-string">&#x27;deep links to a note&#x27;</span>, <span class="hljs-title function_">async</span> () =&gt; {
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">renderRouter</span>(
+    {
+      <span class="hljs-attr">index</span>: <span class="hljs-function">() =&gt;</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Text</span>&gt;</span>Notes<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span></span>,
+      <span class="hljs-string">&#x27;note/[id]&#x27;</span>: <span class="hljs-function">() =&gt;</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">Text</span>&gt;</span>Note detail<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span></span>,
+    },
+    { <span class="hljs-attr">initialUrl</span>: <span class="hljs-string">&#x27;/note/42&#x27;</span> }
+  );
+
+  <span class="hljs-title function_">expect</span>(screen).<span class="hljs-title function_">toHavePathname</span>(<span class="hljs-string">&#x27;/note/42&#x27;</span>);
+  <span class="hljs-title function_">expect</span>(screen.<span class="hljs-title function_">getByText</span>(<span class="hljs-string">&#x27;Note detail&#x27;</span>)).<span class="hljs-title function_">toBeOnTheScreen</span>();
+});
+
+<span class="hljs-title function_">it</span>(<span class="hljs-string">&#x27;pushes the new-note modal&#x27;</span>, <span class="hljs-title function_">async</span> () =&gt; {
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">renderRouter</span>([<span class="hljs-string">&#x27;index&#x27;</span>, <span class="hljs-string">&#x27;new-note&#x27;</span>]);
+  <span class="hljs-keyword">await</span> testRouter.<span class="hljs-title function_">push</span>(<span class="hljs-string">&#x27;/new-note&#x27;</span>);
+  <span class="hljs-title function_">expect</span>(screen).<span class="hljs-title function_">toHavePathname</span>(<span class="hljs-string">&#x27;/new-note&#x27;</span>);
+});</code></pre></figure>
+<p>You can also point <code>renderRouter</code> at a fixture directory, with overrides — useful for testing your real <code>_layout.tsx</code> auth guards with a mocked session.</p>
+<h2 id="end-to-end-with-maestro"><a class="anchor" href="#end-to-end-with-maestro" aria-hidden="true">#</a>End-to-end with Maestro</h2>
+<p><strong>Maestro</strong> drives a real app on a simulator/emulator from simple YAML flows. It&#39;s resilient to timing (it waits for elements automatically) and needs no changes to your app beyond good labels and <code>testID</code>s.</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">curl -fsSL <span class="hljs-string">&quot;https://get.maestro.mobile.dev&quot;</span> | bash</code></pre></figure>
+<figure class="code"><figcaption><span>.maestro/create-note.yaml</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-yaml"><span class="hljs-attr">appId:</span> <span class="hljs-string">dev.yourname.fieldnotes</span>
+<span class="hljs-meta">---</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">launchApp:</span>
+    <span class="hljs-attr">clearState:</span> <span class="hljs-literal">true</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">tapOn:</span> <span class="hljs-string">&quot;Continue&quot;</span>            <span class="hljs-comment"># dev sign-in</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">tapOn:</span>
+    <span class="hljs-attr">id:</span> <span class="hljs-string">&quot;new-note-button&quot;</span>      <span class="hljs-comment"># testID on the + button</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">tapOn:</span> <span class="hljs-string">&quot;Title&quot;</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">inputText:</span> <span class="hljs-string">&quot;Heron at the lake&quot;</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">tapOn:</span> <span class="hljs-string">&quot;Save note&quot;</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">assertVisible:</span> <span class="hljs-string">&quot;Heron at the lake&quot;</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">tapOn:</span> <span class="hljs-string">&quot;Heron at the lake&quot;</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">assertVisible:</span> <span class="hljs-string">&quot;Note&quot;</span></code></pre></figure>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">maestro <span class="hljs-built_in">test</span> .maestro/create-note.yaml
+maestro studio     <span class="hljs-comment"># interactive inspector to find selectors</span></code></pre></figure>
+<p>Run Maestro against a <strong>release-like build</strong> (a preview build, not a dev build talking to Metro) for realistic results. Expo Workflows has a pre-packaged Maestro job that builds and runs flows on cloud simulators (module 12).</p>
+<h2 id="debugging-toolkit"><a class="anchor" href="#debugging-toolkit" aria-hidden="true">#</a>Debugging toolkit</h2>
+<h3 id="react-native-devtools"><a class="anchor" href="#react-native-devtools" aria-hidden="true">#</a>React Native DevTools</h3>
+<p>Press <code>j</code> in the Metro terminal. You get a Chrome DevTools-based debugger connected to Hermes: console, <strong>breakpoints</strong> in your TypeScript source, React Components inspector and the <strong>React Profiler</strong>. Add <code>debugger;</code> statements to break in code paths.</p>
+<h3 id="network"><a class="anchor" href="#network" aria-hidden="true">#</a>Network</h3>
+<p>The DevTools <strong>Network</strong> panel shows <code>fetch</code> requests (including <code>expo/fetch</code>). For deeper inspection — SSL, headers, replaying — use a proxy like Proxyman or Charles with the simulator.</p>
+<h3 id="performance"><a class="anchor" href="#performance" aria-hidden="true">#</a>Performance</h3>
+<ul>
+<li>Turn on the <strong>Performance Monitor</strong> from the dev menu to see JS and UI frame rates.</li>
+<li>Profile renders with the React Profiler; look for list rows re-rendering unnecessarily.</li>
+<li><strong>Always judge performance in a release build</strong> (<code>npx expo run:ios --configuration Release</code>, <code>npx expo run:android --variant release</code>, or a preview build). Dev mode is much slower by design.</li>
+</ul>
+<h3 id="native-logs-and-crashes"><a class="anchor" href="#native-logs-and-crashes" aria-hidden="true">#</a>Native logs and crashes</h3>
+<p>If the app closes instantly or shows a red native error, the cause is usually in native logs, not the JS console:</p>
+<figure class="code"><figcaption><span>sh</span><button type="button" class="copy" aria-label="Copy code">Copy</button></figcaption><pre><code class="hljs language-bash">npx expo run:ios          <span class="hljs-comment"># streams native logs in the terminal</span>
+<span class="hljs-comment"># or open Console.app (macOS) and filter by your app&#x27;s process</span>
+adb logcat <span class="hljs-string">&#x27;*:E&#x27;</span>          <span class="hljs-comment"># Android errors</span>
+npx expo-doctor           <span class="hljs-comment"># catches mismatched versions, duplicate native modules, config issues</span></code></pre></figure>
+<p>The classic causes, in order: a native library at the wrong version (run <code>npx expo install --fix</code>), a missing rebuild after adding native code, a config plugin misconfiguration, or a missing permission string (iOS crashes immediately when you access a protected API without one).</p>
+<h3 id="errors-in-production"><a class="anchor" href="#errors-in-production" aria-hidden="true">#</a>Errors in production</h3>
+<p>Add crash and error reporting before launch — module 13 covers <code>expo-observe</code> and Sentry. Route-level <strong>error boundaries</strong> (export <code>ErrorBoundary</code> from a route file in Expo Router) let one broken screen fail gracefully instead of the whole app.</p>
+<div class="callout callout-exercise"><div class="callout-title">Put Field Notes under test</div><ol>
+<li>Install <code>jest-expo</code> + RNTL and write tests for your new-note form: empty title error, trimming, and the save callback.</li>
+<li>Extract the SQL migration into a function and test it against a mocked database object — assert that a version-0 DB runs both migrations and ends at <code>user_version = 2</code>.</li>
+<li>Write two <code>renderRouter</code> tests: a deep link to <code>/note/42</code>, and a test that a signed-out session can&#39;t reach <code>(app)</code> routes (override the root layout&#39;s session).</li>
+<li>Add <code>testID</code>s and write the Maestro flow above. Run it against a preview or release build.</li>
+<li>Deliberately break something native (remove a permission string, rebuild, use the camera) and find the cause using native logs.</li>
+</ol>
+</div><section class="quiz" id="quiz-10" aria-label="Knowledge check">
+<div class="quiz-head"><span class="quiz-badge">Knowledge check</span><span class="quiz-score" aria-live="polite"></span></div>
+<fieldset class="quiz-q" data-q="0">
+<legend><span class="qnum">1</span><span class="qtext">In SDK 58 with React Native Testing Library 14, what&#39;s wrong with <code>const { getByText } = render(&lt;Screen /&gt;)</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Nothing</button><button type="button" class="quiz-opt" data-correct="1"><code>render</code> is async; it should be awaited</button><button type="button" class="quiz-opt" data-correct="0"><code>getByText</code> was removed</button><button type="button" class="quiz-opt" data-correct="0">Components must be wrapped in <code>NavigationContainer</code></button></div>
+<div class="quiz-explain" hidden>RNTL 14 makes <code>render</code> async, and SDK 58&#39;s router testing utilities require it.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="1">
+<legend><span class="qnum">2</span><span class="qtext">Why should test files live outside <code>src/app</code>?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Jest can&#39;t read that directory</button><button type="button" class="quiz-opt" data-correct="1">Every file in <code>src/app</code> is treated as a route or layout by Expo Router</button><button type="button" class="quiz-opt" data-correct="0">They&#39;d be shipped to users</button><button type="button" class="quiz-opt" data-correct="0">It&#39;s only a style preference</button></div>
+<div class="quiz-explain" hidden>Expo Router builds routes from the app directory; test files there would become routes.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="2">
+<legend><span class="qnum">3</span><span class="qtext">Your app is janky in development. What should you do before optimising?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">Disable Hermes</button><button type="button" class="quiz-opt" data-correct="1">Measure in a release or preview build, since development mode is much slower</button><button type="button" class="quiz-opt" data-correct="0">Add <code>React.memo</code> to every component</button><button type="button" class="quiz-opt" data-correct="0">Switch to class components</button></div>
+<div class="quiz-explain" hidden>Dev builds include extra checks and unminified code; profile release builds.</div>
+</fieldset>
+<fieldset class="quiz-q" data-q="3">
+<legend><span class="qnum">4</span><span class="qtext">The app crashes instantly on launch after you added a library. Where do you look first?</span></legend>
+<div class="quiz-opts"><button type="button" class="quiz-opt" data-correct="0">The JS console in DevTools</button><button type="button" class="quiz-opt" data-correct="1">Native logs (Xcode/Console.app or <code>adb logcat</code>) and <code>npx expo-doctor</code></button><button type="button" class="quiz-opt" data-correct="0">The Metro bundler output only</button><button type="button" class="quiz-opt" data-correct="0">The App Store review notes</button></div>
+<div class="quiz-explain" hidden>Instant crashes usually happen before JS runs; the cause shows up in native logs.</div>
+</fieldset>
+</section></div>
+    <div class="complete-row">
+      <button class="complete-btn" type="button" data-slug="testing-debugging">Mark module complete</button>
+    </div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="prev" href="native-modules.html"><small>Previous</small>Writing native code with the Expo Modules API</a>
+      <a class="next" href="build-and-submit.html"><small>Next</small>Building, signing &amp; submitting to the stores</a>
+    </nav>
+  </div>
+  <aside class="toc"><div class="toc-title">In this lesson</div><ol><li><a href="#what-to-test-and-with-what">What to test, and with what</a></li><li><a href="#jest-with-jest-expo">Jest with jest-expo</a></li><li><a href="#testing-components">Testing components</a></li><li><a href="#testing-navigation">Testing navigation</a></li><li><a href="#end-to-end-with-maestro">End-to-end with Maestro</a></li><li><a href="#debugging-toolkit">Debugging toolkit</a></li></ol></aside>
+</article>
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
